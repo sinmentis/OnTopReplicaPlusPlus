@@ -502,15 +502,7 @@ namespace OnTopReplica {
             }
         }
         /// <summary>
-        ///   Looks up a localized string similar to Small window: {0}.
-        /// </summary>
-        internal static string PipShowing {
-            get {
-                return ResourceManager.GetString("PipShowing", resourceCulture);
-            }
-        }
-        /// <summary>
-        ///   Looks up a localized string similar to Small window ({1} windows take turns): {0}.
+        ///   Looks up a localized string similar to {0} · rotating {1} windows.
         /// </summary>
         internal static string PipGroupShowing {
             get {
@@ -518,7 +510,7 @@ namespace OnTopReplica {
             }
         }
         /// <summary>
-        ///   Looks up a localized string similar to Double-click the picture to jump to the window.  ⋯ → Select area to show only part of it..
+        ///   Looks up a localized string similar to Drag to move · double-click to jump to the window · right-click for options.
         /// </summary>
         internal static string PipViewHint {
             get {
@@ -722,6 +714,24 @@ namespace OnTopReplica {
         internal static string SetupNoMatches {
             get {
                 return ResourceManager.GetString("SetupNoMatches", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep on top.
+        /// </summary>
+        internal static string PipPin {
+            get {
+                return ResourceManager.GetString("PipPin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close small window.
+        /// </summary>
+        internal static string PipClose {
+            get {
+                return ResourceManager.GetString("PipClose", resourceCulture);
             }
         }
     }

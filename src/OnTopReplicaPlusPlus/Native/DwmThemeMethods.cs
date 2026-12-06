@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 
 namespace OnTopReplica.Native {
@@ -12,6 +12,8 @@ namespace OnTopReplica.Native {
         //20 on Windows 10 build 18985+ and Windows 11; 19 on earlier Windows 10 builds.
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
+        private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+        private const int DWMWCP_ROUND = 2;
 
         [DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
@@ -29,6 +31,14 @@ namespace OnTopReplica.Native {
             if (DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref value, sizeof(int)) != 0) {
                 DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1, ref value, sizeof(int));
             }
+        }
+
+        /// <summary>Asks Windows 11 to round the corners of a borderless window (ignored on Windows 10).</summary>
+        public static void SetRoundedCorners(IntPtr hwnd) {
+            if (hwnd == IntPtr.Zero)
+                return;
+            int value = DWMWCP_ROUND;
+            DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref value, sizeof(int));
         }
 
     }

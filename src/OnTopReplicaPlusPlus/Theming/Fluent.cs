@@ -12,7 +12,10 @@ namespace OnTopReplica.Theming {
         Stop,
         Check,
         Window,
-        Search
+        Search,
+        Pin,
+        PinFilled,
+        Close
     }
 
     /// <summary>
@@ -131,6 +134,25 @@ namespace OnTopReplica.Theming {
                     case FluentGlyph.Search:
                         g.DrawEllipse(pen, 2.5f, 2.5f, 8.5f, 8.5f);
                         g.DrawLine(pen, 9.9f, 9.9f, 13.6f, 13.6f);
+                        break;
+
+                    case FluentGlyph.Pin:
+                    case FluentGlyph.PinFilled:
+                        //Push pin: head bar, tapered body with a flared collar, needle
+                        var body = new[] {
+                            new PointF(6.2f, 2.4f), new PointF(9.8f, 2.4f), new PointF(9.8f, 6.6f),
+                            new PointF(12f, 9.2f), new PointF(4f, 9.2f), new PointF(6.2f, 6.6f)
+                        };
+                        if (glyph == FluentGlyph.PinFilled)
+                            g.FillPolygon(brush, body);
+                        g.DrawPolygon(pen, body);
+                        g.DrawLine(pen, 4.8f, 2.4f, 11.2f, 2.4f);
+                        g.DrawLine(pen, 8f, 9.2f, 8f, 14.4f);
+                        break;
+
+                    case FluentGlyph.Close:
+                        g.DrawLine(pen, 4f, 4f, 12f, 12f);
+                        g.DrawLine(pen, 12f, 4f, 4f, 12f);
                         break;
                 }
             }

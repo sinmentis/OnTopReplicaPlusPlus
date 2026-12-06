@@ -266,14 +266,11 @@
   <data name="PipHint" xml:space="preserve">
     <value>在本螢幕用一個置頂小窗即時顯示所選視窗。按住 Ctrl 多選幾個視窗，小窗會自動顯示你目前沒在用的那個。</value>
   </data>
-  <data name="PipShowing" xml:space="preserve">
-    <value>小窗：{0}</value>
-  </data>
   <data name="PipGroupShowing" xml:space="preserve">
-    <value>小窗（{1} 個視窗輪換）：{0}</value>
+    <value>{0} · 輪換 {1} 個視窗</value>
   </data>
   <data name="PipViewHint" xml:space="preserve">
-    <value>按兩下畫面跳到原視窗。⋯ → 選擇顯示區域，可只顯示一部分。</value>
+    <value>拖曳可移動 · 按兩下跳到原視窗 · 按右鍵開啟選單</value>
   </data>
   <data name="PipRegionHint" xml:space="preserve">
     <value>在畫面上拖出要顯示的區域，Esc 取消。</value>
@@ -343,5 +340,11 @@
   </data>
   <data name="SetupNoMatches" xml:space="preserve">
     <value>沒有符合的視窗</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>保持置頂</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>關閉小窗</value>
   </data>
 </root>

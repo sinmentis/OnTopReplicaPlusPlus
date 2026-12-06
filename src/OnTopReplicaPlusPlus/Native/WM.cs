@@ -10,6 +10,8 @@ namespace OnTopReplica.Native {
         public const int GETICON = 0x7f;
         public const int SIZING = 0x214;
         public const int NCHITTEST = 0x84;
+        public const int NCCALCSIZE = 0x83;
+        public const int NCMOUSEMOVE = 0xA0;
         public const int NCPAINT = 0x0085;
         public const int LBUTTONDOWN = 0x0201;
         public const int LBUTTONUP = 0x0202;

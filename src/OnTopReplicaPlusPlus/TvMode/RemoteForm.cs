@@ -64,7 +64,7 @@ namespace OnTopReplica.TvMode {
         readonly FluentButton _start;
 
         //Casting / PiP view
-        readonly Panel _casting;
+        readonly HitTransparentPanel _casting;
         readonly TableLayoutPanel _toolbar;
         readonly Label _castTitle;
         readonly ComboBox _castAudio;
@@ -88,6 +88,10 @@ namespace OnTopReplica.TvMode {
         readonly ToolStripMenuItem _exitItem;
 
         readonly Timer _pipTimer;
+        readonly Timer _overlayTimer;
+        PipOverlay _overlay;
+        bool _chromeless;
+        DateTime _overlayGraceUntil;
 
         TvSession _session;
         string _castWindowTitle;
@@ -101,7 +105,7 @@ namespace OnTopReplica.TvMode {
         bool _loading;
         bool _allowClose;
         bool _pipChosen;
-        Size _setupSize;
+        Rectangle _setupBounds;
         HashSet<IntPtr> _lastWindows = new HashSet<IntPtr>();
         readonly List<WindowEntry> _allWindows = new List<WindowEntry>();
         readonly Dictionary<IntPtr, Bitmap> _iconCache = new Dictionary<IntPtr, Bitmap>();
@@ -250,7 +254,7 @@ namespace OnTopReplica.TvMode {
 
             #region Casting / PiP view
 
-            _casting = new Panel { Dock = DockStyle.Fill, Visible = false };
+            _casting = new HitTransparentPanel { Dock = DockStyle.Fill, Visible = false };
 
             _toolbar = new TableLayoutPanel {
                 Dock = DockStyle.Top,
@@ -274,7 +278,10 @@ namespace OnTopReplica.TvMode {
             _castAudio = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 210, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) };
             _castAudio.SelectedIndexChanged += CastAudio_Changed;
             _onTop = new CheckBox { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) };
-            _onTop.CheckedChanged += (s, e) => TopMost = _onTop.Checked && IsActive;
+            _onTop.CheckedChanged += (s, e) => {
+                TopMost = _onTop.Checked && IsActive;
+                UpdateOverlayPin();
+            };
             _more = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.More, Size = new Size(32, 32), Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 6, 0) };
             _stop = new FluentButton { Kind = FluentButtonKind.Standard, Glyph = FluentGlyph.Stop, AutoSize = true, Anchor = AnchorStyles.Left, Margin = Padding.Empty };
             _stop.Click += (s, e) => Stop();
@@ -287,8 +294,7 @@ namespace OnTopReplica.TvMode {
 
             _mirror = new TvMirror { Dock = DockStyle.Fill };
 
-            _thumb = new ThumbnailPanel { Dock = DockStyle.Fill, Visible = false, ReportThumbnailClicks = true };
-            _thumb.CloneClick += Thumb_CloneClick;
+            _thumb = new ThumbnailPanel { Dock = DockStyle.Fill, Visible = false };
             _thumb.RegionDrawn += Thumb_RegionDrawn;
 
             _castHint = new Label {
@@ -334,6 +340,8 @@ namespace OnTopReplica.TvMode {
 
             _pipTimer = new Timer { Interval = 1000 };
             _pipTimer.Tick += PipTimer_Tick;
+            _overlayTimer = new Timer { Interval = 150 };
+            _overlayTimer.Tick += (s, e) => UpdateOverlayVisibility();
 
             Controls.Add(_setup);
             Controls.Add(_casting);
@@ -407,6 +415,8 @@ namespace OnTopReplica.TvMode {
                 HandleHotKey(m.WParam.ToInt32());
                 return;
             }
+            if (_chromeless && ChromelessWndProc(ref m))
+                return;
             if (HookMethods.WM_SHELLHOOKMESSAGE != 0 && m.Msg == HookMethods.WM_SHELLHOOKMESSAGE) {
                 int code = (int)m.WParam.ToInt64();
                 if (code == HookMethods.HSHELL_WINDOWACTIVATED || code == HookMethods.HSHELL_RUDEAPPACTIVATED)
@@ -519,6 +529,8 @@ namespace OnTopReplica.TvMode {
                 Localization.LanguageChanged -= Localization_LanguageChanged;
                 _session?.Dispose();
                 _pipTimer.Dispose();
+                _overlayTimer.Dispose();
+                _overlay?.Dispose();
                 _moreMenu.Dispose();
                 _listRefreshTimer.Dispose();
                 foreach (var icon in _iconCache.Values)
@@ -556,6 +568,7 @@ namespace OnTopReplica.TvMode {
             _mirror.BackColor = ThemeManager.IsDark ? Color.FromArgb(20, 20, 20) : Color.FromArgb(40, 40, 40);
             _mirror.Invalidate();
             _thumb.SetPlaceholderForeColor(muted);
+            _overlay?.ApplyTheme();
 
             UpdateSetupState();
             Invalidate(true);
@@ -665,9 +678,17 @@ namespace OnTopReplica.TvMode {
             _aboutItem.Text = Strings.MenuAbout;
             _exitItem.Text = Strings.TrayExit;
 
+            if (_overlay != null) {
+                _overlay.PinButton.Tip = Strings.PipPin;
+                _overlay.MoreButton.Tip = Strings.SetupMore;
+                _overlay.CloseButton.Tip = Strings.PipClose;
+            }
             if (_pipActive) {
                 UpdatePipTitle();
-                _castHint.Text = _thumb.DrawMouseRegions ? Strings.PipRegionHint : Strings.PipViewHint;
+                if (_thumb.DrawMouseRegions)
+                    _overlay.Hint = Strings.PipRegionHint;
+                else if (!string.IsNullOrEmpty(_overlay.Hint))
+                    _overlay.Hint = Strings.PipViewHint;
             }
             else {
                 _castHint.Text = Strings.TvModeMirrorHint;
@@ -1060,14 +1081,22 @@ namespace OnTopReplica.TvMode {
             _casting.Visible = false;
             _setup.Visible = true;
             MinimumSize = new Size(LogicalToDeviceUnits(400), LogicalToDeviceUnits(600));
-            if (!_setupSize.IsEmpty)
-                Size = _setupSize;
+            if (!_setupBounds.IsEmpty) {
+                //Back where the setup view was, kept on screen (the screens may have changed meanwhile)
+                var area = Screen.FromRectangle(_setupBounds).WorkingArea;
+                var bounds = _setupBounds;
+                bounds.Width = Math.Min(bounds.Width, area.Width);
+                bounds.Height = Math.Min(bounds.Height, area.Height);
+                bounds.X = Math.Max(area.Left, Math.Min(bounds.X, area.Right - bounds.Width));
+                bounds.Y = Math.Max(area.Top, Math.Min(bounds.Y, area.Bottom - bounds.Height));
+                Bounds = bounds;
+            }
             ResumeLayout(true);
         }
 
         private void RememberSetupSize() {
             if (_setup.Visible)
-                _setupSize = Size;
+                _setupBounds = Bounds;
         }
 
         private void ApplySavedOpacity() {
@@ -1151,6 +1180,7 @@ namespace OnTopReplica.TvMode {
             _castWindowTitle = window.Title;
             _castTitle.Text = string.Format(Strings.TvModeCasting, window.Title);
             _castHint.Text = Strings.TvModeMirrorHint;
+            SetChromeless(false);
             _castAudio.Visible = true;
             _thumb.Visible = false;
             _mirror.Visible = true;
@@ -1200,8 +1230,8 @@ namespace OnTopReplica.TvMode {
             _onTop.Checked = true;
             _setup.Visible = false;
             _casting.Visible = true;
-            MinimumSize = new Size(LogicalToDeviceUnits(260), LogicalToDeviceUnits(180));
-            _castHint.Text = Strings.PipViewHint;
+            SetChromeless(true);
+            MinimumSize = new Size(LogicalToDeviceUnits(200), LogicalToDeviceUnits(120));
             ResumeLayout(true);
 
             ShowPipGroup(list);
@@ -1211,6 +1241,13 @@ namespace OnTopReplica.TvMode {
             ApplySavedOpacity();
             AntiOcclusionTracker.Start();
             _pipTimer.Start();
+
+            //First look: the toolbar shows with a hint on how to use the borderless window
+            EnsureOverlay();
+            _overlay.Hint = Strings.PipViewHint;
+            _overlayGraceUntil = DateTime.Now.AddSeconds(4);
+            ShowOverlay();
+            _overlayTimer.Start();
             CastingChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -1244,9 +1281,12 @@ namespace OnTopReplica.TvMode {
         private void UpdatePipTitle() {
             if (_pipWindow == null)
                 return;
-            _castTitle.Text = _pipGroup.Count > 1
+            string title = _pipGroup.Count > 1
                 ? string.Format(Strings.PipGroupShowing, _pipWindow.Title, _pipGroup.Count)
-                : string.Format(Strings.PipShowing, _pipWindow.Title);
+                : _pipWindow.Title;
+            _castTitle.Text = title;
+            if (_overlay != null)
+                _overlay.Title = title;
         }
 
         /// <summary>Stops the small window and goes back to the setup view, optionally explaining why.</summary>
@@ -1256,6 +1296,9 @@ namespace OnTopReplica.TvMode {
 
             _pipActive = false;
             _pipTimer.Stop();
+            _overlayTimer.Stop();
+            _overlay?.Hide();
+            SetChromeless(false);
             AntiOcclusionTracker.Stop();
             if (_thumb.DrawMouseRegions)
                 _thumb.DrawMouseRegions = false;
@@ -1301,8 +1344,9 @@ namespace OnTopReplica.TvMode {
             ShowPipWindow(_pipGroup.OrderBy(g => g.LastActivated).First().Window);
         }
 
-        private void Thumb_CloneClick(object sender, CloneClickEventArgs e) {
-            if (!e.IsDoubleClick || _pipWindow == null)
+        /// <summary>Brings the window shown in the small window to the front.</summary>
+        private void FocusPipSource() {
+            if (_pipWindow == null)
                 return;
 
             if (VirtualMouseMethods.IsIconic(_pipWindow.Handle))
@@ -1319,7 +1363,7 @@ namespace OnTopReplica.TvMode {
             var area = Screen.FromControl(this).WorkingArea;
             int chromeWidth = Width - ClientSize.Width;
             int chromeHeight = Height - ClientSize.Height;
-            int extraHeight = _toolbar.Height + _castHint.Height;
+            int extraHeight = _chromeless ? 0 : _toolbar.Height + _castHint.Height;
 
             int pictureWidth = Math.Min(LogicalToDeviceUnits(480), area.Width / 2);
             int pictureHeight = pictureWidth * source.Height / source.Width;
@@ -1343,12 +1387,15 @@ namespace OnTopReplica.TvMode {
             if (!_pipActive)
                 return;
             _thumb.DrawMouseRegions = true;
-            _castHint.Text = Strings.PipRegionHint;
+            EnsureOverlay();
+            _overlay.Hint = Strings.PipRegionHint;
+            ShowOverlay();
         }
 
         private void EndRegionSelection() {
             _thumb.DrawMouseRegions = false;
-            _castHint.Text = Strings.PipViewHint;
+            if (_overlay != null)
+                _overlay.Hint = null;
         }
 
         private void Thumb_RegionDrawn(object sender, ThumbnailRegion region) {
@@ -1364,6 +1411,159 @@ namespace OnTopReplica.TvMode {
                 EndRegionSelection();
             _thumb.SelectedRegion = null;
             FitPipSize(false);
+        }
+
+        #endregion
+
+        #region Borderless small window
+
+        /// <summary>
+        /// Borderless small window: the whole picture moves the window, the edges resize it, and a
+        /// floating toolbar (<see cref="PipOverlay"/>) appears while the pointer is over it.
+        /// </summary>
+        private void SetChromeless(bool on) {
+            if (_chromeless == on)
+                return;
+
+            _chromeless = on;
+            _casting.PassThrough = on;
+            _toolbar.Visible = !on;
+            _castHint.Visible = !on;
+            MaximizeBox = !on;
+            if (IsHandleCreated) {
+                //Recomputes the frame (WM_NCCALCSIZE) so the title bar appears or disappears now
+                TvModeMethods.SetWindowPos(Handle, IntPtr.Zero, 0, 0, 0, 0,
+                    TvModeMethods.SWP_FRAMECHANGED | TvModeMethods.SWP_NOMOVE | TvModeMethods.SWP_NOSIZE |
+                    TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_NOOWNERZORDER);
+                UpdateBounds();
+            }
+        }
+
+        /// <summary>Handles the non-client messages of the borderless small window; true when handled.</summary>
+        private bool ChromelessWndProc(ref Message m) {
+            switch (m.Msg) {
+                case WM.NCCALCSIZE:
+                    if (m.WParam != IntPtr.Zero) {
+                        //The client area covers the whole window: no title bar or borders
+                        m.Result = IntPtr.Zero;
+                        return true;
+                    }
+                    return false;
+
+                case WM.NCHITTEST:
+                    m.Result = new IntPtr(ChromelessHitTest(m.LParam));
+                    return true;
+
+                case WM.NCLBUTTONDBLCLK:
+                    FocusPipSource();
+                    return true;
+
+                case WM.NCRBUTTONUP:
+                    _moreMenu.Show(Cursor.Position);
+                    return true;
+
+                case WM.NCMOUSEMOVE:
+                    ShowOverlay();
+                    return false;
+            }
+            return false;
+        }
+
+        private int ChromelessHitTest(IntPtr lParam) {
+            long value = lParam.ToInt64();
+            var point = new Point((short)(value & 0xFFFF), (short)((value >> 16) & 0xFFFF));
+            int edge = LogicalToDeviceUnits(6);
+            var bounds = Bounds;
+            bool left = point.X < bounds.Left + edge;
+            bool right = point.X >= bounds.Right - edge;
+            bool top = point.Y < bounds.Top + edge;
+            bool bottom = point.Y >= bounds.Bottom - edge;
+
+            if (top && left) return HT.TOPLEFT;
+            if (top && right) return HT.TOPRIGHT;
+            if (bottom && left) return HT.BOTTOMLEFT;
+            if (bottom && right) return HT.BOTTOMRIGHT;
+            if (left) return HT.LEFT;
+            if (right) return HT.RIGHT;
+            if (top) return HT.TOP;
+            if (bottom) return HT.BOTTOM;
+            return HT.CAPTION;
+        }
+
+        private void EnsureOverlay() {
+            if (_overlay != null)
+                return;
+
+            _overlay = new PipOverlay(this);
+            _overlay.PinButton.Click += (s, e) => _onTop.Checked = !_onTop.Checked;
+            _overlay.MoreButton.Click += (s, e) => _moreMenu.Show(_overlay.MoreButton, new Point(0, _overlay.MoreButton.Height));
+            _overlay.CloseButton.Click += (s, e) => Stop();
+            _overlay.TitleDoubleClick += (s, e) => FocusPipSource();
+            LocationChanged += (s, e) => PlaceOverlay();
+            SizeChanged += (s, e) => PlaceOverlay();
+            ApplyStrings();
+            UpdatePipTitle();
+            UpdateOverlayPin();
+        }
+
+        private void ShowOverlay() {
+            if (_overlay == null || !_pipActive || !Visible || WindowState == FormWindowState.Minimized)
+                return;
+            _overlay.TopMost = TopMost;
+            _overlay.PlaceOver(this);
+            if (!_overlay.Visible)
+                _overlay.Show(this);
+        }
+
+        private void PlaceOverlay() {
+            if (_overlay != null && _overlay.Visible)
+                _overlay.PlaceOver(this);
+        }
+
+        private void UpdateOverlayPin() {
+            if (_overlay == null)
+                return;
+            _overlay.Pinned = _onTop.Checked;
+            _overlay.TopMost = TopMost;
+        }
+
+        /// <summary>Hides the floating toolbar once the pointer has left both it and the small window.</summary>
+        private void UpdateOverlayVisibility() {
+            if (_overlay == null || !_overlay.Visible)
+                return;
+
+            if (!Visible || WindowState == FormWindowState.Minimized) {
+                _overlay.Hide();
+                return;
+            }
+
+            var cursor = Cursor.Position;
+            bool keep = DateTime.Now < _overlayGraceUntil
+                || _moreMenu.Visible
+                || _thumb.DrawMouseRegions
+                || Bounds.Contains(cursor)
+                || _overlay.Bounds.Contains(cursor);
+            if (keep)
+                return;
+
+            _overlay.Hide();
+            //The first-look hint is shown only until the toolbar hides for the first time
+            _overlay.Hint = null;
+        }
+
+        /// <summary>Panel that can let the mouse fall through to the window below it (the form).</summary>
+        sealed class HitTransparentPanel : Panel {
+
+            public bool PassThrough { get; set; }
+
+            protected override void WndProc(ref Message m) {
+                if (PassThrough && m.Msg == WM.NCHITTEST) {
+                    m.Result = new IntPtr(HT.TRANSPARENT);
+                    return;
+                }
+                base.WndProc(ref m);
+            }
+
         }
 
         #endregion

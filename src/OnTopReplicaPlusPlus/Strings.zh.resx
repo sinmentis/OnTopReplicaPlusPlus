@@ -267,14 +267,11 @@
   <data name="PipHint" xml:space="preserve">
     <value>在本屏用一个置顶小窗实时显示所选窗口。按住 Ctrl 多选几个窗口，小窗会自动显示你当前没在用的那个。</value>
   </data>
-  <data name="PipShowing" xml:space="preserve">
-    <value>小窗：{0}</value>
-  </data>
   <data name="PipGroupShowing" xml:space="preserve">
-    <value>小窗（{1} 个窗口轮换）：{0}</value>
+    <value>{0} · 轮换 {1} 个窗口</value>
   </data>
   <data name="PipViewHint" xml:space="preserve">
-    <value>双击画面跳到原窗口。⋯ → 选择显示区域，可只显示一部分。</value>
+    <value>拖动可移动 · 双击跳到原窗口 · 右键打开菜单</value>
   </data>
   <data name="PipRegionHint" xml:space="preserve">
     <value>在画面上拖出要显示的区域，Esc 取消。</value>
@@ -344,5 +341,11 @@
   </data>
   <data name="SetupNoMatches" xml:space="preserve">
     <value>没有匹配的窗口</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>保持置顶</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>关闭小窗</value>
   </data>
 </root>
