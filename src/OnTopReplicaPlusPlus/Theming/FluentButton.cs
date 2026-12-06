@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -18,7 +18,7 @@ namespace OnTopReplica.Theming {
     /// Owner-drawn Windows 11 style button: rounded, themed, with an optional vector glyph.
     /// Derives from <see cref="Control"/> (not Button) so the generic theming leaves it alone.
     /// </summary>
-    sealed class FluentButton : Control {
+    sealed class FluentButton : Button {
 
         FluentButtonKind _kind;
         FluentGlyph _glyph;
@@ -26,9 +26,11 @@ namespace OnTopReplica.Theming {
         bool _hover, _pressed;
 
         public FluentButton() {
+            //Derives from Button (fully owner-drawn) so UI Automation exposes a real, invokable button
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
-                ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.StandardClick, true);
-            SetStyle(ControlStyles.StandardDoubleClick, false);
+                ControlStyles.ResizeRedraw, true);
+            UseVisualStyleBackColor = false;
+            UseMnemonic = false;
             Cursor = Cursors.Default;
             TabStop = true;
         }
@@ -113,13 +115,13 @@ namespace OnTopReplica.Theming {
         }
 
         protected override bool IsInputKey(Keys keyData) {
-            return keyData == Keys.Space || keyData == Keys.Enter || base.IsInputKey(keyData);
+            return keyData == Keys.Enter || base.IsInputKey(keyData);
         }
 
         protected override void OnKeyUp(KeyEventArgs e) {
-            if ((e.KeyCode == Keys.Space || e.KeyCode == Keys.Enter) && Enabled) {
+            if (e.KeyCode == Keys.Enter && Enabled) {
                 e.Handled = true;
-                OnClick(EventArgs.Empty);
+                PerformClick();
             }
             base.OnKeyUp(e);
         }
@@ -129,6 +131,9 @@ namespace OnTopReplica.Theming {
         protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
 
         #endregion
+
+        protected override void OnPaintBackground(PaintEventArgs e) {
+        }
 
         protected override void OnPaint(PaintEventArgs e) {
             var g = e.Graphics;

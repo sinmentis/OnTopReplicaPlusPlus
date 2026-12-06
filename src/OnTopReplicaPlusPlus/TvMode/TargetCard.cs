@@ -10,22 +10,24 @@ namespace OnTopReplica.TvMode {
     /// A large selectable card with an illustration, a title and a short description:
     /// one of the places a window can be shown (TV or small window).
     /// </summary>
-    sealed class TargetCard : Control {
+    sealed class TargetCard : RadioButton {
 
         public enum Art { Tv, Pip }
 
         readonly Art _art;
         string _description;
         string _unavailableText;
-        bool _selected, _available = true, _hover, _pressed;
+        bool _available = true, _hover, _pressed;
 
         public TargetCard(Art art) {
             _art = art;
+            //A fully owner-drawn RadioButton, so UI Automation exposes it as a selectable radio item
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
-                ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.StandardClick, true);
-            SetStyle(ControlStyles.StandardDoubleClick, false);
+                ControlStyles.ResizeRedraw, true);
+            AutoCheck = false;
+            UseMnemonic = false;
+            UseVisualStyleBackColor = false;
             TabStop = true;
-            AccessibleRole = AccessibleRole.RadioButton;
         }
 
         /// <summary>Raised when the user picks this card.</summary>
@@ -33,24 +35,27 @@ namespace OnTopReplica.TvMode {
 
         public string Description {
             get { return _description; }
-            set { _description = value; Invalidate(); }
+            set { _description = value; UpdateAccessibleDescription(); Invalidate(); }
         }
 
         /// <summary>Shown instead of the description when the card cannot be used.</summary>
         public string UnavailableText {
             get { return _unavailableText; }
-            set { _unavailableText = value; Invalidate(); }
+            set { _unavailableText = value; UpdateAccessibleDescription(); Invalidate(); }
         }
 
         public bool Selected {
-            get { return _selected; }
-            set {
-                if (_selected == value)
-                    return;
-                _selected = value;
-                AccessibleDescription = value ? "selected" : null;
-                Invalidate();
-            }
+            get { return Checked; }
+            set { Checked = value; }
+        }
+
+        protected override void OnCheckedChanged(EventArgs e) {
+            base.OnCheckedChanged(e);
+            Invalidate();
+        }
+
+        private void UpdateAccessibleDescription() {
+            AccessibleDescription = _available ? _description : (_unavailableText ?? _description);
         }
 
         /// <summary>False when this target cannot be used right now (e.g. no second screen).</summary>
@@ -60,6 +65,7 @@ namespace OnTopReplica.TvMode {
                 if (_available == value)
                     return;
                 _available = value;
+                UpdateAccessibleDescription();
                 Cursor = value ? Cursors.Hand : Cursors.Default;
                 Invalidate();
             }
@@ -95,18 +101,6 @@ namespace OnTopReplica.TvMode {
             Pick();
         }
 
-        protected override bool IsInputKey(Keys keyData) {
-            return keyData == Keys.Space || base.IsInputKey(keyData);
-        }
-
-        protected override void OnKeyUp(KeyEventArgs e) {
-            if (e.KeyCode == Keys.Space) {
-                e.Handled = true;
-                Pick();
-            }
-            base.OnKeyUp(e);
-        }
-
         private void Pick() {
             if (_available)
                 Picked?.Invoke(this, EventArgs.Empty);
@@ -116,6 +110,9 @@ namespace OnTopReplica.TvMode {
         protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
 
         #endregion
+
+        protected override void OnPaintBackground(PaintEventArgs e) {
+        }
 
         protected override void OnPaint(PaintEventArgs e) {
             var g = e.Graphics;
@@ -128,13 +125,13 @@ namespace OnTopReplica.TvMode {
             var accent = ThemeManager.AccentColor;
 
             var fill = Fluent.CardBackground;
-            if (_selected)
+            if (Checked)
                 fill = Fluent.Mix(fill, accent, dark ? 0.16f : 0.07f);
             Fluent.FillRound(g, fill, r, radius);
-            if (_available && !_selected && (_hover || _pressed))
+            if (_available && !Checked && (_hover || _pressed))
                 Fluent.FillRound(g, Fluent.Overlay(_pressed ? 2 : 1), r, radius);
 
-            if (_selected)
+            if (Checked)
                 Fluent.StrokeRound(g, Fluent.AccentStrong, Px(2), r, radius);
             else
                 Fluent.StrokeRound(g, Fluent.CardBorder, 1f, r, radius);
@@ -149,7 +146,7 @@ namespace OnTopReplica.TvMode {
                 Fluent.DrawPipArt(g, art, _available);
 
             //Selection check badge
-            if (_selected) {
+            if (Checked) {
                 float d = Px(20);
                 var badge = new RectangleF(Width - pad - d + Px(4), pad - Px(4), d, d);
                 using (var brush = new SolidBrush(Fluent.AccentStrong))

@@ -14,6 +14,7 @@ namespace OnTopReplica.Theming {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             SetStyle(ControlStyles.Selectable, false);
             AccessibleName = "OnTopReplica++";
+            AccessibleRole = AccessibleRole.StaticText;
             AutoSize = true;
         }
 
