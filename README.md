@@ -8,11 +8,17 @@ OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.c
 
 ## Using it
 OnTopReplicaPlusPlus runs from the notification area (system tray) and has a single window. Click the
-tray icon to open it, pick a window from the list and click one of the two cards to choose where to show it:
+tray icon to open it, pick a window from the list (type in the search box to filter it; the list
+updates by itself as windows open and close) and click one of the two cards to choose where to show it:
 
-- **Another screen** – a TV, projector or monitor; see *TV mode* below. Pick the screen and its sound output under the card.
-- **Small window** – a live copy of the window in a small window that
-  stays on top of everything (picture-in-picture). Double-click the picture to jump to the window.
+- **Another screen** – a TV, projector or monitor; see *TV mode* below. Pick the screen and its sound
+  output under the card. The lists follow screens and audio devices as they are plugged in or removed.
+- **Small window** – a live copy of the window in a small borderless window that
+  stays on top of everything (picture-in-picture).
+  - Drag the picture to move it, drag its edges to resize it, double-click it to jump to the window
+    and right-click it for the menu.
+  - Hovering shows a toolbar with the window's title (kept up to date), a pin to turn always-on-top
+    on or off, the **⋯** menu and a close button.
   - **Select area…** (in the **⋯** menu) crops the picture: drag over the part you want to keep;
     Esc cancels. **Show whole window** undoes it.
   - Ctrl+click several windows in the list before opening the small window and they take turns:
@@ -32,18 +38,17 @@ Starting OnTopReplicaPlusPlus again while it is running just brings up its windo
 Watch a window on a TV connected as an extended display while you keep working on your own screen,
 and control it from your own screen without the TV ever showing your pointer.
 
-OnTopReplicaPlusPlus starts in the notification area (system tray). Click its icon to open the
-**TV remote**:
+Open OnTopReplicaPlusPlus from the notification area (system tray):
 
-1. Pick the window to send (usually a browser playing a video), the TV display and, optionally, the
-   TV's sound output (remembered per display).
-2. Click **Send to TV**. The window loses its borders and fills the whole TV, and that program's sound
-   plays only on the chosen output.
-3. The remote now shows a live picture of the whole TV. Move the mouse into the picture to control the
+1. Pick the window to send (usually a browser playing a video), click the **Another screen** card and
+   pick the TV and, optionally, its sound output (remembered per screen).
+2. Click **Show on that screen**. The window loses its borders and fills the whole TV, and that
+   program's sound plays only on the chosen output.
+3. OnTopReplicaPlusPlus now shows a live picture of the whole TV. Move the mouse into the picture to control the
    TV: click, double-click, scroll and type as usual (tabs, buttons and keyboard shortcuts all work).
    Move it out of the picture to get your own screen back. No pointer is ever drawn on the TV, and the
    real mouse cannot wander onto it.
-4. Click **Stop** (or *Stop sending to TV* in the tray menu) to restore the window, its sound and the
+4. Click **Stop** (in the window or the tray menu) to restore the window, its sound and the
    mouse. Closing the window or disconnecting the TV stops automatically.
 
 The TV shows the real window at the display's native resolution and refresh rate: Windows drives it
@@ -58,7 +63,7 @@ Limitations:
   Switches left behind by a crash are undone on the next start.
 - While you control the TV, the real pointer briefly moves onto the TV for each click; it is hidden
   there, but pointers drawn by the page itself (custom CSS cursors) may still appear.
-- DRM-protected video (Netflix etc.) may appear black in the remote's picture; the TV itself is
+- DRM-protected video (Netflix etc.) may appear black in the live picture; the TV itself is
   unaffected.
 - Windows running as administrator cannot be moved or controlled by a non-elevated
   OnTopReplicaPlusPlus.
@@ -78,6 +83,11 @@ dotnet build src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release
 ```
 
 Or open `src/OnTopReplicaPlusPlus.sln` in Visual Studio 2022 (17.14+) or later. To produce the files shipped in a release, run `dotnet publish src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release -r win-x64 --self-contained false -o publish`.
+
+Implementation notes: Win32 calls use source-generated `[LibraryImport]` P/Invoke; window, screen and
+audio-device changes are picked up through WinEvent hooks, `SystemEvents.DisplaySettingsChanged` and
+`IMMNotificationClient` instead of polling timers. Windows Forms does not support trimming or Native AOT,
+and ReadyToRun gave no measurable startup gain, so releases are plain framework-dependent builds.
 
 ## License
 Licensed under the [MS-RL](LICENSE), like OnTopReplica and OnTopReplicaPlus. Original work copyright Lorenz Cuno Klopfenstein; see LICENSE. Not affiliated with or endorsed by Lorenz Cuno Klopfenstein or K1tsune12.
