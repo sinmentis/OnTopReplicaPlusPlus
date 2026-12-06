@@ -7,10 +7,10 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// Common methods for Win32 messaging.
     /// </summary>
-    static class MessagingMethods {
+    static partial class MessagingMethods {
 
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = false)]
-        public static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+        [LibraryImport("user32.dll", EntryPoint = "SendMessageW", SetLastError = false)]
+        public static partial IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
         [Flags]
         public enum SendMessageTimeoutFlags : uint {
@@ -19,12 +19,12 @@ namespace OnTopReplica.Native {
             Normal = 0
         }
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam, SendMessageTimeoutFlags flags, uint timeout, out IntPtr result);
+        [LibraryImport("user32.dll", EntryPoint = "SendMessageTimeoutW")]
+        public static partial IntPtr SendMessageTimeout(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam, SendMessageTimeoutFlags flags, uint timeout, out IntPtr result);
 
         [return: MarshalAs(UnmanagedType.Bool)]
-        [DllImport("user32.dll", SetLastError = false)]
-        public static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+        [LibraryImport("user32.dll", EntryPoint = "PostMessageW", SetLastError = false)]
+        public static partial bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
         public static IntPtr MakeLParam(int LoWord, int HiWord) {
             return new IntPtr((HiWord << 16) | (LoWord & 0xffff));

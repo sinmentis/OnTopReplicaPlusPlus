@@ -29,7 +29,7 @@ namespace OnTopReplica.TvMode {
     /// Owner-drawn list of windows: roomy rows with the program icon, the window title and the
     /// program name, Windows 11 style selection (tinted row with an accent pill).
     /// </summary>
-    sealed class WindowList : ListBox {
+    sealed partial class WindowList : ListBox {
 
         int _hot = -1;
 
@@ -66,8 +66,8 @@ namespace OnTopReplica.TvMode {
             }
         }
 
-        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
-        static extern int SetWindowTheme(IntPtr hwnd, string appName, string idList);
+        [LibraryImport("uxtheme.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial int SetWindowTheme(IntPtr hwnd, string appName, string idList);
 
         protected override void OnMouseMove(MouseEventArgs e) {
             base.OnMouseMove(e);

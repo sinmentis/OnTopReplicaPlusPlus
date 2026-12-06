@@ -8,7 +8,7 @@ namespace OnTopReplica.TvMode {
     /// Keeps a single tray application per user session: a second launch asks the running one
     /// to show its remote instead of adding another tray icon.
     /// </summary>
-    static class SingleInstance {
+    static partial class SingleInstance {
 
         const string MutexName = @"Local\OnTopReplicaPlusPlus.TrayApp";
 
@@ -45,16 +45,16 @@ namespace OnTopReplica.TvMode {
             PostMessage(HWND_BROADCAST, ShowMessage, IntPtr.Zero, IntPtr.Zero);
         }
 
-        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-        static extern uint RegisterWindowMessage(string lpString);
+        [LibraryImport("user32.dll", EntryPoint = "RegisterWindowMessageW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+        private static partial uint RegisterWindowMessage(string lpString);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", EntryPoint = "PostMessageW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+        private static partial bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        static extern bool AllowSetForegroundWindow(uint dwProcessId);
+        private static partial bool AllowSetForegroundWindow(uint dwProcessId);
 
     }
 

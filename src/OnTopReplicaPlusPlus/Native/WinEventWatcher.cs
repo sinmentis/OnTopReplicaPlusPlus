@@ -13,7 +13,7 @@ namespace OnTopReplica.Native {
     /// created the watcher (the UI thread). Bursts of events are coalesced into one
     /// <see cref="Changed"/> notification.
     /// </remarks>
-    sealed class WinEventWatcher : IDisposable {
+    sealed partial class WinEventWatcher : IDisposable {
 
         const uint WINEVENT_OUTOFCONTEXT = 0x0000;
         const uint WINEVENT_SKIPOWNPROCESS = 0x0002;
@@ -37,14 +37,14 @@ namespace OnTopReplica.Native {
 
         delegate void WinEventProc(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
 
-        [DllImport("user32.dll")]
-        static extern IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr module, WinEventProc callback, uint processId, uint threadId, uint flags);
+        [LibraryImport("user32.dll")]
+        private static partial IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr module, WinEventProc callback, uint processId, uint threadId, uint flags);
 
         [DllImport("user32.dll")]
         static extern bool UnhookWinEvent(IntPtr hook);
 
-        [DllImport("user32.dll")]
-        static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
+        [LibraryImport("user32.dll")]
+        private static partial IntPtr GetAncestor(IntPtr hwnd, uint flags);
 
         //Default event ranges: everything that changes which windows are visible, where and in which order
         static readonly uint[,] LayoutRanges = {

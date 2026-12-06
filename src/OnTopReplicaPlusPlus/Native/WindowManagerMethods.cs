@@ -7,31 +7,31 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// Common Win32 Window Manager native methods.
     /// </summary>
-    static class WindowManagerMethods {
+    static partial class WindowManagerMethods {
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetForegroundWindow();
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetForegroundWindow();
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr RealChildWindowFromPoint(IntPtr parent, NPoint point);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr RealChildWindowFromPoint(IntPtr parent, NPoint point);
 
         [return: MarshalAs(UnmanagedType.Bool)]
         public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+        public static partial bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool EnumChildWindows(IntPtr hWnd, EnumWindowsProc lpEnumFunc, IntPtr lParam);
+        public static partial bool EnumChildWindows(IntPtr hWnd, EnumWindowsProc lpEnumFunc, IntPtr lParam);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsWindowVisible(IntPtr hWnd);
+        public static partial bool IsWindowVisible(IntPtr hWnd);
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetDesktopWindow();
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetDesktopWindow();
 
         [DllImport("user32.dll")]
         static extern bool ClientToScreen(IntPtr hwnd, ref NPoint point);
@@ -69,11 +69,11 @@ namespace OnTopReplica.Native {
                 return new NPoint();
         }
 
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        public static extern IntPtr GetParent(IntPtr hWnd);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetParent(IntPtr hWnd);
 
-        [DllImport("User32", CharSet = CharSet.Auto)]
-        public static extern IntPtr SetParent(IntPtr hWndChild, IntPtr hWndParent);
+        [LibraryImport("User32")]
+        public static partial IntPtr SetParent(IntPtr hWndChild, IntPtr hWndParent);
 
         [DllImport("user32.dll", SetLastError = false)]
         public static extern bool SetForegroundWindow(IntPtr hwnd);
@@ -88,8 +88,8 @@ namespace OnTopReplica.Native {
             GW_ENABLEDPOPUP = 6
         }
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetWindow(IntPtr hwnd, GetWindowMode mode);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetWindow(IntPtr hwnd, GetWindowMode mode);
 
         /// <summary>
         /// Checks whether a window is a top-level window (has no owner nor parent window).

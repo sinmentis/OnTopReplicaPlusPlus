@@ -5,10 +5,10 @@ using System.Runtime.InteropServices;
 
 namespace OnTopReplica.Native {
     
-    static class WindowsSevenMethods {
+    static partial class WindowsSevenMethods {
 
-        [DllImport("shell32.dll")]
-        internal static extern void SetCurrentProcessExplicitAppUserModelID(
+        [LibraryImport("shell32.dll")]
+        internal static partial void SetCurrentProcessExplicitAppUserModelID(
             [MarshalAs(UnmanagedType.LPWStr)] string appId);
 
         [DllImport("shell32.dll")]

@@ -15,7 +15,7 @@ namespace OnTopReplica.Theming {
     /// "Light" or "Dark". "System" follows the current Windows apps theme.
     /// All colours live in <see cref="Palette"/> so they are easy to tweak.
     /// </remarks>
-    static class ThemeManager {
+    static partial class ThemeManager {
 
         /// <summary>Raised whenever the effective theme changes and views must re-apply it.</summary>
         public static event EventHandler ThemeChanged;
@@ -215,8 +215,8 @@ namespace OnTopReplica.Theming {
             }
         }
 
-        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-        static extern int SetWindowTheme(IntPtr hwnd, string appName, string idList);
+        [System.Runtime.InteropServices.LibraryImport("uxtheme.dll", StringMarshalling = System.Runtime.InteropServices.StringMarshalling.Utf16)]
+        private static partial int SetWindowTheme(IntPtr hwnd, string appName, string idList);
 
         static void ApplyComboBoxItemColors(ComboBox combo, bool dark) {
             if (combo is OnTopReplica.ImageComboBox)

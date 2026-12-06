@@ -7,7 +7,7 @@ namespace OnTopReplica.Native {
     /// Native helpers for the TV remote: low-level mouse hook, cursor positioning and
     /// system cursor replacement, top-level window z-order enumeration.
     /// </summary>
-    static class VirtualMouseMethods {
+    static partial class VirtualMouseMethods {
 
         #region Low-level mouse hook
 
@@ -36,46 +36,46 @@ namespace OnTopReplica.Native {
 
         public delegate IntPtr LowLevelMouseProc(int code, IntPtr wParam, IntPtr lParam);
 
-        [DllImport("user32.dll", SetLastError = true)]
-        public static extern IntPtr SetWindowsHookEx(int idHook, LowLevelMouseProc proc, IntPtr hMod, uint threadId);
+        [LibraryImport("user32.dll", EntryPoint = "SetWindowsHookExW", SetLastError = true)]
+        public static partial IntPtr SetWindowsHookEx(int idHook, LowLevelMouseProc proc, IntPtr hMod, uint threadId);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool UnhookWindowsHookEx(IntPtr hook);
+        public static partial bool UnhookWindowsHookEx(IntPtr hook);
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr wParam, IntPtr lParam);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr wParam, IntPtr lParam);
 
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-        public static extern IntPtr GetModuleHandle(string moduleName);
+        [LibraryImport("kernel32.dll", EntryPoint = "GetModuleHandleW", StringMarshalling = StringMarshalling.Utf16)]
+        public static partial IntPtr GetModuleHandle(string moduleName);
 
         #endregion
 
         #region Cursor
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SetCursorPos(int x, int y);
+        public static partial bool SetCursorPos(int x, int y);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetCursorPos(out NPoint point);
+        public static partial bool GetCursorPos(out NPoint point);
 
-        [DllImport("user32.dll", SetLastError = true)]
-        public static extern IntPtr CreateCursor(IntPtr hInst, int xHotSpot, int yHotSpot, int width, int height, byte[] andPlane, byte[] xorPlane);
+        [LibraryImport("user32.dll", SetLastError = true)]
+        public static partial IntPtr CreateCursor(IntPtr hInst, int xHotSpot, int yHotSpot, int width, int height, byte[] andPlane, byte[] xorPlane);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SetSystemCursor(IntPtr cursor, uint id);
+        public static partial bool SetSystemCursor(IntPtr cursor, uint id);
 
         public const uint SPI_SETCURSORS = 0x0057;
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SystemParametersInfo(uint action, uint param, IntPtr vParam, uint winIni);
+        public static partial bool SystemParametersInfo(uint action, uint param, IntPtr vParam, uint winIni);
 
-        [DllImport("user32.dll")]
-        public static extern int GetSystemMetrics(int index);
+        [LibraryImport("user32.dll")]
+        public static partial int GetSystemMetrics(int index);
 
         public const int SM_CXCURSOR = 13;
         public const int SM_CYCURSOR = 14;
@@ -87,34 +87,34 @@ namespace OnTopReplica.Native {
         public const uint GW_HWNDNEXT = 2;
         public const uint GA_ROOT = 2;
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetTopWindow(IntPtr hWnd);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetTopWindow(IntPtr hWnd);
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetWindow(IntPtr hWnd, uint cmd);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetWindow(IntPtr hWnd, uint cmd);
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetAncestor(IntPtr hWnd, uint flags);
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr WindowFromPoint(NPoint point);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr WindowFromPoint(NPoint point);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsIconic(IntPtr hWnd);
+        public static partial bool IsIconic(IntPtr hWnd);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsWindowVisible(IntPtr hWnd);
+        public static partial bool IsWindowVisible(IntPtr hWnd);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetWindowRect(IntPtr hWnd, out NRectangle rect);
+        public static partial bool GetWindowRect(IntPtr hWnd, out NRectangle rect);
 
         const int DWMWA_CLOAKED = 14;
 
-        [DllImport("dwmapi.dll")]
-        static extern int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out int value, int size);
+        [LibraryImport("dwmapi.dll")]
+        private static partial int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out int value, int size);
 
         /// <summary>Gets whether a window is cloaked (e.g. on another virtual desktop or a suspended UWP app).</summary>
         public static bool IsCloaked(IntPtr hWnd) {

@@ -6,7 +6,7 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// DWM helpers used to switch a window's title bar between light and dark.
     /// </summary>
-    static class DwmThemeMethods {
+    static partial class DwmThemeMethods {
 
         //Attribute id that toggles the immersive dark mode title bar.
         //20 on Windows 10 build 18985+ and Windows 11; 19 on earlier Windows 10 builds.
@@ -15,8 +15,8 @@ namespace OnTopReplica.Native {
         private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
         private const int DWMWCP_ROUND = 2;
 
-        [DllImport("dwmapi.dll", PreserveSig = true)]
-        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+        [LibraryImport("dwmapi.dll")]
+        private static partial int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         /// <summary>
         /// Requests a dark or light title bar for the given window. Best-effort: does

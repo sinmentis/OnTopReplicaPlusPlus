@@ -8,7 +8,7 @@ namespace OnTopReplica.Native {
     /// Native methods used to defeat browser "window occlusion" detection, which
     /// otherwise pauses video rendering in cloned Chromium/Firefox windows.
     /// </summary>
-    static class AntiOcclusionMethods {
+    static partial class AntiOcclusionMethods {
 
         public const uint EVENT_OBJECT_SHOW = 0x8002;
         public const uint EVENT_OBJECT_HIDE = 0x8003;
@@ -35,18 +35,18 @@ namespace OnTopReplica.Native {
             [MarshalAs(UnmanagedType.LPWStr)] public string lpszClassName;
         }
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr SetWinEventHook(
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr SetWinEventHook(
             uint eventMin, uint eventMax, IntPtr hmodWinEventProc,
             WinEventDelegate lpfnWinEventProc, uint idProcess, uint idThread, uint dwFlags);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool UnhookWinEvent(IntPtr hWinEventHook);
+        public static partial bool UnhookWinEvent(IntPtr hWinEventHook);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool NotifyWinEvent(uint eventType, IntPtr hwnd, int idObject, int idChild);
+        public static partial bool NotifyWinEvent(uint eventType, IntPtr hwnd, int idObject, int idChild);
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         public static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
@@ -54,17 +54,17 @@ namespace OnTopReplica.Native {
         [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         public static extern ushort RegisterClassW(ref WNDCLASS lpWndClass);
 
-        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-        public static extern IntPtr CreateWindowExW(
+        [LibraryImport("user32.dll", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+        public static partial IntPtr CreateWindowExW(
             uint dwExStyle, string lpClassName, string lpWindowName, uint dwStyle,
             int x, int y, int nWidth, int nHeight,
             IntPtr hWndParent, IntPtr hMenu, IntPtr hInstance, IntPtr lpParam);
 
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        public static extern IntPtr DefWindowProcW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr DefWindowProcW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-        public static extern IntPtr GetModuleHandleW(string lpModuleName);
+        [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16)]
+        public static partial IntPtr GetModuleHandleW(string lpModuleName);
 
     }
 

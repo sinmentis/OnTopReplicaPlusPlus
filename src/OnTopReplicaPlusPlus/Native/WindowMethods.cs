@@ -7,7 +7,7 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// Common Win32 methods for operating on windows.
     /// </summary>
-    static class WindowMethods {
+    static partial class WindowMethods {
 
         public static System.Drawing.Point GetCursorPos() {
             NPoint ret;
@@ -34,8 +34,8 @@ namespace OnTopReplica.Native {
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
         static extern int GetWindowText(IntPtr hWnd, [Out] StringBuilder lpString, int nMaxCount);
 
-        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
-        static extern int GetWindowTextLength(IntPtr hWnd);
+        [LibraryImport("user32.dll", EntryPoint = "GetWindowTextLengthW", SetLastError = true)]
+        private static partial int GetWindowTextLength(IntPtr hWnd);
 
         /// <summary>
         /// Gets a window's text via API call.
@@ -95,11 +95,11 @@ namespace OnTopReplica.Native {
             }
         }
 
-        [DllImport("user32.dll", EntryPoint = "GetWindowLong")]
-        static extern int GetWindowLong32(IntPtr hWnd, WindowLong nIndex);
+        [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW")]
+        private static partial int GetWindowLong32(IntPtr hWnd, WindowLong nIndex);
 
-        [DllImport("user32.dll", EntryPoint = "GetWindowLongPtr")]
-        static extern IntPtr GetWindowLongPtr64(IntPtr hWnd, WindowLong nIndex);
+        [LibraryImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+        private static partial IntPtr GetWindowLongPtr64(IntPtr hWnd, WindowLong nIndex);
 
         public static IntPtr SetWindowLong(IntPtr hWnd, WindowLong i, IntPtr dwNewLong) {
             if (IntPtr.Size == 8) {
@@ -110,11 +110,11 @@ namespace OnTopReplica.Native {
             }
         }
 
-        [DllImport("user32.dll", EntryPoint = "SetWindowLong")]
-        static extern int SetWindowLong32(IntPtr hWnd, WindowLong nIndex, int dwNewLong);
+        [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW")]
+        private static partial int SetWindowLong32(IntPtr hWnd, WindowLong nIndex, int dwNewLong);
 
-        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtr")]
-        static extern IntPtr SetWindowLongPtr64(IntPtr hWnd, WindowLong nIndex, IntPtr dwNewLong);
+        [LibraryImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+        private static partial IntPtr SetWindowLongPtr64(IntPtr hWnd, WindowLong nIndex, IntPtr dwNewLong);
 
         #region Window class
 
@@ -134,11 +134,11 @@ namespace OnTopReplica.Native {
             IconSmall = -34
         }
 
-        [DllImport("user32.dll", EntryPoint = "GetClassLongPtrW")]
-        static extern IntPtr GetClassLong64(IntPtr hWnd, int nIndex);
+        [LibraryImport("user32.dll", EntryPoint = "GetClassLongPtrW")]
+        private static partial IntPtr GetClassLong64(IntPtr hWnd, int nIndex);
 
-        [DllImport("user32.dll", EntryPoint = "GetClassLongW")]
-        static extern int GetClassLong32(IntPtr hWnd, int nIndex);
+        [LibraryImport("user32.dll", EntryPoint = "GetClassLongW")]
+        private static partial int GetClassLong32(IntPtr hWnd, int nIndex);
 
         public static IntPtr GetClassLong(IntPtr hWnd, ClassLong i) {
             if (IntPtr.Size == 8) {
@@ -151,8 +151,8 @@ namespace OnTopReplica.Native {
 
         #endregion
 
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetMenu(IntPtr hwnd);
+        [LibraryImport("user32.dll")]
+        public static partial IntPtr GetMenu(IntPtr hwnd);
 
         /// <summary>
         /// Converts client size rectangle to window rectangle, according to window styles.

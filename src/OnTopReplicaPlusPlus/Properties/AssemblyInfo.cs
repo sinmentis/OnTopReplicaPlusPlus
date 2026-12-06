@@ -1,10 +1,12 @@
 ﻿using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
+[assembly: SupportedOSPlatform("windows")]
 [assembly: AssemblyTitle("OnTopReplicaPlusPlus")]
 [assembly: AssemblyDescription("Real-time, always on top thumbnail of a window of your choice. Derived from OnTopReplica by Lorenz Cuno Klopfenstein and OnTopReplicaPlus by K1tsune12.")]
 [assembly: AssemblyConfiguration("")]

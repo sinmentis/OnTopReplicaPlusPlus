@@ -28,7 +28,7 @@ namespace OnTopReplica.Native {
     /// default endpoint routing through the undocumented AudioPolicyConfig factory
     /// (the same mechanism used by Windows' "App volume and device preferences").
     /// </summary>
-    static class AudioInterop {
+    static partial class AudioInterop {
 
         #region Endpoint enumeration (MMDevice API)
 
@@ -137,8 +137,8 @@ namespace OnTopReplica.Native {
             [PreserveSig] int GetValue(ref PropertyKey key, out PropVariant value);
         }
 
-        [DllImport("ole32.dll")]
-        static extern int PropVariantClear(ref PropVariant pvar);
+        [LibraryImport("ole32.dll")]
+        private static partial int PropVariantClear(ref PropVariant pvar);
 
         /// <summary>
         /// Lists the active audio render endpoints.
@@ -217,17 +217,17 @@ namespace OnTopReplica.Native {
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
         delegate int GetPersistedDefaultAudioEndpointFn(IntPtr self, uint processId, int flow, int role, out IntPtr deviceId);
 
-        [DllImport("combase.dll")]
-        static extern int RoGetActivationFactory(IntPtr activatableClassId, ref Guid iid, out IntPtr factory);
+        [LibraryImport("combase.dll")]
+        private static partial int RoGetActivationFactory(IntPtr activatableClassId, ref Guid iid, out IntPtr factory);
 
-        [DllImport("combase.dll", CharSet = CharSet.Unicode)]
-        static extern int WindowsCreateString(string sourceString, int length, out IntPtr hstring);
+        [LibraryImport("combase.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial int WindowsCreateString(string sourceString, int length, out IntPtr hstring);
 
-        [DllImport("combase.dll")]
-        static extern int WindowsDeleteString(IntPtr hstring);
+        [LibraryImport("combase.dll")]
+        private static partial int WindowsDeleteString(IntPtr hstring);
 
-        [DllImport("combase.dll")]
-        static extern IntPtr WindowsGetStringRawBuffer(IntPtr hstring, out uint length);
+        [LibraryImport("combase.dll")]
+        private static partial IntPtr WindowsGetStringRawBuffer(IntPtr hstring, out uint length);
 
         static IntPtr _factory = IntPtr.Zero;
         static readonly object _factoryLock = new object();

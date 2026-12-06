@@ -4,10 +4,10 @@ using System.Text;
 using System.Runtime.InteropServices;
 
 namespace OnTopReplica.Native {
-    static class InputMethods {
+    static partial class InputMethods {
 
-        [DllImport("user32.dll")]
-        static extern short GetKeyState(VirtualKeyState nVirtKey);
+        [LibraryImport("user32.dll")]
+        private static partial short GetKeyState(VirtualKeyState nVirtKey);
 
         const int KeyToggled = 0x1;
 

@@ -9,7 +9,7 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// Native methods for filesystem interop.
     /// </summary>
-    static class FilesystemMethods {
+    static partial class FilesystemMethods {
 
         /// <summary>
         /// Gets the path to the current user's download path.
@@ -43,8 +43,8 @@ namespace OnTopReplica.Native {
         
         static readonly Guid FolderDownloads = new Guid("374DE290-123F-4565-9164-39C4925E467B");
 
-        [DllImport("shell32.dll", CharSet = CharSet.Auto)]
-        private static extern int SHGetKnownFolderPath(ref Guid id, int flags, IntPtr token, out IntPtr path);
+        [LibraryImport("shell32.dll")]
+        private static partial int SHGetKnownFolderPath(ref Guid id, int flags, IntPtr token, out IntPtr path);
 
     }
 

@@ -7,7 +7,7 @@ namespace OnTopReplica.Native {
     /// <summary>
     /// Native helpers used by TV mode (window placement, cursor clipping, process lookup).
     /// </summary>
-    static class TvModeMethods {
+    static partial class TvModeMethods {
 
         public const long WS_CAPTION = 0x00C00000L;
         public const long WS_THICKFRAME = 0x00040000L;
@@ -39,44 +39,44 @@ namespace OnTopReplica.Native {
             }
         }
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetWindowPlacement(IntPtr hWnd, ref WindowPlacement placement);
+        public static partial bool GetWindowPlacement(IntPtr hWnd, ref WindowPlacement placement);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SetWindowPlacement(IntPtr hWnd, ref WindowPlacement placement);
+        public static partial bool SetWindowPlacement(IntPtr hWnd, ref WindowPlacement placement);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
+        public static partial bool SetWindowPos(IntPtr hWnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool ShowWindow(IntPtr hWnd, int cmdShow);
+        public static partial bool ShowWindow(IntPtr hWnd, int cmdShow);
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsWindow(IntPtr hWnd);
+        public static partial bool IsWindow(IntPtr hWnd);
 
-        [DllImport("user32.dll", SetLastError = true)]
+        [LibraryImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool ClipCursor(ref NRectangle rect);
+        public static partial bool ClipCursor(ref NRectangle rect);
 
-        [DllImport("user32.dll", EntryPoint = "ClipCursor")]
+        [LibraryImport("user32.dll", EntryPoint = "ClipCursor")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        static extern bool ClipCursorNull(IntPtr rect);
+        private static partial bool ClipCursorNull(IntPtr rect);
 
         public static void ReleaseCursorClip() {
             ClipCursorNull(IntPtr.Zero);
         }
 
-        [DllImport("user32.dll")]
+        [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetClipCursor(out NRectangle rect);
+        public static partial bool GetClipCursor(out NRectangle rect);
 
-        [DllImport("user32.dll")]
-        static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+        [LibraryImport("user32.dll")]
+        private static partial uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
 
         public static int GetWindowProcessId(IntPtr hWnd) {
             GetWindowThreadProcessId(hWnd, out uint pid);

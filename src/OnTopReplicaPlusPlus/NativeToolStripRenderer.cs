@@ -14,15 +14,15 @@ namespace Asztal.Szótár {
 		CommunicationsToolbar,
 		BrowserTabBar
 	}
-	
-	/// <summary>
-	/// Renders a toolstrip using the UxTheme API via VisualStyleRenderer. Visual styles must be supported for this to work; if you need to support other operating systems use
-	/// </summary>
-	class UXThemeToolStripRenderer : ToolStripSystemRenderer {
+
+    /// <summary>
+    /// Renders a toolstrip using the UxTheme API via VisualStyleRenderer. Visual styles must be supported for this to work; if you need to support other operating systems use
+    /// </summary>
+    partial class UXThemeToolStripRenderer : ToolStripSystemRenderer {
 		/// <summary>
 		/// It shouldn't be necessary to P/Invoke like this, however a bug in VisualStyleRenderer.GetMargins forces my hand.
 		/// </summary>
-		static internal class NativeMethods {
+		internal static partial class NativeMethods {
 			[StructLayout(LayoutKind.Sequential, Pack = 1)]
 			public struct MARGINS {
 				public int cxLeftWidth;
@@ -31,8 +31,8 @@ namespace Asztal.Szótár {
 				public int cyBottomHeight;
 			}
 
-			[DllImport("uxtheme", ExactSpelling = true)]
-			public extern static Int32 GetThemeMargins(IntPtr hTheme, IntPtr hdc, int iPartId, int iStateId, int iPropId, IntPtr rect, out MARGINS pMargins);
+			[LibraryImport("uxtheme")]
+			public static partial Int32 GetThemeMargins(IntPtr hTheme, IntPtr hdc, int iPartId, int iStateId, int iPropId, IntPtr rect, out MARGINS pMargins);
 		}
 
 		//See http://msdn2.microsoft.com/en-us/library/bb773210.aspx - "Parts and States"
