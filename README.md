@@ -1,28 +1,32 @@
 ﻿# OnTopReplicaPlusPlus
 
-A real-time, always-on-top clone of any window you choose. For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+Show any window somewhere else while you keep working: full screen on a TV connected as an extended
+display (with its sound, controlled from your own screen), or in a small always-on-top window on your
+own screen. For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
 
 OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.com/K1tsune12/OnTopReplicaPlus) by K1tsune12, which is itself a fork of [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein. All credit for the original app goes to its author, and for the OnTopReplicaPlus improvements (saved settings, dark theme, quality-of-life fixes) to K1tsune12. This project is not affiliated with or endorsed by either of them.
 
-## What it does
-Pick any window and OnTopReplicaPlusPlus shows a live, always-on-top copy of it. Handy for watching a video or a background task while you work.
+## Using it
+OnTopReplicaPlusPlus runs from the notification area (system tray) and has a single window. Click the
+tray icon to open it, pick a window from the list and choose where to show it:
 
-## Features
-- Clone any window and keep it always on top.
-- Crop to a region, and save regions for later.
-- Auto-resize and lock to any screen corner.
-- Adjustable opacity.
-- Click-forwarding (interact with the clone) and click-through (use it as an overlay).
-- Group-switch mode that cycles through a set of windows.
+- **A screen (TV)** – see *TV mode* below.
+- **This screen – small window on top (no TV)** – a live copy of the window in a small window that
+  stays on top of everything (picture-in-picture). Double-click the picture to jump to the window.
+  - **Select area…** (in the **⋯** menu) crops the picture: drag over the part you want to keep;
+    Esc cancels. **Show whole window** undoes it.
+  - Ctrl+click several windows in the list before opening the small window and they take turns:
+    the small window always shows the one you used least recently.
+  - Browser videos keep playing in the small window when you switch to another window.
 
-## Added in OnTopReplicaPlus
-- Settings saved automatically and kept between sessions.
-- Light and dark theme.
-- Optional system tray icon.
-- Keeps cloned browser videos playing instead of freezing when you switch windows.
-- Cycle saved regions with a hotkey (Ctrl+Shift+R), double-click to jump to the source window.
-- Launch on a chosen monitor with /screen=N.
-- Full Brazilian Portuguese translation.
+Click **Stop** in the window or in the tray menu to end either mode. The **⋯** menu also has:
+- **Opacity** of the window while showing a TV picture or the small window.
+- **Settings…** – interface language and light/dark theme (both apply immediately), and two global
+  shortcuts: show/hide the window (default Ctrl+Shift+O) and put the current window into the small
+  window (default Ctrl+Shift+C).
+- **About…** and **Exit**.
+
+Starting OnTopReplicaPlusPlus again while it is running just brings up its window.
 
 ## TV mode (added in OnTopReplicaPlusPlus)
 Watch a window on a TV connected as an extended display while you keep working on your own screen,
@@ -41,10 +45,6 @@ OnTopReplicaPlusPlus starts in the notification area (system tray). Click its ic
    real mouse cannot wander onto it.
 4. Click **Stop** (or *Stop sending to TV* in the tray menu) to restore the window, its sound and the
    mouse. Closing the window or disconnecting the TV stops automatically.
-
-The classic always-on-top clone window is still available from the tray menu (*Classic clone window*)
-or by starting OnTopReplicaPlusPlus with command-line options. Changing the language in its settings
-applies immediately everywhere, without a restart.
 
 The TV shows the real window at the display's native resolution and refresh rate: Windows drives it
 directly, nothing is captured and re-sent, and OnTopReplicaPlusPlus never changes display modes.

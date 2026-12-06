@@ -1,0 +1,221 @@
+using System;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
+using OnTopReplica.Properties;
+using OnTopReplica.Theming;
+
+namespace OnTopReplica.TvMode {
+
+    /// <summary>
+    /// Settings: interface language, theme and the two global shortcuts. Language and theme
+    /// apply immediately; shortcuts are saved and re-registered when the form closes.
+    /// </summary>
+    sealed class SettingsForm : Form {
+
+        sealed class LanguageEntry {
+            public string Name;
+            public string Culture;
+            public Image Flag;
+        }
+
+        static readonly LanguageEntry[] Languages = {
+            new LanguageEntry { Name = "English", Culture = "en-US", Flag = Resources.flag_usa },
+            new LanguageEntry { Name = "简体中文", Culture = "zh-CN", Flag = Resources.flag_china },
+            new LanguageEntry { Name = "繁體中文", Culture = "zh-TW", Flag = Resources.flag_taiwan },
+            new LanguageEntry { Name = "Čeština", Culture = "cs-CZ", Flag = Resources.flag_czech },
+            new LanguageEntry { Name = "Dansk", Culture = "da-DK", Flag = Resources.flag_danish },
+            new LanguageEntry { Name = "Deutsch", Culture = "de-DE", Flag = Resources.flag_germany },
+            new LanguageEntry { Name = "Español", Culture = "es-ES", Flag = Resources.flag_spanish },
+            new LanguageEntry { Name = "Italiano", Culture = "it-IT", Flag = Resources.flag_ita },
+            new LanguageEntry { Name = "Polski", Culture = "pl-PL", Flag = Resources.flag_poland },
+            new LanguageEntry { Name = "Português", Culture = "pt-BR", Flag = Resources.flag_brazil },
+            new LanguageEntry { Name = "日本語", Culture = "ja-JP", Flag = Resources.help },
+        };
+
+        readonly Label _languageLabel;
+        readonly ImageComboBox _language;
+        readonly ImageList _flags;
+        readonly Label _themeLabel;
+        readonly ComboBox _theme;
+        readonly Label _hotkeysLabel;
+        readonly Label _remoteKeyLabel;
+        readonly HotKeyTextBox _remoteKey;
+        readonly Label _pipKeyLabel;
+        readonly HotKeyTextBox _pipKey;
+        readonly Label _hotkeyHint;
+        readonly Button _close;
+        bool _loading;
+
+        public SettingsForm() {
+            Icon = Resources.new_flat_icon;
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScaleDimensions = new SizeF(96f, 96f);
+            Font = new Font("Segoe UI", 9.75f);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            KeyPreview = true;
+
+            var layout = new TableLayoutPanel {
+                ColumnCount = 2,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(18, 16, 18, 14)
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 240f));
+
+            _flags = new ImageList { ImageSize = new Size(16, 16), ColorDepth = ColorDepth.Depth32Bit };
+            _language = new ImageComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, IconList = _flags, Margin = new Padding(0, 3, 0, 8) };
+            foreach (var entry in Languages) {
+                _flags.Images.Add(entry.Flag);
+                _language.Items.Add(new ImageComboBoxItem(entry.Name, _flags.Images.Count - 1) { Tag = entry.Culture });
+            }
+            _language.SelectedIndexChanged += Language_Changed;
+
+            _theme = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 8) };
+            _theme.Items.AddRange(new object[] { string.Empty, string.Empty, string.Empty });
+            _theme.SelectedIndexChanged += Theme_Changed;
+
+            _remoteKey = new HotKeyTextBox { Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
+            _pipKey = new HotKeyTextBox { Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
+
+            _hotkeyHint = new Label { AutoSize = true, MaximumSize = new Size(LogicalToDeviceUnits(380), 0), Margin = new Padding(0, 2, 0, 10) };
+            _close = new Button { AutoSize = true, Anchor = AnchorStyles.Right, Margin = new Padding(0, 4, 0, 0), DialogResult = DialogResult.OK };
+            //No CancelButton: Esc is how a shortcut box is cleared
+            AcceptButton = _close;
+
+            int row = 0;
+            layout.Controls.Add(_languageLabel = FieldLabel(), 0, row);
+            layout.Controls.Add(_language, 1, row++);
+            layout.Controls.Add(_themeLabel = FieldLabel(), 0, row);
+            layout.Controls.Add(_theme, 1, row++);
+            _hotkeysLabel = new Label { AutoSize = true, Font = new Font("Segoe UI Semibold", 9.75f), Margin = new Padding(0, 10, 0, 4) };
+            layout.Controls.Add(_hotkeysLabel, 0, row);
+            layout.SetColumnSpan(_hotkeysLabel, 2);
+            row++;
+            layout.Controls.Add(_remoteKeyLabel = FieldLabel(), 0, row);
+            layout.Controls.Add(_remoteKey, 1, row++);
+            layout.Controls.Add(_pipKeyLabel = FieldLabel(), 0, row);
+            layout.Controls.Add(_pipKey, 1, row++);
+            layout.Controls.Add(_hotkeyHint, 0, row);
+            layout.SetColumnSpan(_hotkeyHint, 2);
+            row++;
+            layout.Controls.Add(_close, 1, row);
+            Controls.Add(layout);
+
+            _remoteKey.Text = Settings.Default.HotKeyShowHide;
+            _pipKey.Text = Settings.Default.HotKeyCloneCurrent;
+            LoadSelections();
+            ApplyStrings();
+
+            Localization.LanguageChanged += Localization_LanguageChanged;
+            ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
+        }
+
+        /// <summary>The shortcuts as edited (applied by the owner after closing).</summary>
+        public string RemoteHotKey { get { return _remoteKey.Text; } }
+
+        public string PipHotKey { get { return _pipKey.Text; } }
+
+        protected override void OnLoad(EventArgs e) {
+            base.OnLoad(e);
+            ThemeManager.ApplyTheme(this);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e) {
+            Localization.LanguageChanged -= Localization_LanguageChanged;
+            ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
+            base.OnFormClosed(e);
+        }
+
+        protected override void Dispose(bool disposing) {
+            if (disposing)
+                _flags.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private static Label FieldLabel() {
+            return new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 3, 14, 8) };
+        }
+
+        private void LoadSelections() {
+            _loading = true;
+
+            var current = CultureInfo.CurrentUICulture;
+            int index = 0;
+            for (int i = 0; i < Languages.Length; i++) {
+                var culture = CultureInfo.GetCultureInfo(Languages[i].Culture);
+                if (culture.Equals(current)) {
+                    index = i;
+                    break;
+                }
+                if (culture.TwoLetterISOLanguageName == current.TwoLetterISOLanguageName && index == 0)
+                    index = i;
+            }
+            _language.SelectedIndex = index;
+
+            switch (ThemeManager.Preference) {
+                case "Light": _theme.SelectedIndex = 1; break;
+                case "Dark": _theme.SelectedIndex = 2; break;
+                default: _theme.SelectedIndex = 0; break;
+            }
+
+            _loading = false;
+        }
+
+        private void ApplyStrings() {
+            Text = Strings.SettingsTitle;
+            _languageLabel.Text = Strings.SettingsLanguageTitle;
+            _themeLabel.Text = Strings.SettingsThemeTitle;
+            _hotkeysLabel.Text = Strings.SettingsHotKeyTitle;
+            _remoteKeyLabel.Text = Strings.SettingsHotKeyRemote;
+            _pipKeyLabel.Text = Strings.SettingsHotKeyPip;
+            _hotkeyHint.Text = Strings.SettingsHotKeyHint;
+            _close.Text = Strings.MenuClose;
+
+            _loading = true;
+            int theme = _theme.SelectedIndex;
+            _theme.Items[0] = Strings.SettingsThemeSystem;
+            _theme.Items[1] = Strings.SettingsThemeLight;
+            _theme.Items[2] = Strings.SettingsThemeDark;
+            _theme.SelectedIndex = theme;
+            _loading = false;
+        }
+
+        private void Language_Changed(object sender, EventArgs e) {
+            if (_loading || !(_language.SelectedItem is ImageComboBoxItem item))
+                return;
+
+            var culture = CultureInfo.GetCultureInfo((string)item.Tag);
+            Settings.Default.Language = culture;
+            Localization.Apply(culture);
+        }
+
+        private void Theme_Changed(object sender, EventArgs e) {
+            if (_loading)
+                return;
+
+            switch (_theme.SelectedIndex) {
+                case 1: ThemeManager.SetPreference("Light"); break;
+                case 2: ThemeManager.SetPreference("Dark"); break;
+                default: ThemeManager.SetPreference("System"); break;
+            }
+        }
+
+        private void Localization_LanguageChanged(object sender, EventArgs e) {
+            ApplyStrings();
+        }
+
+        private void ThemeManager_ThemeChanged(object sender, EventArgs e) {
+            ThemeManager.ApplyTheme(this);
+        }
+
+    }
+
+}

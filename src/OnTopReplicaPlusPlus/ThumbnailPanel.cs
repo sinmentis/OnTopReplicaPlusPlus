@@ -135,7 +135,7 @@ namespace OnTopReplica {
 
                 //Refresh gui
                 UpdateThubmnail();
-                _labelGlass.Visible = !value;
+                _labelGlass.Visible = !value && !IsShowingThumbnail;
                 this.Invalidate();
             }
         }
@@ -211,6 +211,16 @@ namespace OnTopReplica {
 
         protected override void OnResize(EventArgs eventargs) {
             base.OnResize(eventargs);
+            UpdateThubmnail();
+        }
+
+        protected override void OnLocationChanged(EventArgs e) {
+            base.OnLocationChanged(e);
+            UpdateThubmnail();
+        }
+
+        protected override void OnVisibleChanged(EventArgs e) {
+            base.OnVisibleChanged(e);
             UpdateThubmnail();
         }
 
@@ -315,10 +325,15 @@ namespace OnTopReplica {
 
                     System.Diagnostics.Debug.WriteLine("Fitting {0} inside {1} as {2}. Padding {3},{4}.", sourceSize, Size, _thumbnailSize, _padWidth, _padHeight);
 
-                    var target = new Rectangle(_padWidth, _padHeight, _thumbnailSize.Width, _thumbnailSize.Height);
+                    //DWM positions the thumbnail relative to the owner form's client area
+                    var offset = Point.Empty;
+                    if (TopLevelControl is Form owner && owner.IsHandleCreated && IsHandleCreated)
+                        offset = owner.PointToClient(PointToScreen(Point.Empty));
+
+                    var target = new Rectangle(offset.X + _padWidth, offset.Y + _padHeight, _thumbnailSize.Width, _thumbnailSize.Height);
                     Rectangle source = (_regionEnabled) ? _currentRegion.ComputeRegionRectangle(_thumbnail.GetSourceSize()) : new Rectangle(Point.Empty, _thumbnail.GetSourceSize());
 
-                    _thumbnail.Update(target, source, ThumbnailOpacity, true, true);
+                    _thumbnail.Update(target, source, ThumbnailOpacity, Visible, true);
                 }
                 catch {
                     //Any error updating the thumbnail forces to unset (handle may not be valid anymore)

@@ -55,47 +55,5 @@ namespace OnTopReplica {
         public virtual void PreHandleFormInit() {
         }
 
-        /// <summary>
-        /// Initializes a form after its handle has been created.
-        /// </summary>
-        /// <param name="form">Form to initialize.</param>
-        public virtual void PostHandleFormInit(MainForm form) {
-        }
-
-        /// <summary>
-        /// Called before closing a form. Called once during a form's lifetime.
-        /// </summary>
-        public virtual void CloseForm(MainForm form) {
-        }
-
-        /// <summary>
-        /// Hides the main form in a way that it can be restored later by the user.
-        /// </summary>
-        /// <param name="form">Form to hide.</param>
-        public virtual void HideForm(MainForm form) {
-        }
-
-        /// <summary>
-        /// Gets whether the form is currently hidden or not.
-        /// </summary>
-        public virtual bool IsHidden(MainForm form) {
-            return false;
-        }
-
-        /// <summary>
-        /// Restores the main form to its default state after is has been hidden.
-        /// Can be called whether the form is hidden or not.
-        /// </summary>
-        /// <param name="form">Form to restore.</param>
-        public virtual void RestoreForm(MainForm form) {
-        }
-
-        /// <summary>
-        /// Called when the form changes its state, without calling into <see cref="RestoreForm"/> or <see cref="HideForm"/>.
-        /// Enables inheritors to update the form's state on each state change.
-        /// </summary>
-        public virtual void OnFormStateChange(MainForm form) {
-        }
-
     }
 }

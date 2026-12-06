@@ -2036,5 +2036,162 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeEnded", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show a window elsewhere.
+        /// </summary>
+        internal static string SetupTitle {
+            get {
+                return ResourceManager.GetString("SetupTitle", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Show on.
+        /// </summary>
+        internal static string TvModeTarget {
+            get {
+                return ResourceManager.GetString("TvModeTarget", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to This screen – small window on top (no TV).
+        /// </summary>
+        internal static string PipTarget {
+            get {
+                return ResourceManager.GetString("PipTarget", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Open small window.
+        /// </summary>
+        internal static string PipStart {
+            get {
+                return ResourceManager.GetString("PipStart", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a live copy of the window in a small window that stays on top of this screen. Ctrl+click several windows and the small window always shows the one you are not using..
+        /// </summary>
+        internal static string PipHint {
+            get {
+                return ResourceManager.GetString("PipHint", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Small window: {0}.
+        /// </summary>
+        internal static string PipShowing {
+            get {
+                return ResourceManager.GetString("PipShowing", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Small window ({1} windows take turns): {0}.
+        /// </summary>
+        internal static string PipGroupShowing {
+            get {
+                return ResourceManager.GetString("PipGroupShowing", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Double-click the picture to jump to the window.  ⋯ → Select area to show only part of it..
+        /// </summary>
+        internal static string PipViewHint {
+            get {
+                return ResourceManager.GetString("PipViewHint", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Drag over the picture to choose the area to show. Esc cancels..
+        /// </summary>
+        internal static string PipRegionHint {
+            get {
+                return ResourceManager.GetString("PipRegionHint", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped: the window was closed..
+        /// </summary>
+        internal static string PipEnded {
+            get {
+                return ResourceManager.GetString("PipEnded", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Select area….
+        /// </summary>
+        internal static string MenuSelectRegion {
+            get {
+                return ResourceManager.GetString("MenuSelectRegion", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Show whole window.
+        /// </summary>
+        internal static string MenuWholeWindow {
+            get {
+                return ResourceManager.GetString("MenuWholeWindow", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Current window → small window.
+        /// </summary>
+        internal static string SettingsHotKeyPip {
+            get {
+                return ResourceManager.GetString("SettingsHotKeyPip", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Show/hide this window.
+        /// </summary>
+        internal static string SettingsHotKeyRemote {
+            get {
+                return ResourceManager.GetString("SettingsHotKeyRemote", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Click a box and press the shortcut; Backspace clears it. Shortcuts work even when the app is in the background..
+        /// </summary>
+        internal static string SettingsHotKeyHint {
+            get {
+                return ResourceManager.GetString("SettingsHotKeyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show any window on a TV or in a small always-on-top window while you keep working..
+        /// </summary>
+        internal static string AboutTagline {
+            get {
+                return ResourceManager.GetString("AboutTagline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either..
+        /// </summary>
+        internal static string AboutAttribution {
+            get {
+                return ResourceManager.GetString("AboutAttribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Project page on GitHub.
+        /// </summary>
+        internal static string AboutProjectPage {
+            get {
+                return ResourceManager.GetString("AboutProjectPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check for updates (releases).
+        /// </summary>
+        internal static string AboutReleases {
+            get {
+                return ResourceManager.GetString("AboutReleases", resourceCulture);
+            }
+        }
     }
 }

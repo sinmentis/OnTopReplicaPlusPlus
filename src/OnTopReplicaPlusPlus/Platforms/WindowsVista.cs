@@ -15,25 +15,6 @@ namespace OnTopReplica.Platforms {
             return true;
         }
 
-        public override void PostHandleFormInit(MainForm form) {
-            DwmManager.SetWindowFlip3dPolicy(form, WindowsFormsAero.Flip3DPolicy.ExcludeAbove);
-
-            //The tray icon (and hiding from the taskbar) is now managed by MainForm,
-            //driven by the ShowTrayIcon setting, so it works on every platform.
-        }
-
-        public override bool IsHidden(MainForm form) {
-            return !form.Visible;
-        }
-
-        public override void HideForm(MainForm form) {
-            form.Hide();
-        }
-
-        public override void RestoreForm(MainForm form) {
-            form.Show();
-        }
-
     }
 
 }

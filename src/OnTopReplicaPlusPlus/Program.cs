@@ -4,7 +4,6 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
-using OnTopReplica.StartupOptions;
 using OnTopReplica.Update;
 
 namespace OnTopReplica {
@@ -50,54 +49,28 @@ namespace OnTopReplica {
                 Settings.Default.MustUpdate = false;
             }
 
-            //Load startup options
-            var options = StartupOptions.Factory.CreateOptions(args);
-            string optionsMessage = options.DebugMessage;
-            if (!string.IsNullOrEmpty(optionsMessage)) { //show dialog if debug message present or if parsing failed
-                var dlg = new CommandLineReportForm(options.Status, optionsMessage);
-                dlg.ShowDialog();
-            }
-            if (options.Status == CliStatus.Information || options.Status == CliStatus.Error)
-                return;
-            
             //Load language
             Localization.Initialize(Settings.Default.Language);
 
-            //One tray application per session. A second plain launch just brings up the running
-            //remote; a launch with command line options opens an extra classic clone window
-            //(several clones at once, as in OnTopReplica) without a tray icon of its own.
-            bool isTrayInstance = TvMode.SingleInstance.TryClaim();
-            if (!isTrayInstance && args.Length == 0) {
-                Log.Write("Already running: showing the existing remote");
+            //One instance per session: a second launch just brings up the running window
+            if (!TvMode.SingleInstance.TryClaim()) {
+                Log.Write("Already running: showing the existing window");
                 TvMode.SingleInstance.SignalRunningInstance();
                 return;
             }
 
-            if (isTrayInstance) {
-                //Undo TV mode state left behind by a session that did not exit cleanly
-                TvMode.CursorHider.RestoreIfLeftHidden();
-                TvMode.AudioRouter.RestorePending();
-                Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
+            //Undo TV mode state left behind by a session that did not exit cleanly
+            TvMode.CursorHider.RestoreIfLeftHidden();
+            TvMode.AudioRouter.RestorePending();
+            Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
-                //Runs from the tray: the TV remote is the main surface, the classic clone window opens
-                //on demand (or right away when started with command line options)
-                using (var app = new TvMode.TrayApp(options, args.Length > 0, CreateMainForm)) {
-                    InitializeUpdates(app.UpdateHost);
+            using (var app = new TvMode.TrayApp()) {
+                InitializeUpdates(app.UpdateHost);
 
-                    Log.Write("Entering application loop");
-                    Application.Run(app);
-                }
-                TvMode.SingleInstance.Release();
+                Log.Write("Entering application loop");
+                Application.Run(app);
             }
-            else {
-                using (var form = CreateMainForm(options)) {
-                    form.FormClosed += (s, e) => PersistMainFormState(form);
-                    InitializeUpdates(form);
-
-                    Log.Write("Entering application loop (classic clone only)");
-                    Application.Run(form);
-                }
-            }
+            TvMode.SingleInstance.Release();
 
             Log.Write("Persisting settings");
             Settings.Default.Save();
@@ -110,45 +83,6 @@ namespace OnTopReplica {
             Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
             //Automatic update checking is disabled in this fork: updates are obtained
             //manually from the GitHub releases page (see the About panel's button).
-        }
-
-        static MainForm CreateMainForm(Options options) {
-            return new MainForm(options ?? StartupOptions.Factory.CreateOptions(new string[0]));
-        }
-
-        /// <summary>
-        /// Stores the classic clone window's state so it is restored next time it opens.
-        /// </summary>
-        public static void PersistMainFormState(MainForm form) {
-            //Re-enable chrome to store correct position (position is stored always WITH chrome: when restoring fails, the position stays ok)
-            Settings.Default.RestoreLastShowChrome = form.IsChromeVisible;
-            if (!form.IsChromeVisible)
-                form.IsChromeVisible = true;
-
-            Log.Write("Last position before closing: {0}, size: {1}", form.Location, form.Size);
-            Settings.Default.RestoreLastPosition = form.Location;
-            Settings.Default.RestoreLastSize = form.ClientSize;
-
-            //Persist the current opacity so it is restored on the next launch
-            Settings.Default.Opacity = (byte)Math.Round(form.Opacity * 255.0);
-
-            //Store last thumbnail, if any
-            if (form.ThumbnailPanel.IsShowingThumbnail && form.CurrentThumbnailWindowHandle != null) {
-                Settings.Default.RestoreLastWindowTitle = form.CurrentThumbnailWindowHandle.Title;
-                Settings.Default.RestoreLastWindowHwnd = form.CurrentThumbnailWindowHandle.Handle.ToInt64();
-                Settings.Default.RestoreLastWindowClass = form.CurrentThumbnailWindowHandle.Class;
-            }
-            else {
-                Settings.Default.RestoreLastWindowTitle = string.Empty;
-                Settings.Default.RestoreLastWindowHwnd = 0;
-                Settings.Default.RestoreLastWindowClass = string.Empty;
-            }
-
-            //Store the last selected region (crop), if any, so it can be re-applied next time.
-            Settings.Default.RestoreLastRegion = form.SelectedThumbnailRegion;
-            Log.Write("Persisting last region: {0}", (object)form.SelectedThumbnailRegion ?? "(none)");
-
-            Settings.Default.Save();
         }
 
         /// <summary>

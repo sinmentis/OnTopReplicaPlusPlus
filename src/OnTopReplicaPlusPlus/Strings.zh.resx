@@ -173,7 +173,7 @@
     <value>一个轻量，实时，永远置顶的缩略图窗口。</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>关于OnTopReplica</value>
+    <value>关于 OnTopReplicaPlusPlus</value>
   </data>
   <data name="AboutTranslators" xml:space="preserve">
     <value>翻译者：{0}</value>
@@ -669,7 +669,7 @@ OnTopReplica会关闭并应用更新。</value>
     <value>打开电视遥控器</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
-    <value>停止投放</value>
+    <value>停止</value>
   </data>
   <data name="TrayClassic" xml:space="preserve">
     <value>经典副本窗口</value>
@@ -748,5 +748,74 @@ OnTopReplica会关闭并应用更新。</value>
   </data>
   <data name="MenuTrayIconTT" xml:space="preserve">
     <value>不在任务栏显示此窗口。可从通知区域的 OnTopReplicaPlusPlus 图标重新打开。</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>主题：</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>把窗口显示到…</value>
+  </data>
+  <data name="TvModeTarget" xml:space="preserve">
+    <value>显示到</value>
+  </data>
+  <data name="PipTarget" xml:space="preserve">
+    <value>本屏置顶小窗（不投屏）</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>打开小窗</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>在本屏用一个置顶小窗实时显示所选窗口。按住 Ctrl 多选几个窗口，小窗会自动显示你当前没在用的那个。</value>
+  </data>
+  <data name="PipShowing" xml:space="preserve">
+    <value>小窗：{0}</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>小窗（{1} 个窗口轮换）：{0}</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>双击画面跳到原窗口。⋯ → 选择显示区域，可只显示一部分。</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>在画面上拖出要显示的区域，Esc 取消。</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>已停止：窗口已关闭。</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>选择显示区域…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>显示整个窗口</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>当前窗口放进小窗</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>显示/隐藏本窗口</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>点击输入框后按下快捷键；按退格键清除。程序在后台时快捷键同样有效。</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>把任意窗口显示到电视上，或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
+  </data>
+  <data name="AboutAttribution" xml:space="preserve">
+    <value>衍生自 K1tsune12 的 OnTopReplicaPlus，后者又源自 Lorenz Cuno Klopfenstein 的 OnTopReplica。本项目与二者无关联，也未获其认可。</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>GitHub 项目主页</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>检查更新（发布页）</value>
   </data>
 </root>

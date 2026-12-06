@@ -173,7 +173,7 @@
     <value>A lightweight, real-time, always on top thumbnail of a window of your choice.</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>About OnTopReplica</value>
+    <value>About OnTopReplicaPlusPlus</value>
   </data>
   <data name="AboutTranslators" xml:space="preserve">
     <value>Translators: {0}</value>
@@ -728,7 +728,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Open TV remote</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
-    <value>Stop sending to TV</value>
+    <value>Stop</value>
   </data>
   <data name="TrayClassic" xml:space="preserve">
     <value>Classic clone window</value>
@@ -801,5 +801,62 @@ OnTopReplica will be closed and the update installed.</value>
   </data>
   <data name="TvModeEnded" xml:space="preserve">
     <value>Stopped: the window was closed or the TV was disconnected.</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Show a window elsewhere</value>
+  </data>
+  <data name="TvModeTarget" xml:space="preserve">
+    <value>Show on</value>
+  </data>
+  <data name="PipTarget" xml:space="preserve">
+    <value>This screen – small window on top (no TV)</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Open small window</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Shows a live copy of the window in a small window that stays on top of this screen. Ctrl+click several windows and the small window always shows the one you are not using.</value>
+  </data>
+  <data name="PipShowing" xml:space="preserve">
+    <value>Small window: {0}</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>Small window ({1} windows take turns): {0}</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Double-click the picture to jump to the window.  ⋯ → Select area to show only part of it.</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Drag over the picture to choose the area to show. Esc cancels.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Stopped: the window was closed.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Select area…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Show whole window</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Current window → small window</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Show/hide this window</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Click a box and press the shortcut; Backspace clears it. Shortcuts work even when the app is in the background.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Show any window on a TV or in a small always-on-top window while you keep working.</value>
+  </data>
+  <data name="AboutAttribution" xml:space="preserve">
+    <value>Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Project page on GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Check for updates (releases)</value>
   </data>
 </root>
