@@ -1,4 +1,5 @@
 ﻿using System;
+using Microsoft.Win32;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -87,7 +88,13 @@ namespace OnTopReplica.TvMode {
         readonly ToolStripMenuItem _aboutItem;
         readonly ToolStripMenuItem _exitItem;
 
-        readonly Timer _pipTimer;
+        //Small window: notices closed windows and title changes of the windows shown
+        readonly WinEventWatcher _pipWatcher = new WinEventWatcher(50, 0, new uint[,] {
+            { WinEventWatcher.EVENT_OBJECT_DESTROY, WinEventWatcher.EVENT_OBJECT_DESTROY },
+            { WinEventWatcher.EVENT_OBJECT_NAMECHANGE, WinEventWatcher.EVENT_OBJECT_NAMECHANGE }
+        });
+        IDisposable _audioWatcher;
+        Timer _deviceRefreshTimer;
         readonly Timer _overlayTimer;
         PipOverlay _overlay;
         bool _chromeless;
@@ -338,8 +345,14 @@ namespace OnTopReplica.TvMode {
 
             #endregion
 
-            _pipTimer = new Timer { Interval = 1000 };
-            _pipTimer.Tick += PipTimer_Tick;
+            _pipWatcher.Changed += (s, e) => PipWindowsChanged();
+            //Displays and audio devices come and go: refresh the lists (coalesced) when they do
+            _deviceRefreshTimer = new Timer { Interval = 300 };
+            _deviceRefreshTimer.Tick += (s, e) => {
+                _deviceRefreshTimer.Stop();
+                RefreshDevices();
+            };
+            SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
             _overlayTimer = new Timer { Interval = 150 };
             _overlayTimer.Tick += (s, e) => UpdateOverlayVisibility();
 
@@ -489,6 +502,13 @@ namespace OnTopReplica.TvMode {
 
             ApplyTheme();
             ReloadLists();
+
+            try {
+                _audioWatcher = AudioInterop.WatchEndpoints(ScheduleDeviceRefresh);
+            }
+            catch (Exception ex) {
+                Log.WriteException("Unable to watch audio devices", ex);
+            }
         }
 
         protected override void OnActivated(EventArgs e) {
@@ -528,7 +548,10 @@ namespace OnTopReplica.TvMode {
                 ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
                 Localization.LanguageChanged -= Localization_LanguageChanged;
                 _session?.Dispose();
-                _pipTimer.Dispose();
+                SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
+                _audioWatcher?.Dispose();
+                _pipWatcher.Dispose();
+                _deviceRefreshTimer.Dispose();
                 _overlayTimer.Dispose();
                 _overlay?.Dispose();
                 _moreMenu.Dispose();
@@ -700,6 +723,38 @@ namespace OnTopReplica.TvMode {
         #endregion
 
         #region Lists
+
+        private void SystemEvents_DisplaySettingsChanged(object sender, EventArgs e) {
+            ScheduleDeviceRefresh();
+        }
+
+        /// <summary>Thread-safe: asks for the display and audio lists to be reloaded shortly.</summary>
+        private void ScheduleDeviceRefresh() {
+            if (IsDisposed || !IsHandleCreated)
+                return;
+            try {
+                BeginInvoke((Action)(() => {
+                    if (IsDisposed)
+                        return;
+                    _deviceRefreshTimer.Stop();
+                    _deviceRefreshTimer.Start();
+                }));
+            }
+            catch (InvalidOperationException) {
+                //Handle destroyed meanwhile
+            }
+        }
+
+        /// <summary>Reloads displays and audio devices, keeping the current choices when they still exist.</summary>
+        private void RefreshDevices() {
+            var audio = (_audio.SelectedItem as AudioItem)?.Id;
+            var castAudio = (_castAudio.SelectedItem as AudioItem)?.Id;
+            LoadDisplays();
+            LoadAudioDevices();
+            SelectAudio(_audio, audio);
+            SelectAudio(_castAudio, castAudio);
+            ApplyTarget();
+        }
 
         private void ReloadLists() {
             LoadWindows();
@@ -1240,7 +1295,7 @@ namespace OnTopReplica.TvMode {
             TopMost = _onTop.Checked;
             ApplySavedOpacity();
             AntiOcclusionTracker.Start();
-            _pipTimer.Start();
+            _pipWatcher.Start();
 
             //First look: the toolbar shows with a hint on how to use the borderless window
             EnsureOverlay();
@@ -1281,11 +1336,14 @@ namespace OnTopReplica.TvMode {
         private void UpdatePipTitle() {
             if (_pipWindow == null)
                 return;
+            //Read live: the title changes (e.g. the next video) while the window is shown
+            string windowTitle = WindowMethods.GetWindowText(_pipWindow.Handle) ?? _pipWindow.Title;
             string title = _pipGroup.Count > 1
-                ? string.Format(Strings.PipGroupShowing, _pipWindow.Title, _pipGroup.Count)
-                : _pipWindow.Title;
-            _castTitle.Text = title;
-            if (_overlay != null)
+                ? string.Format(Strings.PipGroupShowing, windowTitle, _pipGroup.Count)
+                : windowTitle;
+            if (_castTitle.Text != title)
+                _castTitle.Text = title;
+            if (_overlay != null && _overlay.Title != title)
                 _overlay.Title = title;
         }
 
@@ -1295,7 +1353,7 @@ namespace OnTopReplica.TvMode {
                 return;
 
             _pipActive = false;
-            _pipTimer.Stop();
+            _pipWatcher.Stop();
             _overlayTimer.Stop();
             _overlay?.Hide();
             SetChromeless(false);
@@ -1312,18 +1370,16 @@ namespace OnTopReplica.TvMode {
             CastingChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        private void PipTimer_Tick(object sender, EventArgs e) {
+        private void PipWindowsChanged() {
             if (!_pipActive)
                 return;
 
-            int removed = _pipGroup.RemoveAll(g => !TvModeMethods.IsWindow(g.Window.Handle));
+            _pipGroup.RemoveAll(g => !TvModeMethods.IsWindow(g.Window.Handle));
             if (_pipGroup.Count == 0) {
                 StopPip(Strings.PipEnded);
                 ShowRemote();
                 return;
             }
-            if (removed == 0)
-                return;
 
             if (!_pipGroup.Any(g => g.Window.Handle == _pipWindow?.Handle))
                 ShowPipWindow(_pipGroup.OrderBy(g => g.LastActivated).First().Window);

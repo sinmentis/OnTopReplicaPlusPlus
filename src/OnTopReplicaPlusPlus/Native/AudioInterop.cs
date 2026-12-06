@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
@@ -64,6 +64,57 @@ namespace OnTopReplica.Native {
         interface IMMDeviceEnumerator {
             [PreserveSig] int EnumAudioEndpoints(int dataFlow, int stateMask, out IMMDeviceCollection devices);
             [PreserveSig] int GetDefaultAudioEndpoint(int dataFlow, int role, out IMMDevice device);
+            [PreserveSig] int GetDevice([MarshalAs(UnmanagedType.LPWStr)] string id, out IMMDevice device);
+            [PreserveSig] int RegisterEndpointNotificationCallback(IMMNotificationClient client);
+            [PreserveSig] int UnregisterEndpointNotificationCallback(IMMNotificationClient client);
+        }
+
+        [ComImport, Guid("7991EEC9-7E89-4D85-8390-6C703CEC60C0"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        interface IMMNotificationClient {
+            [PreserveSig] int OnDeviceStateChanged([MarshalAs(UnmanagedType.LPWStr)] string deviceId, int newState);
+            [PreserveSig] int OnDeviceAdded([MarshalAs(UnmanagedType.LPWStr)] string deviceId);
+            [PreserveSig] int OnDeviceRemoved([MarshalAs(UnmanagedType.LPWStr)] string deviceId);
+            [PreserveSig] int OnDefaultDeviceChanged(int flow, int role, [MarshalAs(UnmanagedType.LPWStr)] string defaultDeviceId);
+            [PreserveSig] int OnPropertyValueChanged([MarshalAs(UnmanagedType.LPWStr)] string deviceId, PropertyKey key);
+        }
+
+        sealed class EndpointWatcher : IMMNotificationClient, IDisposable {
+            readonly Action _changed;
+            IMMDeviceEnumerator _enumerator;
+
+            public EndpointWatcher(Action changed) {
+                _changed = changed;
+                _enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorCoClass();
+                Marshal.ThrowExceptionForHR(_enumerator.RegisterEndpointNotificationCallback(this));
+            }
+
+            public int OnDeviceStateChanged(string deviceId, int newState) { _changed(); return 0; }
+            public int OnDeviceAdded(string deviceId) { _changed(); return 0; }
+            public int OnDeviceRemoved(string deviceId) { _changed(); return 0; }
+            public int OnDefaultDeviceChanged(int flow, int role, string defaultDeviceId) { return 0; }
+
+            public int OnPropertyValueChanged(string deviceId, PropertyKey key) {
+                //Renaming a device in the Sound settings
+                if (key.FormatId == PKEY_Device_FriendlyName.FormatId && key.PropertyId == PKEY_Device_FriendlyName.PropertyId)
+                    _changed();
+                return 0;
+            }
+
+            public void Dispose() {
+                if (_enumerator == null)
+                    return;
+                _enumerator.UnregisterEndpointNotificationCallback(this);
+                Marshal.ReleaseComObject(_enumerator);
+                _enumerator = null;
+            }
+        }
+
+        /// <summary>
+        /// Calls <paramref name="changed"/> when render endpoints are added, removed, enabled, disabled or renamed.
+        /// The callback runs on a system worker thread. Dispose the result to stop watching.
+        /// </summary>
+        public static IDisposable WatchEndpoints(Action changed) {
+            return new EndpointWatcher(changed ?? throw new ArgumentNullException(nameof(changed)));
         }
 
         [ComImport, Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

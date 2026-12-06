@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using Microsoft.Win32;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -34,6 +35,7 @@ namespace OnTopReplica.TvMode {
             _mouse.Entering += (s, e) => TvModeMethods.ReleaseCursorClip();
             _mouse.Exited += (s, e) => ClipCursorOffTv();
             _timer.Tick += Timer_Tick;
+            SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
         }
 
         /// <summary>Raised when the session ends by itself (window closed, TV disconnected, error).</summary>
@@ -130,9 +132,8 @@ namespace OnTopReplica.TvMode {
             if (!_active)
                 return;
 
-            if (!_source.IsAlive || !Screen.AllScreens.Any(_source.IsTvScreen)) {
-                Stop();
-                Ended?.Invoke(this, EventArgs.Empty);
+            if (!_source.IsAlive) {
+                End();
                 return;
             }
 
@@ -144,6 +145,17 @@ namespace OnTopReplica.TvMode {
 
             if (++_ticks % AudioSyncTicks == 0)
                 SyncAudio();
+        }
+
+        private void SystemEvents_DisplaySettingsChanged(object sender, EventArgs e) {
+            //Raised on the UI thread (the thread that subscribed)
+            if (_active && !Screen.AllScreens.Any(_source.IsTvScreen))
+                End();
+        }
+
+        private void End() {
+            Stop();
+            Ended?.Invoke(this, EventArgs.Empty);
         }
 
         private void SyncAudio() {
@@ -214,6 +226,7 @@ namespace OnTopReplica.TvMode {
         }
 
         public void Dispose() {
+            SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
             Stop();
             _timer.Dispose();
             _mouse.Dispose();

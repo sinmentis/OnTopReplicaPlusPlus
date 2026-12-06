@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -27,6 +27,7 @@ namespace OnTopReplica.Native {
         public const uint EVENT_OBJECT_HIDE = 0x8003;
         public const uint EVENT_OBJECT_REORDER = 0x8004;
         public const uint EVENT_OBJECT_LOCATIONCHANGE = 0x800B;
+        public const uint EVENT_OBJECT_NAMECHANGE = 0x800C;
         public const uint EVENT_OBJECT_CLOAKED = 0x8017;
         public const uint EVENT_OBJECT_UNCLOAKED = 0x8018;
 
@@ -45,8 +46,8 @@ namespace OnTopReplica.Native {
         [DllImport("user32.dll")]
         static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
 
-        //Event ranges hooked (contiguous ranges keep the number of hooks low without flooding)
-        static readonly uint[,] Ranges = {
+        //Default event ranges: everything that changes which windows are visible, where and in which order
+        static readonly uint[,] LayoutRanges = {
             { EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND },
             { EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MINIMIZEEND },
             { EVENT_OBJECT_CREATE, EVENT_OBJECT_REORDER },
@@ -55,14 +56,18 @@ namespace OnTopReplica.Native {
         };
 
         readonly WinEventProc _callback;
-        readonly IntPtr[] _hooks = new IntPtr[Ranges.GetLength(0)];
+        readonly uint[,] _ranges;
+        readonly IntPtr[] _hooks;
         readonly Timer _coalesce;
         readonly Timer _fallback;
         bool _running;
 
         /// <param name="delay">Milliseconds to wait for more events before raising <see cref="Changed"/>.</param>
         /// <param name="fallbackInterval">Safety net: <see cref="Changed"/> is also raised this often (0 = never).</param>
-        public WinEventWatcher(int delay = 20, int fallbackInterval = 1000) {
+        /// <param name="ranges">Inclusive {min, max} event ranges to hook (default: window layout changes).</param>
+        public WinEventWatcher(int delay = 20, int fallbackInterval = 1000, uint[,] ranges = null) {
+            _ranges = ranges ?? LayoutRanges;
+            _hooks = new IntPtr[_ranges.GetLength(0)];
             //Kept in a field: the hooks call it after this constructor returns
             _callback = OnWinEvent;
             _coalesce = new Timer { Interval = Math.Max(1, delay) };
@@ -87,7 +92,7 @@ namespace OnTopReplica.Native {
                 return;
             _running = true;
             for (int i = 0; i < _hooks.Length; i++)
-                _hooks[i] = SetWinEventHook(Ranges[i, 0], Ranges[i, 1], IntPtr.Zero, _callback, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+                _hooks[i] = SetWinEventHook(_ranges[i, 0], _ranges[i, 1], IntPtr.Zero, _callback, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
             _fallback?.Start();
         }
 
