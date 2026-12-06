@@ -86,7 +86,7 @@ namespace OnTopReplica {
 
             Localization.LanguageChanged += MainForm_LanguageChanged;
 
-            //Tray icon (driven by the ShowTrayIcon setting)
+            //Taskbar button (driven by the ShowTrayIcon setting)
             ApplyTrayIconSetting();
         }
 
@@ -94,11 +94,10 @@ namespace OnTopReplica {
             ApplyCurrentTheme();
         }
 
-        NotificationIcon _trayIcon;
-
         /// <summary>
-        /// Creates or removes the notification-area (tray) icon and shows/hides the
-        /// taskbar button according to the <see cref="Settings.ShowTrayIcon"/> setting.
+        /// Shows or hides the taskbar button according to the <see cref="Settings.ShowTrayIcon"/> setting
+        /// ("Hide from taskbar"). The application's single tray icon belongs to the tray app, which
+        /// can always bring this window back.
         /// </summary>
         /// <remarks>
         /// The taskbar button is toggled through <see cref="Native.ITaskbarList"/> rather
@@ -106,18 +105,7 @@ namespace OnTopReplica {
         /// recreates the window handle, which would drop the global hotkey registrations.
         /// </remarks>
         public void ApplyTrayIconSetting() {
-            bool show = Settings.Default.ShowTrayIcon;
-
-            if (show) {
-                if (_trayIcon == null)
-                    _trayIcon = new NotificationIcon(this);
-            }
-            else if (_trayIcon != null) {
-                _trayIcon.Dispose();
-                _trayIcon = null;
-            }
-
-            UpdateTaskbarButton(hideFromTaskbar: show);
+            UpdateTaskbarButton(hideFromTaskbar: Settings.Default.ShowTrayIcon);
         }
 
         private void UpdateTaskbarButton(bool hideFromTaskbar) {
@@ -176,11 +164,6 @@ namespace OnTopReplica {
 
             Theming.ThemeManager.ThemeChanged -= MainForm_ThemeChanged;
             Localization.LanguageChanged -= MainForm_LanguageChanged;
-
-            if (_trayIcon != null) {
-                _trayIcon.Dispose();
-                _trayIcon = null;
-            }
 
             base.OnClosed(e);
         }

@@ -6,8 +6,6 @@ namespace OnTopReplica {
         private void MainForm_LanguageChanged(object sender, EventArgs e) {
             ApplyMenuStrings();
             ThumbnailPanel.Localize();
-            if (_trayIcon != null)
-                _trayIcon.Localize();
         }
 
         /// <summary>

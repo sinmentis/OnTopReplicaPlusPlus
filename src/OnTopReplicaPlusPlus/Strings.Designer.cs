@@ -1564,7 +1564,7 @@ namespace OnTopReplica {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Show tray icon.
+        ///   Looks up a localized string similar to Hide from taskbar.
         /// </summary>
         internal static string MenuTrayIcon {
             get {
@@ -1573,7 +1573,7 @@ namespace OnTopReplica {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Show a notification-area icon and hide the window from the taskbar.
+        ///   Looks up a localized string similar to Keep this window off the taskbar. Reopen it from the OnTopReplicaPlusPlus icon in the notification area.
         /// </summary>
         internal static string MenuTrayIconTT {
             get {

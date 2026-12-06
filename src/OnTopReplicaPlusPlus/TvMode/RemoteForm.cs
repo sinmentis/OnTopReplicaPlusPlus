@@ -269,6 +269,14 @@ namespace OnTopReplica.TvMode {
             Activate();
         }
 
+        protected override void WndProc(ref Message m) {
+            if (m.Msg == (int)SingleInstance.ShowMessage && SingleInstance.ShowMessage != 0) {
+                ShowRemote();
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
 

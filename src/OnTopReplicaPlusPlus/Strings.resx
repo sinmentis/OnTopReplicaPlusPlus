@@ -610,10 +610,10 @@ You can enable click-through later</value>
     <value>Theme</value>
   </data>
   <data name="MenuTrayIcon" xml:space="preserve">
-    <value>Show tray icon</value>
+    <value>Hide from taskbar</value>
   </data>
   <data name="MenuTrayIconTT" xml:space="preserve">
-    <value>Show a notification-area icon and hide the window from the taskbar</value>
+    <value>Keep this window off the taskbar. Reopen it from the OnTopReplicaPlusPlus icon in the notification area.</value>
   </data>
   <data name="MenuSavedRegions" xml:space="preserve">
     <value>Saved regions</value>

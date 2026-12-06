@@ -720,4 +720,10 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
   <data name="TvModeEnded" xml:space="preserve">
     <value>已停止：視窗已關閉或電視已中斷連線。</value>
   </data>
+  <data name="MenuTrayIcon" xml:space="preserve">
+    <value>從工作列隱藏</value>
+  </data>
+  <data name="MenuTrayIconTT" xml:space="preserve">
+    <value>不在工作列顯示此視窗。可從通知區域的 OnTopReplicaPlusPlus 圖示重新開啟。</value>
+  </data>
 </root>

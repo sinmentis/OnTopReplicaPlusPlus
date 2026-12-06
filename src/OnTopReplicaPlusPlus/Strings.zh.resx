@@ -743,4 +743,10 @@ OnTopReplica会关闭并应用更新。</value>
   <data name="TvModeEnded" xml:space="preserve">
     <value>已停止：窗口已关闭或电视已断开。</value>
   </data>
+  <data name="MenuTrayIcon" xml:space="preserve">
+    <value>从任务栏隐藏</value>
+  </data>
+  <data name="MenuTrayIconTT" xml:space="preserve">
+    <value>不在任务栏显示此窗口。可从通知区域的 OnTopReplicaPlusPlus 图标重新打开。</value>
+  </data>
 </root>

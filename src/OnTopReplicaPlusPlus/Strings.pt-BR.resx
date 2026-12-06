@@ -721,10 +721,10 @@ OnTopReplica será fechado e atualizado.</value>
     <value>Tema</value>
   </data>
   <data name="MenuTrayIcon" xml:space="preserve">
-    <value>Mostrar ícone na bandeja</value>
+    <value>Ocultar da barra de tarefas</value>
   </data>
   <data name="MenuTrayIconTT" xml:space="preserve">
-    <value>Mostra um ícone na área de notificação e oculta a janela da barra de tarefas</value>
+    <value>Mantém esta janela fora da barra de tarefas. Reabra-a pelo ícone do OnTopReplicaPlusPlus na área de notificação.</value>
   </data>
   <data name="MenuSavedRegions" xml:space="preserve">
     <value>Regiões salvas</value>

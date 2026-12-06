@@ -63,27 +63,53 @@ namespace OnTopReplica {
             //Load language
             Localization.Initialize(Settings.Default.Language);
 
-            //Undo TV mode state left behind by a session that did not exit cleanly
-            TvMode.CursorHider.RestoreIfLeftHidden();
-            TvMode.AudioRouter.RestorePending();
-            Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
+            //One tray application per session. A second plain launch just brings up the running
+            //remote; a launch with command line options opens an extra classic clone window
+            //(several clones at once, as in OnTopReplica) without a tray icon of its own.
+            bool isTrayInstance = TvMode.SingleInstance.TryClaim();
+            if (!isTrayInstance && args.Length == 0) {
+                Log.Write("Already running: showing the existing remote");
+                TvMode.SingleInstance.SignalRunningInstance();
+                return;
+            }
 
-            //Runs from the tray: the TV remote is the main surface, the classic clone window opens
-            //on demand (or right away when started with command line options)
-            using (var app = new TvMode.TrayApp(options, args.Length > 0, CreateMainForm)) {
-                Update = new UpdateManager(app.UpdateHost);
-                Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
-                //Automatic update checking is disabled in this fork: updates are obtained
-                //manually from the GitHub releases page (see the About panel's button).
+            if (isTrayInstance) {
+                //Undo TV mode state left behind by a session that did not exit cleanly
+                TvMode.CursorHider.RestoreIfLeftHidden();
+                TvMode.AudioRouter.RestorePending();
+                Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
-                Log.Write("Entering application loop");
-                Application.Run(app);
+                //Runs from the tray: the TV remote is the main surface, the classic clone window opens
+                //on demand (or right away when started with command line options)
+                using (var app = new TvMode.TrayApp(options, args.Length > 0, CreateMainForm)) {
+                    InitializeUpdates(app.UpdateHost);
+
+                    Log.Write("Entering application loop");
+                    Application.Run(app);
+                }
+                TvMode.SingleInstance.Release();
+            }
+            else {
+                using (var form = CreateMainForm(options)) {
+                    form.FormClosed += (s, e) => PersistMainFormState(form);
+                    InitializeUpdates(form);
+
+                    Log.Write("Entering application loop (classic clone only)");
+                    Application.Run(form);
+                }
             }
 
             Log.Write("Persisting settings");
             Settings.Default.Save();
 
             Log.Write("Shutting down OnTopReplica");
+        }
+
+        static void InitializeUpdates(System.Windows.Forms.Form host) {
+            Update = new UpdateManager(host);
+            Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
+            //Automatic update checking is disabled in this fork: updates are obtained
+            //manually from the GitHub releases page (see the About panel's button).
         }
 
         static MainForm CreateMainForm(Options options) {
