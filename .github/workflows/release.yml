@@ -32,11 +32,20 @@ jobs:
       - name: Build PostInstaller (Release)
         run: msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
 
-      - name: Install NSIS
-        run: choco install nsis -y --no-progress
-
+      # Use the runner's NSIS if present; otherwise fetch the portable zip
+      # (Chocolatey's feed is sometimes unavailable).
       - name: Build installer (NSIS)
-        run: '& "C:\Program Files (x86)\NSIS\makensis.exe" Installer\script.nsi'
+        shell: pwsh
+        run: |
+          $makensis = (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source
+          if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) { $makensis = "C:\Program Files (x86)\NSIS\makensis.exe" }
+          if (-not $makensis) {
+            Invoke-WebRequest "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.10/nsis-3.10.zip" -OutFile nsis.zip -UserAgent "Wget"
+            Expand-Archive nsis.zip -DestinationPath "$env:RUNNER_TEMP\nsis"
+            $makensis = "$env:RUNNER_TEMP\nsis\nsis-3.10\makensis.exe"
+          }
+          & $makensis Installer\script.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Stage release assets
         shell: pwsh
