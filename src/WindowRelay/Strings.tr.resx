@@ -118,38 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Tüm Yapımcıları Gör</value>
+    <value>Tüm katkıda bulunanları gör</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
     <value>Lisans</value>
   </data>
   <data name="AboutLicenseContent" xml:space="preserve">
-    <value />
-    <comment>Can be left blank.</comment>
+    <value></value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>WindowRelay hakkında</value>
   </data>
   <data name="AboutVersion" xml:space="preserve">
-    <value>Versiyon {0}</value>
+    <value>Sürüm {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>Masaüstü bileşimi aktif değil.</value>
+    <value>Masaüstü bileşimi etkin değil.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>Windows tarafından kullanılan 'Windows Aero'yu tema olarak seçerek masaüstü bileşimini aktif etmelisiniz.
+    <value>Windows teması olarak 'Windows Aero'yu seçerek masaüstü bileşimini etkinleştirmelisiniz.
 
-Bunu yapmak için, masaüstüne sağ tıklayın ve Kişiselleştir'e tıklayın.</value>
+Bunun için masaüstüne sağ tıklayın ve Kişiselleştir'e tıklayın.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Masaüstü bileşimi İşletim Sisteminiz tarafından desteklenmiyor.
-Bu programı Windows Vista Home Premium veya daha iyisinde çalıştırmalısınız.</value>
+    <value>Masaüstü bileşimi işletim sisteminiz tarafından desteklenmiyor.
+Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Masaüstü Bileşimi Desteklenmiyor</value>
+    <value>Masaüstü bileşimi desteklenmiyor</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
-    <value>Hiçbir küçükresim yüklenmedi.</value>
+    <value>Küçük resim yüklenmedi.</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
     <value>Hakkında...</value>
@@ -158,16 +157,16 @@ Bu programı Windows Vista Home Premium veya daha iyisinde çalıştırmalısın
     <value>Kapat</value>
   </data>
   <data name="MenuOp100" xml:space="preserve">
-    <value>100% (opak)</value>
+    <value>%100 (opak)</value>
   </data>
   <data name="MenuOp25" xml:space="preserve">
-    <value>25%</value>
+    <value>%25</value>
   </data>
   <data name="MenuOp50" xml:space="preserve">
-    <value>50%</value>
+    <value>%50</value>
   </data>
   <data name="MenuOp75" xml:space="preserve">
-    <value>75%</value>
+    <value>%75</value>
   </data>
   <data name="MenuOpacity" xml:space="preserve">
     <value>Opaklık</value>
@@ -178,6 +177,18 @@ Bu programı Windows Vista Home Premium veya daha iyisinde çalıştırmalısın
   <data name="RightClick" xml:space="preserve">
     <value>Başlamak için buraya sağ tıklayın...</value>
   </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
     <value>Kısayollar:</value>
   </data>
@@ -186,5 +197,170 @@ Bu programı Windows Vista Home Premium veya daha iyisinde çalıştırmalısın
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Ayarlar</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Bir pencereyi başka bir ekranda göster</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>WindowRelay'ı aç</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Çık</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Gönderilecek pencere yok.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>ana</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Dahili ekran</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>ana ekranın solunda</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>ana ekranın sağında</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>ana ekranın üstünde</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>ana ekranın altında</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>SEÇİLDİ</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Ses çıkışı</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Sesi değiştirme</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>O ekranda göster</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Üstte tut</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>Diğer ekranda: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Ses program bazında değiştirilir: aynı tarayıcının tüm pencereleri de onunla birlikte gider.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Diğer ekranı kontrol etmek için fareyi resmin içine götürün: her zamanki gibi tıklayın, kaydırın ve yazın. Geri dönmek için dışarı çıkarın. O ekranda hiçbir zaman fare işaretçisi görünmez.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Yalnızca bir ekran bulundu: önce başka bir ekranı (TV, projektör veya monitör) genişletilmiş ekran olarak bağlayın.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Önce gönderilecek bir pencere seçin.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Ses değiştirilemedi:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Program bazında ses değiştirme bu Windows sürümünde kullanılamıyor; ses varsayılan cihazda kalır.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Pencere diğer ekranda gösterilemedi:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Durduruldu: pencere kapatıldı veya ekranın bağlantısı kesildi.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Küçük pencereyi aç</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Pencerenin canlı bir kopyasını, bu ekranda her zaman üstte kalan küçük bir pencerede gösterir. Ctrl ile birkaç pencereye tıklayın; küçük pencere her zaman kullanmadığınız pencereyi gösterir.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · {1} pencere arasında dönüyor</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Taşımak için sürükleyin · pencereye gitmek için çift tıklayın · seçenekler için sağ tıklayın</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Gösterilecek alanı seçmek için resmin üzerinde sürükleyin. Esc ile iptal edin.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Durduruldu: pencere kapatıldı.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Alan seç…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Tüm pencereyi göster</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Geçerli pencere → küçük pencere</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Bu pencereyi göster/gizle</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Bir kutuya tıklayıp kısayola basın; Backspace temizler. Kısayollar uygulama arka plandayken de çalışır.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Çalışmaya devam ederken herhangi bir pencereyi başka bir ekranda – TV, projektör veya monitör – tam ekran ya da her zaman üstte kalan küçük bir pencerede gösterin.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>GitHub'daki proje sayfası</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Güncellemeleri denetle (sürümler)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Diğer seçenekler</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Pencere</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Nerede gösterilsin</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Önce bir pencere seçin</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Başka bir ekran</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Çerçevesiz, sesiyle birlikte.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Bunu kullanmak için ikinci bir ekran bağlayın.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Küçük pencere</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Çalışırken bir videoyu veya ilerlemeyi izleyin.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Ekran</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Pencerelerde ara</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Aramanızla eşleşen pencere yok</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Üstte tut</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Küçük pencereyi kapat</value>
   </data>
 </root>

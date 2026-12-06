@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Lies die vollständige Quellenliste</value>
+    <value>Alle Danksagungen lesen</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
     <value>Lizenz</value>
@@ -130,19 +130,19 @@
     <value>Version {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>'Desktop-Gestaltung' ist nicht aktiviert.</value>
+    <value>Die Desktopgestaltung ist nicht aktiviert.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>Sie müssen die Desktop-Gestaltung aktivieren, indem sie 'Windows Aero' als das von Windows benutzte Anzeigeschema auswählen.
+    <value>Du musst die Desktopgestaltung aktivieren, indem du „Windows Aero“ als Design auswählst.
 
-Um dies zu tung rechtsklicken die auf den Desktop und wählen sie 'Anpassen'.</value>
+Klicke dazu mit der rechten Maustaste auf den Desktop und wähle „Anpassen“.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Desktop-Gestaltung' wird auf diesem Betriebssystem nicht unterstützt.
-Dieses Programm benötigt Windows Vista Home Premium oder besser.</value>
+    <value>Die Desktopgestaltung wird von diesem Betriebssystem nicht unterstützt.
+Diese App benötigt Windows Vista Home Premium oder höher.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Desktop-Gestaltung nicht unterstützt</value>
+    <value>Desktopgestaltung nicht unterstützt</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
     <value>Kein Vorschaubild geladen.</value>
@@ -151,10 +151,10 @@ Dieses Programm benötigt Windows Vista Home Premium oder besser.</value>
     <value>Über...</value>
   </data>
   <data name="MenuClose" xml:space="preserve">
-    <value>Schliessen</value>
+    <value>Schließen</value>
   </data>
   <data name="MenuOp100" xml:space="preserve">
-    <value>100% (Undurchsichtig)</value>
+    <value>100% (deckend)</value>
   </data>
   <data name="MenuOp25" xml:space="preserve">
     <value>25%</value>
@@ -172,7 +172,7 @@ Dieses Programm benötigt Windows Vista Home Premium oder besser.</value>
     <value>Einstellungen...</value>
   </data>
   <data name="RightClick" xml:space="preserve">
-    <value>Hier rechtsklicken um zu beginnen...</value>
+    <value>Hier rechtsklicken, um zu beginnen...</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
     <value>Tastenkombinationen:</value>
@@ -186,5 +186,182 @@ Dieses Programm benötigt Windows Vista Home Premium oder besser.</value>
   <data name="AboutLicenseContent" xml:space="preserve">
     <value>Microsoft Reciprocal (MS-RL)</value>
     <comment>Can be left blank.</comment>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Design:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Ein Fenster auf einem anderen Bildschirm zeigen</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>WindowRelay öffnen</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Keine Fenster zum Senden.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Anzeige</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>Hauptbildschirm</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Integrierter Bildschirm</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>links vom Hauptbildschirm</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>rechts vom Hauptbildschirm</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>über dem Hauptbildschirm</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>unter dem Hauptbildschirm</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>AUSGEWÄHLT</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Tonausgabe</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Ton nicht ändern</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Auf diesem Bildschirm zeigen</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Im Vordergrund halten</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>Auf dem anderen Bildschirm: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Der Ton wird pro Programm umgeleitet: Alle Fenster desselben Browsers wechseln mit.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Bewege die Maus ins Bild, um den anderen Bildschirm zu steuern: Klicken, scrollen und tippen wie gewohnt. Zum Zurückkehren einfach wieder herausbewegen. Auf diesem Bildschirm wird nie ein Mauszeiger angezeigt.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Nur ein Bildschirm gefunden: Schließe zuerst einen weiteren Bildschirm (Fernseher, Beamer oder Monitor) als erweiterten Bildschirm an.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Wähle zuerst ein Fenster zum Senden aus.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Der Ton konnte nicht umgeleitet werden:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Tonumleitung pro Programm ist in dieser Windows-Version nicht verfügbar; der Ton bleibt auf dem Standardgerät.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Das Fenster konnte nicht auf dem anderen Bildschirm gezeigt werden:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Gestoppt: Das Fenster wurde geschlossen oder der Bildschirm getrennt.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Kleines Fenster öffnen</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Zeigt eine Live-Kopie des Fensters in einem kleinen Fenster, das auf diesem Bildschirm im Vordergrund bleibt. Wähle mit Strg+Klick mehrere Fenster aus – das kleine Fenster zeigt dann immer das, das du gerade nicht benutzt.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · wechselt zwischen {1} Fenstern</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Ziehen zum Verschieben · Doppelklick springt zum Fenster · Rechtsklick für Optionen</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Ziehe über das Bild, um den angezeigten Bereich zu wählen. Esc bricht ab.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Gestoppt: Das Fenster wurde geschlossen.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Bereich auswählen…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Ganzes Fenster zeigen</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Aktuelles Fenster → kleines Fenster</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Dieses Fenster ein-/ausblenden</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Klicke in ein Feld und drücke die Tastenkombination; die Rücktaste löscht sie. Tastenkombinationen funktionieren auch, wenn die App im Hintergrund ist.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Zeige ein beliebiges Fenster im Vollbild auf einem anderen Bildschirm – Fernseher, Beamer oder Monitor – oder in einem kleinen Fenster, das immer im Vordergrund bleibt, während du weiterarbeitest.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Projektseite auf GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Nach Updates suchen (Releases)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Fenster</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Wähle zuerst ein Fenster</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Anderer Bildschirm</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Randlos, mit Ton.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Schließe einen zweiten Bildschirm an, um dies zu nutzen.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Kleines Fenster</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Video oder Fortschritt im Blick, während du arbeitest.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Bildschirm</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Fenster suchen</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Keine passenden Fenster</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Im Vordergrund halten</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Kleines Fenster schließen</value>
   </data>
 </root>

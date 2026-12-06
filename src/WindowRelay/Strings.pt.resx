@@ -118,47 +118,47 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Read the full credits</value>
+    <value>Ler todos os créditos</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
-    <value>License</value>
+    <value>Licença</value>
   </data>
   <data name="AboutLicenseContent" xml:space="preserve">
     <value>Microsoft Reciprocal (MS-RL)</value>
     <comment>Can be left blank.</comment>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>About WindowRelay</value>
+    <value>Acerca do WindowRelay</value>
   </data>
   <data name="AboutVersion" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Versão {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>'Desktop Composition' is not enabled.</value>
+    <value>A composição do ambiente de trabalho não está ativada.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>You must enable desktop composition, by selecting 'Windows Aero' as the theme used by Windows.
+    <value>Tem de ativar a composição do ambiente de trabalho, selecionando 'Windows Aero' como tema do Windows.
 
-To do so, right-click on the desktop and click on Personalize.</value>
+Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha Personalizar.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Desktop Composition' is not supported on your Operating System.
-You must run this application on Windows Vista Home Premium or better.</value>
+    <value>A composição do ambiente de trabalho não é suportada pelo seu sistema operativo.
+É necessário o Windows Vista Home Premium ou superior.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Desktop Composition unsupported</value>
+    <value>Composição do ambiente de trabalho não suportada</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
-    <value>No thumbnail loaded.</value>
+    <value>Nenhuma miniatura carregada.</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
-    <value>About...</value>
+    <value>Acerca de...</value>
   </data>
   <data name="MenuClose" xml:space="preserve">
-    <value>Close</value>
+    <value>Fechar</value>
   </data>
   <data name="MenuOp100" xml:space="preserve">
-    <value>100% (opaque)</value>
+    <value>100% (opaco)</value>
   </data>
   <data name="MenuOp25" xml:space="preserve">
     <value>25%</value>
@@ -170,21 +170,198 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>75%</value>
   </data>
   <data name="MenuOpacity" xml:space="preserve">
-    <value>Opacity</value>
+    <value>Opacidade</value>
   </data>
   <data name="MenuSettings" xml:space="preserve">
-    <value>Settings...</value>
+    <value>Definições...</value>
   </data>
   <data name="RightClick" xml:space="preserve">
-    <value>Right-click here to start...</value>
+    <value>Clique com o botão direito aqui para começar...</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
-    <value>Hot keys:</value>
+    <value>Teclas de atalho:</value>
   </data>
   <data name="SettingsLanguageTitle" xml:space="preserve">
-    <value>Language:</value>
+    <value>Idioma:</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Settings</value>
+    <value>Definições</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Mostre uma janela noutro ecrã</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Abrir o WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Não há janelas para enviar.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Ecrã</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>principal</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Ecrã integrado</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>à esquerda do principal</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>à direita do principal</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>acima do principal</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>abaixo do principal</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>SELECIONADO</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Saída de som</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Não alterar o som</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Mostrar nesse ecrã</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Manter por cima</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>No outro ecrã: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>O som é mudado por programa: todas as janelas do mesmo navegador vão junto.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Mova o rato para dentro da imagem para controlar o outro ecrã: clique, deslize e escreva como habitualmente. Mova-o para fora para voltar. O ponteiro nunca é mostrado nesse ecrã.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Só foi encontrado um ecrã: ligue primeiro outro ecrã (uma TV, um projetor ou um monitor) como ecrã expandido.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Escolha primeiro uma janela para enviar.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Não foi possível mudar o som:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>A mudança de som por programa não está disponível nesta versão do Windows; o som continua no dispositivo predefinido.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Não foi possível mostrar a janela no outro ecrã:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Parado: a janela foi fechada ou o ecrã foi desligado.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Abrir janela pequena</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Mostra uma cópia em direto da janela numa janela pequena que fica por cima neste ecrã. Use Ctrl+clique em várias janelas e a janela pequena mostra sempre a que não está a usar.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · a alternar entre {1} janelas</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Arraste para mover · duplo clique para ir para a janela · botão direito para opções</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Arraste sobre a imagem para escolher a área a mostrar. Esc cancela.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Parado: a janela foi fechada.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Selecionar área…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Mostrar a janela inteira</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Janela atual → janela pequena</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Mostrar/ocultar esta janela</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Clique numa caixa e prima o atalho; Retrocesso apaga-o. Os atalhos funcionam mesmo com a aplicação em segundo plano.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Mostre qualquer janela em ecrã inteiro noutro ecrã – uma TV, um projetor ou um monitor – ou numa janela pequena sempre por cima, enquanto continua a trabalhar.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Página do projeto no GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Procurar atualizações (versões)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Janela</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Mostrar em</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Escolha primeiro uma janela</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Outro ecrã</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Sem margens, com o respetivo som.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Ligue um segundo ecrã para usar isto.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Janela pequena</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Acompanhe um vídeo ou um progresso enquanto trabalha.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Ecrã</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Pesquisar janelas</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Nenhuma janela corresponde à pesquisa</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Manter por cima</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Fechar janela pequena</value>
   </data>
 </root>

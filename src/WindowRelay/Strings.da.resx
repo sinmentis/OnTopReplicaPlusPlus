@@ -117,18 +117,35 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AboutCreditsSourcesContent" xml:space="preserve">
+    <value>Se alle krediteringer</value>
+  </data>
+  <data name="AboutDividerLicense" xml:space="preserve">
+    <value>Licens</value>
+  </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Om WindowRelay</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>Windows Aero effekter er ikke slået til</value>
+    <value>Skrivebordskomposition er ikke slået til.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>Du skal aktiverere "Windows Aero" som tema i Windows.For at gøre dette skal du højreklikke på skrivebordet og vælge personlige indstillinger.</value>
+    <value>Du skal slå skrivebordskomposition til ved at vælge temaet 'Windows Aero' i Windows.
+
+Højreklik på skrivebordet, og vælg Tilpas.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Windows Aero effekter er ikke understøttet af dit styresystem.
-Dette program kræver Windows Vista Home Premium eller bedre.</value>
+    <value>Dit styresystem understøtter ikke skrivebordskomposition.
+Programmet kræver Windows Vista Home Premium eller nyere.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Skrivebords komposition ikke understøttet</value>
+    <value>Skrivebordskomposition understøttes ikke</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
     <value>Ingen miniature indlæst.</value>
@@ -154,35 +171,196 @@ Dette program kræver Windows Vista Home Premium eller bedre.</value>
   <data name="MenuOpacity" xml:space="preserve">
     <value>Uigennemsigtighed</value>
   </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Indstillinger...</value>
+  </data>
   <data name="RightClick" xml:space="preserve">
     <value>Højreklik her for at starte...</value>
   </data>
-  <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Read the full credits</value>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Tema:</value>
   </data>
-  <data name="AboutDividerLicense" xml:space="preserve">
-    <value>License</value>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>System</value>
   </data>
-  <data name="AboutLicenseContent" xml:space="preserve">
-    <value>Microsoft Reciprocal (MS-RL)</value>
-    <comment>Can be left blank.</comment>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Lyst</value>
   </data>
-  <data name="AboutTitle" xml:space="preserve">
-    <value>About WindowRelay</value>
-  </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Version {0}</value>
-  </data>
-  <data name="MenuSettings" xml:space="preserve">
-    <value>Settings...</value>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Mørkt</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
-    <value>Hot keys:</value>
+    <value>Genvejstaster:</value>
   </data>
   <data name="SettingsLanguageTitle" xml:space="preserve">
-    <value>Language:</value>
+    <value>Sprog:</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Settings</value>
+    <value>Indstillinger</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Vis et vindue på en anden skærm</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Åbn WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Afslut</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Ingen vinduer at sende.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Skærm</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>primær</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Indbygget skærm</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>til venstre for primær</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>til højre for primær</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>over primær</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>under primær</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>VALGT</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Lydudgang</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Lad lyden være</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Vis på den skærm</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Altid øverst</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>På den anden skærm: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Lyden skiftes pr. program: alle vinduer fra samme browser følger med.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Flyt musen ind i billedet for at styre den anden skærm: klik, rul og skriv som normalt. Flyt den ud for at komme tilbage. Der vises aldrig en markør på den skærm.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Der blev kun fundet én skærm: tilslut først en skærm mere (tv, projektor eller skærm) som udvidet skærm.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Vælg først et vindue, der skal sendes.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Lyden kunne ikke skiftes:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Lydskift pr. program er ikke muligt i denne version af Windows; lyden bliver på standardenheden.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Vinduet kunne ikke vises på den anden skærm:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Stoppet: vinduet blev lukket, eller skærmen blev frakoblet.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Åbn lille vindue</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Viser en live-kopi af vinduet i et lille vindue, der altid ligger øverst på denne skærm. Ctrl+klik på flere vinduer, så viser det lille vindue altid det, du ikke bruger.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · skifter mellem {1} vinduer</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Træk for at flytte · dobbeltklik for at gå til vinduet · højreklik for indstillinger</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Træk hen over billedet for at vælge det område, der skal vises. Esc annullerer.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Stoppet: vinduet blev lukket.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Vælg område…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Vis hele vinduet</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Aktuelt vindue → lille vindue</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Vis/skjul dette vindue</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Klik i et felt, og tryk på genvejen; Backspace rydder den. Genveje virker, selv når appen kører i baggrunden.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Vis et hvilket som helst vindue i fuld skærm på en anden skærm – et tv, en projektor eller en skærm – eller i et lille vindue, der altid er øverst, mens du arbejder videre.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Projektside på GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Søg efter opdateringer (udgivelser)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Flere muligheder</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Vindue</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Vis det</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Vælg først et vindue</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>En anden skærm</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Uden kant, med lyden.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Tilslut en ekstra skærm for at bruge dette.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Lille vindue</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Hold øje med en video eller status, mens du arbejder.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Skærm</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Søg i vinduer</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Ingen vinduer matcher din søgning</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Altid øverst</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Luk lille vindue</value>
   </data>
 </root>

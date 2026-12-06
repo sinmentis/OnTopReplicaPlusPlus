@@ -189,7 +189,7 @@
     <value>WindowRelay – 把視窗顯示到另一塊螢幕</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>開啟遙控器</value>
+    <value>開啟 WindowRelay</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>停止</value>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>查看全部Credits</value>
+    <value>查看完整致谢</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
     <value>许可证</value>
@@ -134,18 +134,19 @@
     <value>版本 {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>”桌面布局“(DWM)未启用。</value>
+    <value>未启用桌面合成（DWM）。</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>你必须打开桌面布局，可以选择带有”Windows Aero“的Windows主题。
+    <value>需要先开启桌面合成：请使用带“Windows Aero”的主题。
 
-要这么做请在桌面上右键选择个性化。</value>
+在桌面上右键，选择“个性化”即可设置。</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>“桌面布局”不支持你的操作系统。你必须在Windows Vista家庭高级版或更高级的系统上运行本程序。</value>
+    <value>你的操作系统不支持桌面合成。
+需要 Windows Vista 家庭高级版或更高版本。</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>桌面布局不支持</value>
+    <value>不支持桌面合成</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
     <value>未加载缩略图。</value>
@@ -157,7 +158,7 @@
     <value>关闭</value>
   </data>
   <data name="MenuOp100" xml:space="preserve">
-    <value>100% （不透明）</value>
+    <value>100%（不透明）</value>
   </data>
   <data name="MenuOp25" xml:space="preserve">
     <value>25%</value>
@@ -169,7 +170,7 @@
     <value>75%</value>
   </data>
   <data name="MenuOpacity" xml:space="preserve">
-    <value>透明度</value>
+    <value>不透明度</value>
   </data>
   <data name="MenuSettings" xml:space="preserve">
     <value>设置…</value>
@@ -187,10 +188,10 @@
     <value>设置</value>
   </data>
   <data name="TrayTooltip" xml:space="preserve">
-    <value>WindowRelay – 把窗口显示到另一块屏幕</value>
+    <value>WindowRelay – 投屏与置顶小窗</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>打开遥控器</value>
+    <value>打开 WindowRelay</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>停止</value>

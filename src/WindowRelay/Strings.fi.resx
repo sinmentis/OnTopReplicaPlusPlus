@@ -12,4 +12,250 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AboutCreditsSourcesContent" xml:space="preserve">
+    <value>Näytä kaikki tekijät</value>
+  </data>
+  <data name="AboutDividerLicense" xml:space="preserve">
+    <value>Lisenssi</value>
+  </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Tietoja WindowRelaysta</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Versio {0}</value>
+  </data>
+  <data name="ErrorDwmOff" xml:space="preserve">
+    <value>Työpöydän koostaminen ei ole käytössä.</value>
+  </data>
+  <data name="ErrorDwmOffContent" xml:space="preserve">
+    <value>Ota työpöydän koostaminen käyttöön valitsemalla Windowsin teemaksi 'Windows Aero'.
+
+Napsauta työpöytää hiiren kakkospainikkeella ja valitse Mukauta.</value>
+  </data>
+  <data name="ErrorNoDwm" xml:space="preserve">
+    <value>Käyttöjärjestelmäsi ei tue työpöydän koostamista.
+Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
+  </data>
+  <data name="ErrorNoDwmTitle" xml:space="preserve">
+    <value>Työpöydän koostamista ei tueta</value>
+  </data>
+  <data name="ErrorNoThumbnail" xml:space="preserve">
+    <value>Esikatselukuvaa ei ole ladattu.</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>Tietoja...</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="MenuOp100" xml:space="preserve">
+    <value>100 % (peittävä)</value>
+  </data>
+  <data name="MenuOp25" xml:space="preserve">
+    <value>25 %</value>
+  </data>
+  <data name="MenuOp50" xml:space="preserve">
+    <value>50 %</value>
+  </data>
+  <data name="MenuOp75" xml:space="preserve">
+    <value>75 %</value>
+  </data>
+  <data name="MenuOpacity" xml:space="preserve">
+    <value>Peittävyys</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Asetukset...</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>Aloita napsauttamalla tätä hiiren kakkospainikkeella...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Teema:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Järjestelmä</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="SettingsHotKeyTitle" xml:space="preserve">
+    <value>Pikanäppäimet:</value>
+  </data>
+  <data name="SettingsLanguageTitle" xml:space="preserve">
+    <value>Kieli:</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Näytä ikkuna toisella näytöllä</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Avaa WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Lopeta</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Ei lähetettäviä ikkunoita.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>ensisijainen</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Sisäinen näyttö</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>ensisijaisesta vasemmalle</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>ensisijaisesta oikealle</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>ensisijaisen yläpuolella</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>ensisijaisen alapuolella</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>VALITTU</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Äänen ulostulo</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Älä muuta ääntä</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Näytä tällä näytöllä</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Pidä päällimmäisenä</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>Toisella näytöllä: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Ääni vaihdetaan ohjelmakohtaisesti: kaikki saman selaimen ikkunat siirtyvät mukana.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Ohjaa toista näyttöä viemällä hiiri kuvan päälle: napsauta, vieritä ja kirjoita tavalliseen tapaan. Palaa viemällä hiiri pois kuvasta. Hiiren osoitinta ei koskaan näytetä toisella näytöllä.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Vain yksi näyttö löytyi: liitä ensin toinen näyttö (televisio, projektori tai näyttö) laajennetuksi näytöksi.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Valitse ensin lähetettävä ikkuna.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Ääntä ei voitu vaihtaa:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Ohjelmakohtainen äänen vaihto ei ole käytettävissä tässä Windows-versiossa; ääni pysyy oletuslaitteessa.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Ikkunaa ei voitu näyttää toisella näytöllä:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Lopetettu: ikkuna suljettiin tai näytön yhteys katkesi.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Avaa pieni ikkuna</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Näyttää ikkunan reaaliaikaisen kopion pienessä ikkunassa, joka pysyy tämän näytön päällimmäisenä. Ctrl-napsauta useita ikkunoita, niin pieni ikkuna näyttää aina sen, jota et juuri käytä.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · vuorottelee {1} ikkunaa</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Siirrä vetämällä · siirry ikkunaan kaksoisnapsauttamalla · asetukset hiiren kakkospainikkeella</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Valitse näytettävä alue vetämällä kuvan päällä. Esc peruuttaa.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Lopetettu: ikkuna suljettiin.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Valitse alue…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Näytä koko ikkuna</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Nykyinen ikkuna → pieni ikkuna</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Näytä/piilota tämä ikkuna</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Napsauta ruutua ja paina pikanäppäintä; Backspace tyhjentää sen. Pikanäppäimet toimivat myös, kun sovellus on taustalla.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Näytä mikä tahansa ikkuna koko näytön kokoisena toisella näytöllä – televisiossa, projektorissa tai näytössä – tai pienessä aina päällimmäisenä pysyvässä ikkunassa, samalla kun jatkat työskentelyä.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Projektisivu GitHubissa</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Tarkista päivitykset (julkaisut)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Lisää asetuksia</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Ikkuna</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Näytä se</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Valitse ensin ikkuna</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Toinen näyttö</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Ilman reunuksia, äänen kanssa.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Liitä toinen näyttö käyttääksesi tätä.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Pieni ikkuna</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Seuraa videota tai edistymistä työskennellessäsi.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Hae ikkunoita</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Hakua vastaavia ikkunoita ei löytynyt</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Pidä päällimmäisenä</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Sulje pieni ikkuna</value>
+  </data>
 </root>

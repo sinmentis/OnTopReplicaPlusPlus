@@ -203,7 +203,7 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>WindowRelay – Show a window on another screen</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>Open remote</value>
+    <value>Open WindowRelay</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>Stop</value>

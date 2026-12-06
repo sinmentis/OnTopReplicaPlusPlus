@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutCreditsSourcesContent" xml:space="preserve">
+    <value>Se alle bidragsytere</value>
+  </data>
+  <data name="AboutDividerLicense" xml:space="preserve">
+    <value>Lisens</value>
+  </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Om WindowRelay</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="ErrorDwmOff" xml:space="preserve">
+    <value>Skrivebordskomposisjon er ikke slått på.</value>
+  </data>
+  <data name="ErrorDwmOffContent" xml:space="preserve">
+    <value>Du må slå på skrivebordskomposisjon ved å velge temaet 'Windows Aero' i Windows.
+
+Høyreklikk på skrivebordet og velg Tilpass.</value>
+  </data>
+  <data name="ErrorNoDwm" xml:space="preserve">
+    <value>Operativsystemet ditt støtter ikke skrivebordskomposisjon.
+Programmet krever Windows Vista Home Premium eller nyere.</value>
+  </data>
+  <data name="ErrorNoDwmTitle" xml:space="preserve">
+    <value>Skrivebordskomposisjon støttes ikke</value>
+  </data>
+  <data name="ErrorNoThumbnail" xml:space="preserve">
+    <value>Ingen miniatyr lastet inn.</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>Om...</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="MenuOp100" xml:space="preserve">
+    <value>100% (ugjennomsiktig)</value>
+  </data>
+  <data name="MenuOp25" xml:space="preserve">
+    <value>25%</value>
+  </data>
+  <data name="MenuOp50" xml:space="preserve">
+    <value>50%</value>
+  </data>
+  <data name="MenuOp75" xml:space="preserve">
+    <value>75%</value>
+  </data>
+  <data name="MenuOpacity" xml:space="preserve">
+    <value>Ugjennomsiktighet</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Innstillinger...</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>Høyreklikk her for å starte...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Lyst</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Mørkt</value>
+  </data>
+  <data name="SettingsHotKeyTitle" xml:space="preserve">
+    <value>Hurtigtaster:</value>
+  </data>
+  <data name="SettingsLanguageTitle" xml:space="preserve">
+    <value>Språk:</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Vis et vindu på en annen skjerm</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Åpne WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Avslutt</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Oppdater</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Ingen vinduer å sende.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Skjerm</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>hovedskjerm</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Innebygd skjerm</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>til venstre for hovedskjermen</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>til høyre for hovedskjermen</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>over hovedskjermen</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>under hovedskjermen</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>VALGT</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Lydutgang</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Ikke endre lyden</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Vis på den skjermen</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Alltid øverst</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>På den andre skjermen: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Lyden byttes per program: alle vinduer fra samme nettleser følger med.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Flytt musen inn i bildet for å styre den andre skjermen: klikk, rull og skriv som vanlig. Flytt den ut for å komme tilbake. Det vises aldri noen peker på den skjermen.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Bare én skjerm ble funnet: koble først til en skjerm til (TV, projektor eller monitor) som utvidet skjerm.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Velg først et vindu som skal sendes.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Kunne ikke bytte lyd:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Lydbytte per program er ikke tilgjengelig i denne versjonen av Windows; lyden blir værende på standardenheten.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Kunne ikke vise vinduet på den andre skjermen:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Stoppet: vinduet ble lukket, eller skjermen ble koblet fra.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Åpne lite vindu</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Viser en direkte kopi av vinduet i et lite vindu som alltid ligger øverst på denne skjermen. Ctrl+klikk på flere vinduer, så viser det lille vinduet alltid det du ikke bruker.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · bytter mellom {1} vinduer</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Dra for å flytte · dobbeltklikk for å gå til vinduet · høyreklikk for alternativer</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Dra over bildet for å velge området som skal vises. Esc avbryter.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Stoppet: vinduet ble lukket.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Velg område…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Vis hele vinduet</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Gjeldende vindu → lite vindu</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Vis/skjul dette vinduet</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Klikk i et felt og trykk snarveien; Backspace fjerner den. Snarveier virker selv når appen kjører i bakgrunnen.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Vis et hvilket som helst vindu i fullskjerm på en annen skjerm – en TV, projektor eller monitor – eller i et lite vindu som alltid ligger øverst, mens du jobber videre.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Prosjektside på GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Se etter oppdateringer (utgivelser)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Flere alternativer</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Vindu</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Vis det</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Velg et vindu først</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>En annen skjerm</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Uten kanter, med lyden.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Koble til en ekstra skjerm for å bruke dette.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Lite vindu</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Følg med på en video eller fremdrift mens du jobber.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Skjerm</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Søk i vinduer</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Ingen vinduer passer til søket</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Alltid øverst</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Lukk lite vindu</value>
+  </data>
+</root>

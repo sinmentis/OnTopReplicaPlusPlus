@@ -118,34 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Více informací</value>
+    <value>Zobrazit všechna poděkování</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
     <value>Licence</value>
   </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+  </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>O programu WindowRelay</value>
+    <value>O aplikaci WindowRelay</value>
   </data>
   <data name="AboutVersion" xml:space="preserve">
-    <value>Verze: %</value>
+    <value>Verze {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>Funkce 'Desktop Composition' není povolena.</value>
+    <value>Kompozice plochy není zapnutá.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>Pro pokračování je nutné povolit funkci "Desktop Composition" výběrem tématu 'Windows Aero' v nastavení vzhledu Windows.
+    <value>Zapněte kompozici plochy výběrem motivu „Windows Aero“ ve Windows.
 
-Uvedené lze provést například kliknutním pravým tlačítkem myši na plochu a zvolením akce "Přizpůsobit".</value>
+Klikněte pravým tlačítkem na plochu a zvolte Přizpůsobit.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Funkce 'Desktop Composition' není ve vašem systému podporována.
-Tuto aplikaci je možné spouštět pouze na systémech Windows Vista Home Premium a vyšších.</value>
+    <value>Váš operační systém nepodporuje kompozici plochy.
+Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Funkce Desktop Composition není podporována</value>
+    <value>Kompozice plochy není podporována</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
-    <value>Náhled nebyl nahrán.</value>
+    <value>Není načten žádný náhled.</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
     <value>O aplikaci...</value>
@@ -166,13 +169,25 @@ Tuto aplikaci je možné spouštět pouze na systémech Windows Vista Home Premi
     <value>75%</value>
   </data>
   <data name="MenuOpacity" xml:space="preserve">
-    <value>Průhlednost</value>
+    <value>Neprůhlednost</value>
   </data>
   <data name="MenuSettings" xml:space="preserve">
     <value>Nastavení...</value>
   </data>
   <data name="RightClick" xml:space="preserve">
-    <value>Začněte klepnutím sem pravým tlačítkem myši...</value>
+    <value>Začněte kliknutím pravým tlačítkem sem...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Motiv:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Podle systému</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Tmavý</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
     <value>Klávesové zkratky:</value>
@@ -183,8 +198,169 @@ Tuto aplikaci je možné spouštět pouze na systémech Windows Vista Home Premi
   <data name="SettingsTitle" xml:space="preserve">
     <value>Nastavení</value>
   </data>
-  <data name="AboutLicenseContent" xml:space="preserve">
-    <value />
-    <comment>Can be left blank.</comment>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Zobrazte okno na jiné obrazovce</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Otevřít WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Zastavit</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Ukončit</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Žádná okna k odeslání.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Displej</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>hlavní</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Vestavěný displej</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>vlevo od hlavního</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>vpravo od hlavního</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>nad hlavním</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>pod hlavním</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>VYBRÁNO</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Výstup zvuku</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Neměnit zvuk</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Zobrazit na té obrazovce</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Vždy navrchu</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>Na druhé obrazovce: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Zvuk se přepíná pro celý program: změna platí pro všechna okna stejného prohlížeče.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Najeďte myší do obrázku a ovládejte druhou obrazovku: klikejte, posouvejte a pište jako obvykle. Vyjetím myši se vrátíte. Na té obrazovce se ukazatel nikdy nezobrazí.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Byl nalezen jen jeden displej: nejprve připojte další obrazovku (televizi, projektor nebo monitor) jako rozšířený displej.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Nejprve vyberte okno k odeslání.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Zvuk se nepodařilo přepnout:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Přepínání zvuku pro jednotlivé programy není v této verzi Windows dostupné; zvuk zůstane na výchozím zařízení.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Okno se nepodařilo zobrazit na druhé obrazovce:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Zastaveno: okno bylo zavřeno nebo byla odpojena obrazovka.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Otevřít malé okno</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Zobrazí živou kopii okna v malém okně, které zůstává navrchu této obrazovky. Vyberte Ctrl+klikem několik oken a malé okno bude vždy ukazovat to, které právě nepoužíváte.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · střídání oken: {1}</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Tažením přesunete · dvojklikem přejdete do okna · pravým tlačítkem otevřete možnosti</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Tažením přes obrázek vyberte oblast k zobrazení. Esc zruší.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Zastaveno: okno bylo zavřeno.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Vybrat oblast…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Zobrazit celé okno</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Aktuální okno → malé okno</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Zobrazit/skrýt toto okno</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Klikněte do pole a stiskněte zkratku; Backspace ji vymaže. Zkratky fungují, i když aplikace běží na pozadí.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Zobrazte libovolné okno přes celou obrazovku na jiné obrazovce – televizi, projektoru nebo monitoru – nebo v malém okně vždy navrchu, zatímco dál pracujete.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Stránka projektu na GitHubu</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Zkontrolovat aktualizace (vydání)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Další možnosti</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Okno</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Kde zobrazit</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Nejprve vyberte okno</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Jiná obrazovka</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Bez okrajů, i se zvukem.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Pro tuto možnost připojte druhou obrazovku.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Malé okno</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Sledujte video nebo průběh, zatímco pracujete.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Obrazovka</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Hledat okna</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Hledání neodpovídají žádná okna</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Vždy navrchu</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Zavřít malé okno</value>
   </data>
 </root>

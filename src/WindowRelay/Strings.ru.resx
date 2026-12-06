@@ -118,35 +118,37 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Прочитайте полные сведения об источниках</value>
+    <value>Все благодарности</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
-    <value>Соглашение</value>
+    <value>Лицензия</value>
   </data>
   <data name="AboutLicenseContent" xml:space="preserve">
-    <value />
-    <comment>Can be left blank.</comment>
+    <value>Microsoft Reciprocal (MS-RL)</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>О программе</value>
+    <value>О WindowRelay</value>
   </data>
   <data name="AboutVersion" xml:space="preserve">
     <value>Версия {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>Композиция слоев рабочего стола недоступна.</value>
+    <value>Композиция рабочего стола отключена.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>Для включения правой кнопкой мыши по рабочему столу и выберите «Персонализацию».</value>
+    <value>Включите композицию рабочего стола, выбрав тему «Windows Aero».
+
+Для этого щёлкните правой кнопкой мыши по рабочему столу и выберите «Персонализация».</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Для запуска программы требуется «Windows Vista Home Premium» или другие версии «Windows» с поддержкой «Aero».</value>
+    <value>Ваша операционная система не поддерживает композицию рабочего стола.
+Для работы программы нужна Windows Vista Home Premium или новее.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Композиция слоев рабочего стола не поддерживается.</value>
+    <value>Композиция рабочего стола не поддерживается</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
-    <value>Окно просмотра не загружено.</value>
+    <value>Миниатюра не загружена.</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
     <value>О программе...</value>
@@ -155,7 +157,7 @@
     <value>Закрыть</value>
   </data>
   <data name="MenuOp100" xml:space="preserve">
-    <value>100% (непрозрачный)</value>
+    <value>100% (непрозрачно)</value>
   </data>
   <data name="MenuOp25" xml:space="preserve">
     <value>25%</value>
@@ -167,13 +169,25 @@
     <value>75%</value>
   </data>
   <data name="MenuOpacity" xml:space="preserve">
-    <value>Прозрачность</value>
+    <value>Непрозрачность</value>
   </data>
   <data name="MenuSettings" xml:space="preserve">
     <value>Настройки...</value>
   </data>
   <data name="RightClick" xml:space="preserve">
-    <value>Для начала щелкните тут правой кнопкой мыши...</value>
+    <value>Щёлкните здесь правой кнопкой мыши, чтобы начать...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Тема:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Тёмная</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
     <value>Сочетания клавиш:</value>
@@ -183,5 +197,170 @@
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Настройки</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Показ окна на другом экране</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Открыть WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Нет окон для отправки.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Дисплей</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>основной</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Встроенный дисплей</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>слева от основного</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>справа от основного</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>над основным</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>под основным</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>ВЫБРАН</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Вывод звука</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Не менять звук</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Показать на этом экране</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Поверх всех окон</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>На другом экране: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Звук переключается для всей программы: вместе с ним переносятся все окна того же браузера.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Наведите мышь на изображение, чтобы управлять другим экраном: щёлкайте, прокручивайте и печатайте как обычно. Уведите её, чтобы вернуться. Указатель на том экране никогда не показывается.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Найден только один дисплей: сначала подключите ещё один экран (телевизор, проектор или монитор) в режиме расширения.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Сначала выберите окно для отправки.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Не удалось переключить звук:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>В этой версии Windows нельзя переключать звук отдельных программ; звук остаётся на устройстве по умолчанию.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Не удалось показать окно на другом экране:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Остановлено: окно закрыто или экран отключён.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Открыть маленькое окно</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Показывает живую копию окна в маленьком окне поверх остальных на этом экране. Выберите несколько окон с Ctrl, и маленькое окно всегда будет показывать то, которым вы сейчас не пользуетесь.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · чередование окон: {1}</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Перетащите, чтобы переместить · двойной щелчок — перейти к окну · правый щелчок — параметры</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Выделите на изображении область для показа. Esc — отмена.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Остановлено: окно закрыто.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Выбрать область…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Показать всё окно</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Текущее окно → маленькое окно</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Показать/скрыть это окно</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Щёлкните поле и нажмите сочетание клавиш; Backspace очищает его. Сочетания работают, даже когда программа в фоне.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Показывайте любое окно во весь экран на другом экране – телевизоре, проекторе или мониторе – или в маленьком окне поверх остальных, не прерывая работу.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Страница проекта на GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Проверить обновления (релизы)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Другие параметры</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Окно</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Где показать</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Сначала выберите окно</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Другой экран</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Без рамки, со своим звуком.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Подключите второй экран, чтобы использовать этот режим.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Маленькое окно</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Смотрите видео или следите за прогрессом во время работы.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Поиск окон</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Нет подходящих окон</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Поверх всех окон</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Закрыть маленькое окно</value>
   </data>
 </root>

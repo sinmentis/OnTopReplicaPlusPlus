@@ -118,19 +118,19 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
-    <value>Leggi tutti i riferimenti</value>
+    <value>Leggi tutti i crediti</value>
   </data>
   <data name="AboutDividerLicense" xml:space="preserve">
     <value>Licenza d'uso</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
-    <value>A proposito di WindowRelay</value>
+    <value>Informazioni su WindowRelay</value>
   </data>
   <data name="AboutVersion" xml:space="preserve">
     <value>Versione {0}</value>
   </data>
   <data name="ErrorDwmOff" xml:space="preserve">
-    <value>Il servizio di Desktop Composition Aero non è attivo.</value>
+    <value>La composizione del desktop non è attiva.</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
     <value>È necessario attivare la "composizione del desktop" (DWM) selezionando "Windows Aero" come tema utilizzato da Windows.
@@ -138,17 +138,17 @@
 Per farlo, clicca col tasto destro del mouse sul desktop e poi su Personalizza.</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>La "composzione del desktop" non è supportata dal tuo sistema operativo.
-È necessario utilizzare Windows Vista o superiore per avviare WindowRelay.</value>
+    <value>La composizione del desktop non è supportata dal tuo sistema operativo.
+Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
-    <value>Desktop Composition (DWM) non supportato</value>
+    <value>Composizione del desktop non supportata</value>
   </data>
   <data name="ErrorNoThumbnail" xml:space="preserve">
-    <value>Nessuna finestra clonata al momento.</value>
+    <value>Nessuna miniatura caricata.</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
-    <value>A proposito di...</value>
+    <value>Informazioni...</value>
   </data>
   <data name="MenuClose" xml:space="preserve">
     <value>Chiudi</value>
@@ -184,7 +184,184 @@ Per farlo, clicca col tasto destro del mouse sul desktop e poi su Personalizza.<
     <value>Impostazioni</value>
   </data>
   <data name="AboutLicenseContent" xml:space="preserve">
-    <value />
+    <value>Microsoft Reciprocal (MS-RL)</value>
     <comment>Can be left blank.</comment>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Mostra una finestra su un altro schermo</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Apri WindowRelay</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Interrompi</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>Nessuna finestra da inviare.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Schermo</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>principale</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Schermo integrato</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>a sinistra del principale</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>a destra del principale</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>sopra il principale</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>sotto il principale</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>SELEZIONATO</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Uscita audio</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Non cambiare l'audio</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Mostra su quello schermo</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Mantieni in primo piano</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>Sull'altro schermo: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>L'audio viene spostato per programma: tutte le finestre dello stesso browser lo seguono.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Porta il mouse nell'immagine per controllare l'altro schermo: fai clic, scorri e digita come sempre. Spostalo fuori per tornare indietro. Su quello schermo il puntatore non viene mai mostrato.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>È stato trovato un solo schermo: collega prima un altro schermo (una TV, un proiettore o un monitor) come schermo esteso.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Scegli prima una finestra da inviare.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Impossibile spostare l'audio:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Lo spostamento dell'audio per programma non è disponibile in questa versione di Windows; l'audio resta sul dispositivo predefinito.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Impossibile mostrare la finestra sull'altro schermo:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Interrotto: la finestra è stata chiusa o lo schermo è stato scollegato.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Apri finestra piccola</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Mostra una copia dal vivo della finestra in una finestra piccola che resta in primo piano su questo schermo. Fai Ctrl+clic su più finestre e la finestra piccola mostrerà sempre quella che non stai usando.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · a rotazione tra {1} finestre</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Trascina per spostare · doppio clic per passare alla finestra · clic destro per le opzioni</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Trascina sull'immagine per scegliere l'area da mostrare. Esc annulla.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Interrotto: la finestra è stata chiusa.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Seleziona area…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Mostra tutta la finestra</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Finestra attuale → finestra piccola</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Mostra/nascondi questa finestra</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Fai clic su una casella e premi la scorciatoia; Backspace la cancella. Le scorciatoie funzionano anche quando l'app è in background.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Mostra qualsiasi finestra a schermo intero su un altro schermo – una TV, un proiettore o un monitor – o in una piccola finestra sempre in primo piano, mentre continui a lavorare.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Pagina del progetto su GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Cerca aggiornamenti (release)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>Altre opzioni</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Finestra</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Mostrala</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Scegli prima una finestra</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Altro schermo</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Senza bordi, con il suo audio.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Collega un secondo schermo per usare questa opzione.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Finestra piccola</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Guarda un video o un avanzamento mentre lavori.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Schermo</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Cerca finestre</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>Nessuna finestra corrisponde alla ricerca</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Mantieni in primo piano</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Chiudi finestra piccola</value>
   </data>
 </root>

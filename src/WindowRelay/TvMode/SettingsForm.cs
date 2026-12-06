@@ -28,9 +28,14 @@ namespace OnTopReplica.TvMode {
             new LanguageEntry { Name = "Deutsch", Culture = "de-DE", Flag = Resources.flag_germany },
             new LanguageEntry { Name = "Español", Culture = "es-ES", Flag = Resources.flag_spanish },
             new LanguageEntry { Name = "Italiano", Culture = "it-IT", Flag = Resources.flag_ita },
+            new LanguageEntry { Name = "Norsk", Culture = "nb-NO", Flag = Resources.flag_norway },
             new LanguageEntry { Name = "Polski", Culture = "pl-PL", Flag = Resources.flag_poland },
-            new LanguageEntry { Name = "Português", Culture = "pt-BR", Flag = Resources.flag_brazil },
-            new LanguageEntry { Name = "日本語", Culture = "ja-JP", Flag = Resources.help },
+            new LanguageEntry { Name = "Português (Brasil)", Culture = "pt-BR", Flag = Resources.flag_brazil },
+            new LanguageEntry { Name = "Português (Portugal)", Culture = "pt-PT", Flag = Resources.flag_portugal },
+            new LanguageEntry { Name = "Suomi", Culture = "fi-FI", Flag = Resources.flag_finland },
+            new LanguageEntry { Name = "Türkçe", Culture = "tr-TR", Flag = Resources.flag_turkey },
+            new LanguageEntry { Name = "Русский", Culture = "ru-RU", Flag = Resources.flag_russia },
+            new LanguageEntry { Name = "日本語", Culture = "ja-JP", Flag = Resources.flag_japan },
         };
 
         readonly Label _languageLabel;

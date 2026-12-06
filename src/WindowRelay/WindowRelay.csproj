@@ -15,7 +15,7 @@
     <LangVersion>latest</LangVersion>
     <!-- Source-generated P/Invoke ([LibraryImport]) -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <SatelliteResourceLanguages>cs;da;de;es;fi;it;ja-JP;no;pl;pt;pt-BR;ru;zh;zh-TW</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>cs;da;de;es;fi;it;ja-JP;nb;pl;pt;pt-BR;ru;tr;zh;zh-TW</SatelliteResourceLanguages>
     <!-- Windows-Forms-Aero only ships a .NET Framework build; it is pure WinForms/P/Invoke and runs on .NET. -->
     <NoWarn>$(NoWarn);NU1701;WFO1000</NoWarn>
   </PropertyGroup>
@@ -40,9 +40,7 @@
     <!-- Not compiled / embedded in the original project either. -->
     <Compile Remove="Native\CommonControls.cs" />
     <None Include="Native\CommonControls.cs" />
-    <EmbeddedResource Remove="Strings.tr.resx;Strings.zh-Hans.resx" />
     <EmbeddedResource Include="Assets\about-hero.jpg" LogicalName="OnTopReplica.AboutHero.jpg" />
-    <None Include="Strings.tr.resx;Strings.zh-Hans.resx" />
   </ItemGroup>
 
   <ItemGroup>

@@ -125,7 +125,6 @@
   </data>
   <data name="AboutLicenseContent" xml:space="preserve">
     <value>Microsoft Reciprocal (MS-RL)</value>
-    <comment>Can be left blank.</comment>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>WindowRelay について</value>
@@ -137,13 +136,13 @@
     <value>デスクトップコンポジションが有効になっていません</value>
   </data>
   <data name="ErrorDwmOffContent" xml:space="preserve">
-    <value>You must enable desktop composition, by selecting 'Windows Aero' as the theme used by Windows.
+    <value>デスクトップコンポジションを有効にする必要があります。Windows のテーマとして「Windows Aero」を選択してください。
 
-To do so, right-click on the desktop and click on Personalize.</value>
+デスクトップを右クリックし、[個人用設定] をクリックします。</value>
   </data>
   <data name="ErrorNoDwm" xml:space="preserve">
-    <value>Desktop Composition' is not supported on your Operating System.
-You must run this application on Windows Vista Home Premium or better.</value>
+    <value>お使いの OS はデスクトップコンポジションに対応していません。
+このアプリには Windows Vista Home Premium 以降が必要です。</value>
   </data>
   <data name="ErrorNoDwmTitle" xml:space="preserve">
     <value>デスクトップコンポジションがサポートされていません</value>
@@ -152,7 +151,7 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>サムネイルがロードされていません</value>
   </data>
   <data name="MenuAbout" xml:space="preserve">
-    <value>About...</value>
+    <value>バージョン情報...</value>
   </data>
   <data name="MenuClose" xml:space="preserve">
     <value>閉じる</value>
@@ -173,10 +172,22 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>不透明度</value>
   </data>
   <data name="MenuSettings" xml:space="preserve">
-    <value>設定</value>
+    <value>設定...</value>
   </data>
   <data name="RightClick" xml:space="preserve">
-    <value>右クリックしてウィンドウを選択します</value>
+    <value>右クリックして開始...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>テーマ:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>ダーク</value>
   </data>
   <data name="SettingsHotKeyTitle" xml:space="preserve">
     <value>ホットキー:</value>
@@ -186,5 +197,170 @@ You must run this application on Windows Vista Home Premium or better.</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>設定</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – ウィンドウを別の画面に表示</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>WindowRelay を開く</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>送れるウィンドウがありません。</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>ディスプレイ</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>メイン</value>
+  </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>内蔵ディスプレイ</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>メインの左</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>メインの右</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>メインの上</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>メインの下</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>選択中</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>サウンド出力</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>サウンドを変更しない</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>その画面に表示</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>常に手前に表示</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>別の画面に表示中: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>サウンドはアプリ単位で切り替わります。同じブラウザーのウィンドウはすべて一緒に切り替わります。</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>マウスをプレビューの中に入れると、別の画面をそのまま操作できます (クリック、スクロール、入力)。外に出すと元に戻ります。その画面にマウスポインターが表示されることはありません。</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>ディスプレイが 1 台しか見つかりません。まず別の画面 (テレビ、プロジェクター、モニター) を拡張ディスプレイとして接続してください。</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>まず送るウィンドウを選んでください。</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>サウンドを切り替えられませんでした:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>この Windows のバージョンではアプリごとのサウンド切り替えを利用できません。サウンドは既定のデバイスから出力されます。</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>ウィンドウを別の画面に表示できません:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>停止しました: ウィンドウが閉じられたか、画面が切断されました。</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>小さいウィンドウを開く</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>ウィンドウのライブ映像を、この画面の最前面に小さく表示します。Ctrl キーを押しながら複数のウィンドウをクリックすると、使っていないウィンドウが自動で表示されます。</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · {1} 個のウィンドウを切り替え中</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>ドラッグで移動 · ダブルクリックでウィンドウへ移動 · 右クリックでオプション</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>表示したい範囲をドラッグで選んでください。Esc でキャンセル。</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>停止しました: ウィンドウが閉じられました。</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>範囲を選択…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>ウィンドウ全体を表示</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>現在のウィンドウ → 小さいウィンドウ</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>このウィンドウの表示/非表示</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>ボックスをクリックしてショートカットを押します。Backspace で消去。アプリがバックグラウンドでもショートカットは使えます。</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>作業を続けながら、どのウィンドウでも別の画面 – テレビ、プロジェクター、モニター – に全画面表示したり、常に手前の小さいウィンドウに表示したりできます。</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>GitHub のプロジェクトページ</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>アップデートを確認 (リリース)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>ウィンドウ</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>表示先</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>まずウィンドウを選んでください</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>別の画面</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>枠なしで、サウンドも一緒に。</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>使うには 2 台目の画面を接続してください。</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>小さいウィンドウ</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>作業しながら動画や進行状況をチェック。</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>画面</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>ウィンドウを検索</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>一致するウィンドウがありません</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>常に手前に表示</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>小さいウィンドウを閉じる</value>
   </data>
 </root>
