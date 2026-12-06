@@ -226,6 +226,38 @@ namespace OnTopReplica.Properties {
 
         #endregion
 
+        #region TV mode
+
+        /// <summary>
+        /// Gets the audio endpoint ID remembered for a TV display, or null if none.
+        /// An empty string means "do not route audio" was chosen explicitly.
+        /// </summary>
+        public string GetTvAudioDevice(string displayName) {
+            foreach (var entry in _data.TvAudioDevices) {
+                if (string.Equals(entry.Display, displayName, StringComparison.OrdinalIgnoreCase))
+                    return entry.DeviceId ?? string.Empty;
+            }
+            return null;
+        }
+
+        public void SetTvAudioDevice(string displayName, string deviceId) {
+            _data.TvAudioDevices.RemoveAll(e => string.Equals(e.Display, displayName, StringComparison.OrdinalIgnoreCase));
+            _data.TvAudioDevices.Add(new SerializableTvAudioDevice {
+                Display = displayName,
+                DeviceId = deviceId ?? string.Empty
+            });
+        }
+
+        /// <summary>
+        /// Executables whose audio output TV mode has redirected and not restored yet
+        /// (live list; persisted on <see cref="Save"/>).
+        /// </summary>
+        public List<SerializableTvAudioReset> TvPendingAudioResets {
+            get { return _data.TvPendingAudioResets; }
+        }
+
+        #endregion
+
         #region Saved regions
 
         /// <summary>
@@ -412,6 +444,16 @@ namespace OnTopReplica.Properties {
             Theme = "System";
             ShowTrayIcon = false;
             SavedRegions = new List<SerializableRegion>();
+            TvAudioDevices = new List<SerializableTvAudioDevice>();
+            TvPendingAudioResets = new List<SerializableTvAudioReset>();
+        }
+
+        [OnDeserialized]
+        void OnDeserialized(StreamingContext context) {
+            if (TvAudioDevices == null)
+                TvAudioDevices = new List<SerializableTvAudioDevice>();
+            if (TvPendingAudioResets == null)
+                TvPendingAudioResets = new List<SerializableTvAudioReset>();
         }
 
         [DataMember] public byte Opacity;
@@ -446,7 +488,28 @@ namespace OnTopReplica.Properties {
         [DataMember] public string Theme;
         [DataMember] public bool ShowTrayIcon;
         [DataMember] public List<SerializableRegion> SavedRegions;
+        [DataMember] public List<SerializableTvAudioDevice> TvAudioDevices;
+        [DataMember] public List<SerializableTvAudioReset> TvPendingAudioResets;
 
+    }
+
+    /// <summary>
+    /// Audio endpoint remembered for a TV display.
+    /// </summary>
+    [DataContract(Name = "TvAudioDevice", Namespace = "")]
+    sealed class SerializableTvAudioDevice {
+        [DataMember] public string Display;
+        [DataMember] public string DeviceId;
+    }
+
+    /// <summary>
+    /// An executable whose audio output was redirected by TV mode, with the
+    /// per-app endpoint it had before (null = system default).
+    /// </summary>
+    [DataContract(Name = "TvAudioReset", Namespace = "")]
+    sealed class SerializableTvAudioReset {
+        [DataMember] public string ExePath;
+        [DataMember] public string PreviousDevice;
     }
 
     /// <summary>

@@ -8,6 +8,7 @@ using OnTopReplica.Native;
 using OnTopReplica.Properties;
 using OnTopReplica.SidePanels;
 using OnTopReplica.StartupOptions;
+using OnTopReplica.TvMode;
 using OnTopReplica.Update;
 using OnTopReplica.WindowSeekers;
 using WindowsFormsAero.Dwm;
@@ -47,7 +48,11 @@ namespace OnTopReplica {
                 Dock = DockStyle.Fill
             };
             _thumbnailPanel.CloneClick += new EventHandler<CloneClickEventArgs>(Thumbnail_CloneClick);
+            _thumbnailPanel.CloneWheel += Thumbnail_CloneWheel;
             Controls.Add(_thumbnailPanel);
+
+            TvController = new TvModeController(this);
+            InitializeTvModeMenu();
 
             //Set native renderer on context menus
             Asztal.Szótár.NativeToolStripRenderer.SetToolStripRenderer(
@@ -161,7 +166,10 @@ namespace OnTopReplica {
         protected override void OnClosing(CancelEventArgs e) {
             Log.Write("Main form closing");
             base.OnClosing(e);
+            if (e.Cancel)
+                return;
 
+            TvController.Dispose();
             _msgPumpManager.Dispose();
             Program.Platform.CloseForm(this);
         }
@@ -368,8 +376,12 @@ namespace OnTopReplica {
 
             //ESCAPE
             else if (e.KeyCode == Keys.Escape) {
+                //Exit TV mode first: it also owns click forwarding and the cursor clip
+                if (TvController.IsActive) {
+                    TvController.Stop();
+                }
                 //Disable click-through
-                if (ClickThroughEnabled) {
+                else if (ClickThroughEnabled) {
                     ClickThroughEnabled = false;
                 }
                 //Toggle fullscreen
@@ -395,6 +407,10 @@ namespace OnTopReplica {
         public void SetThumbnail(WindowHandle handle, ThumbnailRegion region) {
             try {
                 Log.Write("Cloning window HWND {0} of class {1}", handle.Handle, handle.Class);
+
+                //Cloning another window ends TV mode for the current one
+                if (TvController.IsActive && !IsTvWindow(handle))
+                    TvController.Stop();
 
                 CurrentThumbnailWindowHandle = handle;
                 _thumbnailPanel.SetThumbnailHandle(handle, region);
@@ -432,10 +448,16 @@ namespace OnTopReplica {
             _msgPumpManager.Get<MessagePumpProcessors.GroupSwitchManager>().EnableGroupMode(handles);
         }
 
+        private bool IsTvWindow(WindowHandle handle) {
+            var source = TvController.Source as WindowTvSource;
+            return source != null && handle != null && source.Window.Handle == handle.Handle;
+        }
+
         /// <summary>
         /// Disables the cloned thumbnail.
         /// </summary>
         public void UnsetThumbnail() {
+            TvController.Stop();
             AntiOcclusionTracker.Stop();
 
             //Unset handle
@@ -602,6 +624,14 @@ namespace OnTopReplica {
         /// Retrieves the window handle of the currently cloned thumbnail.
         /// </summary>
         public WindowHandle CurrentThumbnailWindowHandle {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// Gets the TV mode controller.
+        /// </summary>
+        public TvModeController TvController {
             get;
             private set;
         }

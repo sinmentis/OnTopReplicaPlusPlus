@@ -721,4 +721,64 @@ OnTopReplica will be closed and the update installed.</value>
   <data name="MenuRestoreTT" xml:space="preserve">
     <value>When enabled, double-clicking the replica restores the window instead</value>
   </data>
+  <data name="MenuTvMode" xml:space="preserve">
+    <value>Send to TV…</value>
+  </data>
+  <data name="MenuTvModeTT" xml:space="preserve">
+    <value>Shows the cloned window borderless on a TV (extended display) and plays its sound there, while you control it from this copy.</value>
+  </data>
+  <data name="MenuTvModeExit" xml:space="preserve">
+    <value>Exit TV mode</value>
+  </data>
+  <data name="TvModeTitle" xml:space="preserve">
+    <value>TV mode</value>
+  </data>
+  <data name="TvModeDisplay" xml:space="preserve">
+    <value>TV display:</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>primary</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>TV audio output:</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Do not change audio</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Send to TV</value>
+  </data>
+  <data name="TvModeStop" xml:space="preserve">
+    <value>Exit TV mode</value>
+  </data>
+  <data name="TvModeClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>The window covers the whole TV without borders; click and scroll on this copy to control it. The cursor cannot move onto the TV until TV mode ends (Esc). Audio is switched per application: every window of the same program (e.g. all browser windows) plays on the TV.</value>
+  </data>
+  <data name="TvModeStatusActive" xml:space="preserve">
+    <value>TV mode is active.</value>
+  </data>
+  <data name="TvModeStatusInactive" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Connect the TV as an extended display first: only one display was found.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Select a single window to clone first (group mode is not supported).</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Audio could not be switched:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Per-application audio switching is not available on this version of Windows; sound stays on the default device.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Unable to send the window to the TV:</value>
+  </data>
 </root>

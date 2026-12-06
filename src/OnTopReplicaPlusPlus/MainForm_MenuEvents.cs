@@ -33,6 +33,33 @@ namespace OnTopReplica {
             chromeToolStripMenuItem.Enabled = showing;
             clickThroughToolStripMenuItem.Enabled = showing;
             clickForwardingToolStripMenuItem.Enabled = showing;
+
+            bool tvActive = TvController.IsActive;
+            _tvModeMenuItem.Enabled = showing || tvActive;
+            _tvModeExitMenuItem.Visible = tvActive;
+            if (tvActive)
+                clickForwardingToolStripMenuItem.Enabled = false;
+        }
+
+        ToolStripMenuItem _tvModeMenuItem;
+        ToolStripMenuItem _tvModeExitMenuItem;
+
+        private void InitializeTvModeMenu() {
+            _tvModeMenuItem = new ToolStripMenuItem(Strings.MenuTvMode) {
+                Name = "tvModeToolStripMenuItem",
+                ToolTipText = Strings.MenuTvModeTT
+            };
+            _tvModeMenuItem.Click += (s, e) => SetSidePanel(new TvModePanel());
+
+            _tvModeExitMenuItem = new ToolStripMenuItem(Strings.MenuTvModeExit) {
+                Name = "tvModeExitToolStripMenuItem",
+                Visible = false
+            };
+            _tvModeExitMenuItem.Click += (s, e) => TvController.Stop();
+
+            int index = menuContext.Items.IndexOf(advancedToolStripMenuItem) + 1;
+            menuContext.Items.Insert(index, _tvModeExitMenuItem);
+            menuContext.Items.Insert(index, _tvModeMenuItem);
         }
 
         private void Menu_Switch_click(object sender, EventArgs e) {

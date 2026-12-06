@@ -17,6 +17,7 @@ namespace OnTopReplica.Native {
         public const int RBUTTONDOWN = 0x0204;
         public const int RBUTTONUP = 0x0205;
         public const int RBUTTONDBLCLK = 0x0206;
+        public const int MOUSEWHEEL = 0x020A;
         public const int NCLBUTTONUP = 0x00A2;
         public const int NCLBUTTONDOWN = 0x00A1;
         public const int NCLBUTTONDBLCLK = 0x00A3;

@@ -512,6 +512,22 @@ namespace OnTopReplica {
             }
         }
 
+        protected override void OnMouseWheel(MouseEventArgs e) {
+            base.OnMouseWheel(e);
+
+            if (_thumbnail == null || !ReportThumbnailClicks || DrawMouseRegions)
+                return;
+
+            var evt = CloneWheel;
+            if (evt != null)
+                evt(this, new CloneWheelEventArgs(ClientToThumbnail(e.Location), e.Delta));
+        }
+
+        /// <summary>
+        /// Is raised when the mouse wheel is rotated over the thumbnail clone while clicks are reported.
+        /// </summary>
+        public event EventHandler<CloneWheelEventArgs> CloneWheel;
+
         /// <summary>
         /// Is raised when the thumbnail clone is clicked.
         /// </summary>

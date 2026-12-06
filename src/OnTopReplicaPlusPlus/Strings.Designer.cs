@@ -1793,5 +1793,185 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("UpdateTitle", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send to TV….
+        /// </summary>
+        internal static string MenuTvMode {
+            get {
+                return ResourceManager.GetString("MenuTvMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the cloned window borderless on a TV (extended display) and plays its sound there, while you control it from this copy..
+        /// </summary>
+        internal static string MenuTvModeTT {
+            get {
+                return ResourceManager.GetString("MenuTvModeTT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit TV mode.
+        /// </summary>
+        internal static string MenuTvModeExit {
+            get {
+                return ResourceManager.GetString("MenuTvModeExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TV mode.
+        /// </summary>
+        internal static string TvModeTitle {
+            get {
+                return ResourceManager.GetString("TvModeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TV display:.
+        /// </summary>
+        internal static string TvModeDisplay {
+            get {
+                return ResourceManager.GetString("TvModeDisplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display.
+        /// </summary>
+        internal static string TvModeDisplayItem {
+            get {
+                return ResourceManager.GetString("TvModeDisplayItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to primary.
+        /// </summary>
+        internal static string TvModeDisplayPrimary {
+            get {
+                return ResourceManager.GetString("TvModeDisplayPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TV audio output:.
+        /// </summary>
+        internal static string TvModeAudioDevice {
+            get {
+                return ResourceManager.GetString("TvModeAudioDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not change audio.
+        /// </summary>
+        internal static string TvModeAudioNone {
+            get {
+                return ResourceManager.GetString("TvModeAudioNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send to TV.
+        /// </summary>
+        internal static string TvModeStart {
+            get {
+                return ResourceManager.GetString("TvModeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit TV mode.
+        /// </summary>
+        internal static string TvModeStop {
+            get {
+                return ResourceManager.GetString("TvModeStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        internal static string TvModeClose {
+            get {
+                return ResourceManager.GetString("TvModeClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The window covers the whole TV without borders; click and scroll on this copy to control it. The cursor cannot move onto the TV until TV mode ends (Esc). Audio is switched per application: every window of the same program (e.g. all browser windows) plays on the TV..
+        /// </summary>
+        internal static string TvModeHint {
+            get {
+                return ResourceManager.GetString("TvModeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TV mode is active..
+        /// </summary>
+        internal static string TvModeStatusActive {
+            get {
+                return ResourceManager.GetString("TvModeStatusActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready..
+        /// </summary>
+        internal static string TvModeStatusInactive {
+            get {
+                return ResourceManager.GetString("TvModeStatusInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect the TV as an extended display first: only one display was found..
+        /// </summary>
+        internal static string TvModeErrorOneScreen {
+            get {
+                return ResourceManager.GetString("TvModeErrorOneScreen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a single window to clone first (group mode is not supported)..
+        /// </summary>
+        internal static string TvModeErrorNoWindow {
+            get {
+                return ResourceManager.GetString("TvModeErrorNoWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio could not be switched:.
+        /// </summary>
+        internal static string TvModeErrorAudio {
+            get {
+                return ResourceManager.GetString("TvModeErrorAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Per-application audio switching is not available on this version of Windows; sound stays on the default device..
+        /// </summary>
+        internal static string TvModeErrorAudioUnavailable {
+            get {
+                return ResourceManager.GetString("TvModeErrorAudioUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to send the window to the TV:.
+        /// </summary>
+        internal static string TvModeErrorStart {
+            get {
+                return ResourceManager.GetString("TvModeErrorStart", resourceCulture);
+            }
+        }
     }
 }

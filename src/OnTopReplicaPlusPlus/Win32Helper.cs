@@ -42,6 +42,23 @@ namespace OnTopReplica {
             }
 		}
 
+        /// <summary>Inject a mouse wheel rotation on a target window, without moving the real cursor.</summary>
+        /// <param name="window">Target window.</param>
+        /// <param name="wheelArgs">Wheel rotation and location expressed in client coordinates of the target window.</param>
+        public static void InjectMouseWheel(IntPtr window, CloneWheelEventArgs wheelArgs) {
+            NPoint scrLocation = WindowManagerMethods.ClientToScreen(window, NPoint.FromPoint(wheelArgs.ClientLocation));
+
+            IntPtr hMenu = WindowMethods.GetMenu(window);
+            if (hMenu != IntPtr.Zero)
+                scrLocation.Y -= SystemInformation.MenuHeight;
+
+            IntPtr hChild = GetRealChildControlFromPoint(window, scrLocation);
+
+            //Unlike click messages, WM_MOUSEWHEEL carries screen coordinates
+            IntPtr wParam = new IntPtr((int)((uint)(short)wheelArgs.Delta << 16));
+            MessagingMethods.PostMessage(hChild, WM.MOUSEWHEEL, wParam, MessagingMethods.MakeLParam(scrLocation.X, scrLocation.Y));
+        }
+
 		private static void InjectLeftMouseClick(IntPtr child, NPoint clientLocation) {
 			IntPtr lParamClickLocation = MessagingMethods.MakeLParam(clientLocation.X, clientLocation.Y);
 

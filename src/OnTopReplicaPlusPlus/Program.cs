@@ -65,6 +65,9 @@ namespace OnTopReplica {
             //Load language
             Thread.CurrentThread.CurrentUICulture = Settings.Default.Language;
 
+            //Undo TV mode audio routing left behind by a session that did not exit cleanly
+            TvMode.AudioRouter.RestorePending();
+
             //Show form
             using (_mainForm = new MainForm(options)) {
                 Application.Idle += _handlerIdleUpdater;

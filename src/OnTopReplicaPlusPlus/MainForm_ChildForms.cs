@@ -88,6 +88,11 @@ namespace OnTopReplica {
             Win32Helper.InjectFakeMouseClick(CurrentThumbnailWindowHandle.Handle, e);
         }
 
+        void Thumbnail_CloneWheel(object sender, CloneWheelEventArgs e) {
+            if (CurrentThumbnailWindowHandle != null)
+                Win32Helper.InjectMouseWheel(CurrentThumbnailWindowHandle.Handle, e);
+        }
+
     }
 
 }
