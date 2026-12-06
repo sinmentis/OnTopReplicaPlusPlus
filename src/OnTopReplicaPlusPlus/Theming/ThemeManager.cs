@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Microsoft.Win32;
@@ -136,7 +136,9 @@ namespace OnTopReplica.Theming {
                 case ComboBox cb:
                     cb.BackColor = InputBackground;
                     cb.ForeColor = InputText;
-                    cb.FlatStyle = dark ? FlatStyle.Flat : FlatStyle.Standard;
+                    //The dark "CFD" visual style paints a proper dark box and drop-down arrow
+                    cb.FlatStyle = FlatStyle.Standard;
+                    ApplyComboBoxTheme(cb, dark);
                     ApplyComboBoxItemColors(cb, dark);
                     break;
 
@@ -194,6 +196,28 @@ namespace OnTopReplica.Theming {
         /// background. In dark mode we owner-draw such combos with light text. The
         /// image-backed language combo draws itself (with flags), so it is left alone.
         /// </summary>
+        static void ApplyComboBoxTheme(ComboBox combo, bool dark) {
+            combo.HandleCreated -= ComboBox_HandleCreated;
+            combo.HandleCreated += ComboBox_HandleCreated;
+            if (combo.IsHandleCreated)
+                SetComboTheme(combo, dark);
+        }
+
+        static void ComboBox_HandleCreated(object sender, EventArgs e) {
+            SetComboTheme((ComboBox)sender, IsDark);
+        }
+
+        static void SetComboTheme(ComboBox combo, bool dark) {
+            try {
+                SetWindowTheme(combo.Handle, dark ? "DarkMode_CFD" : null, null);
+            }
+            catch (Exception) {
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern int SetWindowTheme(IntPtr hwnd, string appName, string idList);
+
         static void ApplyComboBoxItemColors(ComboBox combo, bool dark) {
             if (combo is OnTopReplica.ImageComboBox)
                 return;

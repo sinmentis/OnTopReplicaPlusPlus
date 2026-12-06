@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -21,7 +21,6 @@ namespace OnTopReplica.TvMode {
 
         sealed class DisplayItem {
             public Screen Screen;
-            public bool IsPip;
             public string Text;
             public override string ToString() { return Text; }
         }
@@ -44,19 +43,24 @@ namespace OnTopReplica.TvMode {
 
         //Setup view
         readonly TableLayoutPanel _setup;
+        readonly PictureBox _appIcon;
         readonly Label _setupTitle;
-        readonly Button _setupMore;
+        readonly FluentButton _setupMore;
         readonly Label _windowLabel;
-        readonly ListView _windows;
-        readonly ImageList _windowIcons;
-        readonly Button _refresh;
+        readonly WindowList _windows;
+        readonly WindowListFrame _windowsFrame;
+        readonly FluentButton _refresh;
+        readonly Label _targetLabel;
+        readonly TargetCard _tvCard;
+        readonly TargetCard _pipCard;
+        readonly TableLayoutPanel _tvFields;
         readonly Label _displayLabel;
         readonly ComboBox _display;
         readonly Label _audioLabel;
         readonly ComboBox _audio;
         readonly Label _hint;
         readonly Label _error;
-        readonly Button _start;
+        readonly FluentButton _start;
 
         //Casting / PiP view
         readonly Panel _casting;
@@ -64,8 +68,8 @@ namespace OnTopReplica.TvMode {
         readonly Label _castTitle;
         readonly ComboBox _castAudio;
         readonly CheckBox _onTop;
-        readonly Button _more;
-        readonly Button _stop;
+        readonly FluentButton _more;
+        readonly FluentButton _stop;
         readonly TvMirror _mirror;
         readonly ThumbnailPanel _thumb;
         readonly Label _castHint;
@@ -95,85 +99,117 @@ namespace OnTopReplica.TvMode {
         string _audioUnavailableReason;
         bool _loading;
         bool _allowClose;
-        bool _preferPip;
+        bool _pipChosen;
         Size _setupSize;
         HashSet<IntPtr> _lastWindows = new HashSet<IntPtr>();
 
         public RemoteForm() {
+            SuspendLayout();
             Icon = Resources.new_flat_icon;
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96f, 96f);
             Font = new Font("Segoe UI", 9.75f);
             StartPosition = FormStartPosition.CenterScreen;
-            MinimumSize = new Size(380, 420);
-            ClientSize = new Size(440, 560);
+            MinimumSize = new Size(400, 600);
+            ClientSize = new Size(460, 680);
             KeyPreview = true;
 
             #region Setup view
 
             _setup = new TableLayoutPanel {
                 Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                Padding = new Padding(18, 14, 18, 16)
+                ColumnCount = 1,
+                Padding = new Padding(20, 14, 20, 18)
             };
-            _setup.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             _setup.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
 
-            var header = new TableLayoutPanel {
-                Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                RowCount = 1,
-                AutoSize = true,
-                Margin = new Padding(0, 0, 0, 10)
-            };
+            //Header: app icon, title, "more" menu
+            var header = Row(3, new Padding(0, 0, 0, 12));
+            header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            _appIcon = new PictureBox {
+                Size = new Size(28, 28),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 0, 10, 0)
+            };
+            try {
+                using (var icon = new Icon(Resources.new_flat_icon, 64, 64))
+                    _appIcon.Image = icon.ToBitmap();
+            }
+            catch (Exception) {
+            }
             _setupTitle = new Label {
-                Font = new Font("Segoe UI Semibold", 15f),
+                Font = new Font("Segoe UI Semibold", 14.25f),
                 AutoSize = true,
                 Anchor = AnchorStyles.Left,
                 Margin = Padding.Empty
             };
-            _setupMore = new Button { Text = "⋯", Width = 34, AutoSize = false, Anchor = AnchorStyles.Right, Margin = Padding.Empty };
-            header.Controls.Add(_setupTitle, 0, 0);
-            header.Controls.Add(_setupMore, 1, 0);
+            _setupMore = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.More, Size = new Size(32, 32), Anchor = AnchorStyles.Right, Margin = Padding.Empty };
+            header.Controls.Add(_appIcon, 0, 0);
+            header.Controls.Add(_setupTitle, 1, 0);
+            header.Controls.Add(_setupMore, 2, 0);
 
+            //Step 1: the window
+            var windowHeader = Row(2, new Padding(0, 0, 0, 6));
+            windowHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            windowHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             _windowLabel = SectionLabel();
-            _refresh = new Button {
-                AutoSize = true,
-                Anchor = AnchorStyles.Right,
-                Margin = new Padding(0, 0, 0, 4)
-            };
+            _refresh = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.Refresh, AutoSize = true, Anchor = AnchorStyles.Right, Margin = Padding.Empty };
             _refresh.Click += (s, e) => LoadWindows();
+            windowHeader.Controls.Add(_windowLabel, 0, 0);
+            windowHeader.Controls.Add(_refresh, 1, 0);
 
-            _windowIcons = new ImageList {
-                ColorDepth = ColorDepth.Depth32Bit,
-                ImageSize = new Size(LogicalToDeviceUnits(20), LogicalToDeviceUnits(20))
-            };
-            _windows = new ListView {
-                Dock = DockStyle.Fill,
-                View = View.Details,
-                HeaderStyle = ColumnHeaderStyle.None,
-                FullRowSelect = true,
-                MultiSelect = false,
-                HideSelection = false,
-                SmallImageList = _windowIcons,
-                Margin = new Padding(0, 0, 0, 12)
-            };
-            _windows.Columns.Add(string.Empty);
-            _windows.SizeChanged += (s, e) => FitWindowColumn();
+            _windows = new WindowList { SelectionMode = SelectionMode.One };
             _windows.SelectedIndexChanged += (s, e) => UpdateSetupState();
-            _windows.ItemActivate += (s, e) => StartSelected();
+            _windows.MouseDoubleClick += (s, e) => {
+                if (e.Button == MouseButtons.Left && _windows.IndexFromPoint(e.Location) >= 0)
+                    StartSelected();
+            };
+            _windows.KeyDown += (s, e) => {
+                if (e.KeyCode == Keys.Enter) {
+                    e.Handled = true;
+                    StartSelected();
+                }
+            };
+            _windowsFrame = new WindowListFrame(_windows) {
+                Dock = DockStyle.Fill,
+                MinimumSize = new Size(0, 140),
+                Margin = new Padding(0, 0, 0, 18)
+            };
 
+            //Step 2: where to show it
+            _targetLabel = SectionLabel();
+            _targetLabel.Margin = new Padding(0, 0, 0, 8);
+            var cards = Row(2, new Padding(0, 0, 0, 10));
+            cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
+            cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
+            _tvCard = new TargetCard(TargetCard.Art.Tv) { Dock = DockStyle.Fill, Height = 150, Margin = new Padding(0, 0, 5, 0) };
+            _pipCard = new TargetCard(TargetCard.Art.Pip) { Dock = DockStyle.Fill, Height = 150, Margin = new Padding(5, 0, 0, 0) };
+            _tvCard.Picked += (s, e) => ChooseTarget(false);
+            _pipCard.Picked += (s, e) => ChooseTarget(true);
+            cards.Controls.Add(_tvCard, 0, 0);
+            cards.Controls.Add(_pipCard, 1, 0);
+
+            //TV options: which screen, which sound output
+            _tvFields = Row(2, new Padding(0, 0, 0, 2));
+            _tvFields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            _tvFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             _display = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
             _display.SelectedIndexChanged += Display_Changed;
             _audio = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
             _audio.SelectedIndexChanged += Audio_Changed;
+            _tvFields.Controls.Add(_displayLabel = FieldLabel(), 0, 0);
+            _tvFields.Controls.Add(_display, 1, 0);
+            _tvFields.Controls.Add(_audioLabel = FieldLabel(), 0, 1);
+            _tvFields.Controls.Add(_audio, 1, 1);
 
             _hint = new Label {
                 AutoSize = true,
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 8, 0, 4)
+                Font = new Font("Segoe UI", 8.75f),
+                Margin = new Padding(0, 4, 0, 4)
             };
             _error = new Label {
                 AutoSize = true,
@@ -181,38 +217,23 @@ namespace OnTopReplica.TvMode {
                 Visible = false,
                 Margin = new Padding(0, 4, 0, 4)
             };
-            _start = new Button {
+            _start = new FluentButton {
+                Kind = FluentButtonKind.Accent,
                 Font = new Font("Segoe UI Semibold", 10.5f),
                 Dock = DockStyle.Fill,
-                Height = 40,
                 Margin = new Padding(0, 10, 0, 0)
             };
             _start.Click += (s, e) => StartSelected();
 
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(header, 0, 0);
-            _setup.SetColumnSpan(header, 2);
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(_windowLabel, 0, 1);
-            _setup.Controls.Add(_refresh, 1, 1);
-            _setup.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-            _setup.Controls.Add(_windows, 0, 2);
-            _setup.SetColumnSpan(_windows, 2);
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(_displayLabel = FieldLabel(), 0, 3);
-            _setup.Controls.Add(_display, 1, 3);
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(_audioLabel = FieldLabel(), 0, 4);
-            _setup.Controls.Add(_audio, 1, 4);
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(_hint, 0, 5);
-            _setup.SetColumnSpan(_hint, 2);
-            _setup.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            _setup.Controls.Add(_error, 0, 6);
-            _setup.SetColumnSpan(_error, 2);
-            _setup.RowStyles.Add(new RowStyle(SizeType.Absolute, 52f));
-            _setup.Controls.Add(_start, 0, 7);
-            _setup.SetColumnSpan(_start, 2);
+            AddSetupRow(header);
+            AddSetupRow(windowHeader);
+            AddSetupRow(_windowsFrame, new RowStyle(SizeType.Percent, 100f));
+            AddSetupRow(_targetLabel);
+            AddSetupRow(cards, new RowStyle(SizeType.Absolute, 160f));
+            AddSetupRow(_tvFields);
+            AddSetupRow(_hint);
+            AddSetupRow(_error);
+            AddSetupRow(_start, new RowStyle(SizeType.Absolute, 54f));
 
             #endregion
 
@@ -243,8 +264,8 @@ namespace OnTopReplica.TvMode {
             _castAudio.SelectedIndexChanged += CastAudio_Changed;
             _onTop = new CheckBox { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) };
             _onTop.CheckedChanged += (s, e) => TopMost = _onTop.Checked && IsActive;
-            _more = new Button { Text = "⋯", Width = 34, AutoSize = false, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 6, 0) };
-            _stop = new Button { AutoSize = true, Anchor = AnchorStyles.Left, Margin = Padding.Empty };
+            _more = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.More, Size = new Size(32, 32), Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 6, 0) };
+            _stop = new FluentButton { Kind = FluentButtonKind.Standard, Glyph = FluentGlyph.Stop, AutoSize = true, Anchor = AnchorStyles.Left, Margin = Padding.Empty };
             _stop.Click += (s, e) => Stop();
 
             _toolbar.Controls.Add(_castTitle, 0, 0);
@@ -305,6 +326,8 @@ namespace OnTopReplica.TvMode {
 
             Controls.Add(_setup);
             Controls.Add(_casting);
+            //Scales every logical size above to the screen DPI
+            ResumeLayout(false);
 
             ApplyStrings();
 
@@ -473,7 +496,7 @@ namespace OnTopReplica.TvMode {
                 _session?.Dispose();
                 _pipTimer.Dispose();
                 _moreMenu.Dispose();
-                _windowIcons.Dispose();
+                DisposeWindowEntries();
             }
             base.Dispose(disposing);
         }
@@ -488,39 +511,60 @@ namespace OnTopReplica.TvMode {
             ThemeManager.ApplyTheme(this);
             ThemeManager.ApplyMenuRenderer(_moreMenu);
 
-            var accent = ThemeManager.AccentColor;
-            _start.FlatStyle = FlatStyle.Flat;
-            _start.FlatAppearance.BorderSize = 0;
-            _start.BackColor = accent;
-            _start.ForeColor = Color.White;
-            _start.FlatAppearance.MouseOverBackColor = ControlPaint.Light(accent, 0.15f);
-            _start.FlatAppearance.MouseDownBackColor = ControlPaint.Dark(accent, 0.05f);
-
-            var muted = ThemeManager.IsDark ? Color.FromArgb(170, 170, 170) : Color.FromArgb(96, 96, 96);
+            var muted = Fluent.SecondaryText;
             _hint.ForeColor = muted;
             _castHint.ForeColor = muted;
-            _error.ForeColor = ThemeManager.IsDark ? Color.FromArgb(255, 153, 164) : Color.FromArgb(196, 43, 28);
+            _error.ForeColor = Fluent.ErrorText;
+            _windowLabel.ForeColor = ThemeManager.TextColor;
+            _targetLabel.ForeColor = ThemeManager.TextColor;
 
-            _setup.BackColor = ThemeManager.WindowBackground;
+            //The whole setup view sits on the window background (no grey bands behind the rows)
+            SetBackground(_setup, ThemeManager.WindowBackground);
+            _windowsFrame.ApplyTheme();
             _casting.BackColor = ThemeManager.WindowBackground;
             _toolbar.BackColor = ThemeManager.SurfaceBackground;
             _castHint.BackColor = ThemeManager.WindowBackground;
-            _windows.BackColor = ThemeManager.InputBackground;
-            _windows.ForeColor = ThemeManager.InputText;
-            _windows.BorderStyle = ThemeManager.IsDark ? BorderStyle.FixedSingle : BorderStyle.Fixed3D;
+            _stop.GlyphColor = ThemeManager.IsDark ? Color.FromArgb(255, 153, 164) : Color.FromArgb(196, 43, 28);
             _mirror.BackColor = ThemeManager.IsDark ? Color.FromArgb(20, 20, 20) : Color.FromArgb(40, 40, 40);
             _mirror.Invalidate();
             _thumb.SetPlaceholderForeColor(muted);
 
             UpdateSetupState();
+            Invalidate(true);
+        }
+
+        private static void SetBackground(Control root, Color color) {
+            foreach (Control child in root.Controls) {
+                if (child is TableLayoutPanel || child is Label || child is PictureBox)
+                    child.BackColor = child is Label ? Color.Transparent : color;
+                if (child is TableLayoutPanel)
+                    SetBackground(child, color);
+            }
+            root.BackColor = color;
+        }
+
+        private static TableLayoutPanel Row(int columns, Padding margin) {
+            return new TableLayoutPanel {
+                Dock = DockStyle.Fill,
+                ColumnCount = columns,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Margin = margin,
+                Padding = Padding.Empty
+            };
+        }
+
+        private void AddSetupRow(Control control, RowStyle style = null) {
+            _setup.RowStyles.Add(style ?? new RowStyle(SizeType.AutoSize));
+            _setup.Controls.Add(control, 0, _setup.RowStyles.Count - 1);
         }
 
         private static Label SectionLabel() {
             return new Label {
                 AutoSize = true,
-                Anchor = AnchorStyles.Left | AnchorStyles.Bottom,
-                Font = new Font("Segoe UI Semibold", 9.75f),
-                Margin = new Padding(0, 0, 12, 6)
+                Anchor = AnchorStyles.Left,
+                Font = new Font("Segoe UI Semibold", 10.5f),
+                Margin = Padding.Empty
             };
         }
 
@@ -544,7 +588,7 @@ namespace OnTopReplica.TvMode {
             _loading = true;
             for (int i = 0; i < _display.Items.Count; i++) {
                 var item = (DisplayItem)_display.Items[i];
-                item.Text = item.IsPip ? Strings.PipTarget : DisplayText(item.Screen, i + 1);
+                item.Text = DisplayText(item.Screen, i + 1);
                 _display.Items[i] = item;
             }
             foreach (var combo in new[] { _audio, _castAudio }) {
@@ -567,9 +611,18 @@ namespace OnTopReplica.TvMode {
         private void ApplyStrings() {
             Text = "OnTopReplicaPlusPlus";
             _setupTitle.Text = Strings.SetupTitle;
-            _windowLabel.Text = Strings.TvModeWindow;
+            _setupMore.Tip = Strings.SetupMore;
+            _more.Tip = Strings.SetupMore;
+            _windowLabel.Text = Strings.SetupPickWindow;
+            _windowsFrame.EmptyText = Strings.TvModeNoWindows;
             _refresh.Text = Strings.TvModeRefresh;
-            _displayLabel.Text = Strings.TvModeTarget;
+            _targetLabel.Text = Strings.SetupPickTarget;
+            _tvCard.Text = Strings.TargetTvTitle;
+            _tvCard.Description = Strings.TargetTvDesc;
+            _tvCard.UnavailableText = Strings.TargetNeedsScreen;
+            _pipCard.Text = Strings.TargetPipTitle;
+            _pipCard.Description = Strings.TargetPipDesc;
+            _displayLabel.Text = Strings.TvModeScreen;
             _audioLabel.Text = Strings.TvModeAudioDevice;
             _onTop.Text = Strings.TvModeOnTop;
             _stop.Text = Strings.TrayStop;
@@ -608,7 +661,7 @@ namespace OnTopReplica.TvMode {
         }
 
         private void LoadWindows() {
-            var selected = _windows.SelectedItems.Count > 0
+            var selected = _windows.SelectedIndices.Count > 0
                 ? new HashSet<IntPtr>(SelectedWindows.Select(w => w.Handle))
                 : _lastWindows;
             int ownPid = Process.GetCurrentProcess().Id;
@@ -616,50 +669,73 @@ namespace OnTopReplica.TvMode {
             var seeker = new TaskWindowSeeker { OwnerHandle = Handle, SkipNotVisibleWindows = true };
             seeker.Refresh();
 
+            var sources = new Dictionary<uint, string>();
             _windows.BeginUpdate();
+            DisposeWindowEntries();
             _windows.Items.Clear();
-            _windowIcons.Images.Clear();
             foreach (var window in seeker.Windows) {
-                if (TvModeMethods.GetWindowProcessId(window.Handle) == ownPid)
+                uint pid = (uint)TvModeMethods.GetWindowProcessId(window.Handle);
+                if (pid == ownPid)
                     continue;
 
-                int image = -1;
+                var entry = new WindowEntry { Window = window, Source = SourceName(pid, sources) };
                 try {
-                    var icon = window.Icon;
-                    if (icon != null) {
-                        _windowIcons.Images.Add(icon);
-                        image = _windowIcons.Images.Count - 1;
-                    }
+                    entry.Icon = window.Icon?.ToBitmap();
                 }
                 catch (Exception) {
                 }
 
-                var item = new ListViewItem(window.Title, image) { Tag = window };
-                _windows.Items.Add(item);
-                if (selected.Contains(window.Handle) && (_windows.MultiSelect || _windows.SelectedItems.Count == 0))
-                    item.Selected = true;
+                int index = _windows.Items.Add(entry);
+                if (selected.Contains(window.Handle) && (_windows.SelectionMode != SelectionMode.One || _windows.SelectedIndices.Count == 0))
+                    _windows.SetSelected(index, true);
             }
             _windows.EndUpdate();
-            FitWindowColumn();
+            _windowsFrame.UpdateEmptyState();
 
-            if (_windows.SelectedItems.Count > 0)
-                _windows.SelectedItems[0].EnsureVisible();
+            if (_windows.SelectedIndices.Count > 0) {
+                int first = _windows.SelectedIndices[0];
+                int visible = Math.Max(1, _windows.ClientSize.Height / Math.Max(1, _windows.ItemHeight));
+                if (first < _windows.TopIndex || first >= _windows.TopIndex + visible)
+                    _windows.TopIndex = Math.Max(0, first - visible / 2);
+            }
             UpdateSetupState();
         }
 
-        private List<WindowHandle> SelectedWindows {
-            get { return _windows.SelectedItems.Cast<ListViewItem>().Select(i => (WindowHandle)i.Tag).ToList(); }
+        /// <summary>Friendly name of the program owning a window (e.g. "Google Chrome"), cached per process.</summary>
+        private static string SourceName(uint pid, Dictionary<uint, string> cache) {
+            if (cache.TryGetValue(pid, out var name))
+                return name;
+            try {
+                using (var process = Process.GetProcessById((int)pid)) {
+                    name = process.ProcessName;
+                    try {
+                        var description = process.MainModule?.FileVersionInfo.FileDescription;
+                        if (!string.IsNullOrWhiteSpace(description))
+                            name = description.Trim();
+                    }
+                    catch (Exception) {
+                        //Elevated or protected processes: keep the process name
+                    }
+                }
+            }
+            catch (Exception) {
+                name = null;
+            }
+            cache[pid] = name;
+            return name;
         }
 
-        private void FitWindowColumn() {
-            if (_windows.Columns.Count > 0)
-                _windows.Columns[0].Width = Math.Max(50, _windows.ClientSize.Width - 4);
+        private void DisposeWindowEntries() {
+            foreach (var entry in _windows.Items.OfType<WindowEntry>())
+                entry.Dispose();
+        }
+
+        private List<WindowHandle> SelectedWindows {
+            get { return _windows.SelectedItems.Cast<WindowEntry>().Select(e => e.Window).ToList(); }
         }
 
         private void LoadDisplays() {
-            var previous = _display.SelectedItem as DisplayItem;
-            bool keepPip = previous?.IsPip ?? _preferPip;
-            var previousName = previous?.Screen?.DeviceName;
+            var previousName = (_display.SelectedItem as DisplayItem)?.Screen?.DeviceName;
             var formScreen = Screen.FromControl(this);
             DisplayItem preferred = null, fallback = null, keep = null;
 
@@ -678,11 +754,14 @@ namespace OnTopReplica.TvMode {
                 if (fallback == null && !hostsForm)
                     fallback = item;
             }
-            var pip = new DisplayItem { IsPip = true, Text = Strings.PipTarget };
-            _display.Items.Add(pip);
-
-            _display.SelectedItem = keepPip ? pip : (keep ?? preferred ?? fallback ?? pip);
+            _display.SelectedItem = keep ?? preferred ?? fallback ?? (_display.Items.Count > 0 ? _display.Items[0] : null);
             _loading = false;
+
+            //Only one screen: the TV is not an option
+            bool tvAvailable = Screen.AllScreens.Length > 1;
+            _tvCard.Available = tvAvailable;
+            if (!tvAvailable)
+                _pipChosen = true;
         }
 
         private static string DisplayText(Screen screen, int index) {
@@ -740,11 +819,20 @@ namespace OnTopReplica.TvMode {
 
         /// <summary>The TV screen chosen in the setup view, or null when the small window is chosen.</summary>
         private Screen SelectedDisplay {
-            get { return (_display.SelectedItem as DisplayItem)?.Screen; }
+            get { return _pipChosen ? null : (_display.SelectedItem as DisplayItem)?.Screen; }
         }
 
         private bool PipSelected {
-            get { return (_display.SelectedItem as DisplayItem)?.IsPip ?? false; }
+            get { return _pipChosen; }
+        }
+
+        private void ChooseTarget(bool pip) {
+            if (!pip && Screen.AllScreens.Length < 2)
+                return;
+            _pipChosen = pip;
+            if (!pip)
+                SelectSavedAudioDevice();
+            ApplyTarget();
         }
 
         private static string AudioIdOf(ComboBox combo) {
@@ -755,7 +843,6 @@ namespace OnTopReplica.TvMode {
         private void Display_Changed(object sender, EventArgs e) {
             if (_loading)
                 return;
-            _preferPip = PipSelected;
             SelectSavedAudioDevice();
             ApplyTarget();
         }
@@ -763,16 +850,21 @@ namespace OnTopReplica.TvMode {
         /// <summary>Adapts the setup view to the chosen target (TV or small window).</summary>
         private void ApplyTarget() {
             bool pip = PipSelected;
-            if (!pip && _windows.SelectedItems.Count > 1) {
-                var first = _windows.SelectedItems[0];
-                foreach (ListViewItem item in _windows.SelectedItems.Cast<ListViewItem>().ToList())
-                    item.Selected = item == first;
+            SuspendLayout();
+            if (!pip && _windows.SelectedIndices.Count > 1) {
+                int first = _windows.SelectedIndices[0];
+                _windows.SelectionMode = SelectionMode.One;
+                _windows.SelectedIndex = first;
             }
-            _windows.MultiSelect = pip;
+            else {
+                _windows.SelectionMode = pip ? SelectionMode.MultiExtended : SelectionMode.One;
+            }
+            _tvCard.Selected = !pip;
+            _pipCard.Selected = pip;
+            _tvFields.Visible = !pip;
             _audio.Enabled = _audioAvailable && !pip;
-            _audioLabel.Enabled = !pip;
             _hint.Text = pip ? Strings.PipHint : Strings.TvModeHint;
-            _start.Text = pip ? Strings.PipStart : Strings.TvModeStart;
+            ResumeLayout(true);
             UpdateSetupState();
         }
 
@@ -814,8 +906,6 @@ namespace OnTopReplica.TvMode {
             string error = null;
             if (!pip && oneScreen)
                 error = Strings.TvModeErrorOneScreen;
-            else if (_windows.Items.Count == 0)
-                error = Strings.TvModeNoWindows;
             else if (!pip && !_audioAvailable && _audioUnavailableReason != null && _error.Tag == null)
                 error = Strings.TvModeErrorAudioUnavailable;
 
@@ -824,8 +914,9 @@ namespace OnTopReplica.TvMode {
 
             _error.Text = error ?? string.Empty;
             _error.Visible = error != null;
-            _start.Enabled = _windows.SelectedItems.Count > 0 && (pip || (!oneScreen && SelectedDisplay != null));
-            _start.BackColor = _start.Enabled ? ThemeManager.AccentColor : (ThemeManager.IsDark ? Color.FromArgb(60, 60, 60) : Color.FromArgb(200, 200, 200));
+            bool hasWindow = _windows.SelectedIndices.Count > 0;
+            _start.Enabled = hasWindow && (pip || (!oneScreen && SelectedDisplay != null));
+            _start.Text = !hasWindow ? Strings.SetupPickWindowFirst : pip ? Strings.PipStart : Strings.TvModeStart;
         }
 
         /// <summary>Shows a message in the setup view until the next attempt.</summary>
@@ -863,7 +954,7 @@ namespace OnTopReplica.TvMode {
             TopMost = false;
             _casting.Visible = false;
             _setup.Visible = true;
-            MinimumSize = new Size(LogicalToDeviceUnits(380), LogicalToDeviceUnits(420));
+            MinimumSize = new Size(LogicalToDeviceUnits(400), LogicalToDeviceUnits(600));
             if (!_setupSize.IsEmpty)
                 Size = _setupSize;
             ResumeLayout(true);

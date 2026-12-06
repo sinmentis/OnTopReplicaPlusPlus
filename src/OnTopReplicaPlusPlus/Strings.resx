@@ -859,4 +859,34 @@ OnTopReplica will be closed and the update installed.</value>
   <data name="AboutReleases" xml:space="preserve">
     <value>Check for updates (releases)</value>
   </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Choose a window</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Where to show it</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Choose a window first</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>On the TV</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Fills the other screen, with its sound. You drive it from here.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Connect a second screen to use this.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Small window</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Stays on top in a corner of this screen.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Screen</value>
+  </data>
 </root>

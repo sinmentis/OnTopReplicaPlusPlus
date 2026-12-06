@@ -795,4 +795,34 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
   <data name="AboutReleases" xml:space="preserve">
     <value>檢查更新（發佈頁）</value>
   </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>選擇視窗</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>顯示到哪裡</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>先選擇一個視窗</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>投到電視</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>鋪滿另一塊螢幕並帶上聲音，在這裡遙控。</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>連接第二塊螢幕後可用。</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>置頂小窗</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>在本螢幕一角置頂顯示。</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>螢幕</value>
+  </data>
 </root>

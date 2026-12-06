@@ -1,4 +1,4 @@
-﻿# OnTopReplicaPlusPlus
+# OnTopReplicaPlusPlus
 
 Show any window somewhere else while you keep working: full screen on a TV connected as an extended
 display (with its sound, controlled from your own screen), or in a small always-on-top window on your
@@ -8,10 +8,10 @@ OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.c
 
 ## Using it
 OnTopReplicaPlusPlus runs from the notification area (system tray) and has a single window. Click the
-tray icon to open it, pick a window from the list and choose where to show it:
+tray icon to open it, pick a window from the list and click one of the two cards to choose where to show it:
 
-- **A screen (TV)** – see *TV mode* below.
-- **This screen – small window on top (no TV)** – a live copy of the window in a small window that
+- **On the TV** – see *TV mode* below. Pick the screen and its sound output under the card.
+- **Small window** – a live copy of the window in a small window that
   stays on top of everything (picture-in-picture). Double-click the picture to jump to the window.
   - **Select area…** (in the **⋯** menu) crops the picture: drag over the part you want to keep;
     Esc cancels. **Show whole window** undoes it.

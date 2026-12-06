@@ -2193,5 +2193,94 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("AboutReleases", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to More options.
+        /// </summary>
+        internal static string SetupMore {
+            get {
+                return ResourceManager.GetString("SetupMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a window.
+        /// </summary>
+        internal static string SetupPickWindow {
+            get {
+                return ResourceManager.GetString("SetupPickWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where to show it.
+        /// </summary>
+        internal static string SetupPickTarget {
+            get {
+                return ResourceManager.GetString("SetupPickTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a window first.
+        /// </summary>
+        internal static string SetupPickWindowFirst {
+            get {
+                return ResourceManager.GetString("SetupPickWindowFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On the TV.
+        /// </summary>
+        internal static string TargetTvTitle {
+            get {
+                return ResourceManager.GetString("TargetTvTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fills the other screen, with its sound. You drive it from here..
+        /// </summary>
+        internal static string TargetTvDesc {
+            get {
+                return ResourceManager.GetString("TargetTvDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect a second screen to use this..
+        /// </summary>
+        internal static string TargetNeedsScreen {
+            get {
+                return ResourceManager.GetString("TargetNeedsScreen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Small window.
+        /// </summary>
+        internal static string TargetPipTitle {
+            get {
+                return ResourceManager.GetString("TargetPipTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stays on top in a corner of this screen..
+        /// </summary>
+        internal static string TargetPipDesc {
+            get {
+                return ResourceManager.GetString("TargetPipDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Screen.
+        /// </summary>
+        internal static string TvModeScreen {
+            get {
+                return ResourceManager.GetString("TvModeScreen", resourceCulture);
+            }
+        }
     }
 }

@@ -70,11 +70,52 @@ namespace OnTopReplica.TvMode {
                 _projectLink, _updatesLink, _licenseLink, _creditsLink,
                 buttonRow
             });
-            Controls.Add(layout);
+            var hero = LoadHero();
+            if (hero != null) {
+                var outer = new FlowLayoutPanel {
+                    FlowDirection = FlowDirection.TopDown,
+                    WrapContents = false,
+                    AutoSize = true,
+                    AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                    Padding = Padding.Empty,
+                    Margin = Padding.Empty
+                };
+                int heroWidth = width + layout.Padding.Horizontal;
+                outer.Controls.Add(new PictureBox {
+                    Image = hero,
+                    SizeMode = PictureBoxSizeMode.Zoom,
+                    Size = new Size(heroWidth, heroWidth * hero.Height / hero.Width),
+                    Margin = Padding.Empty
+                });
+                layout.Margin = Padding.Empty;
+                outer.Controls.Add(layout);
+                Controls.Add(outer);
+            }
+            else {
+                Controls.Add(layout);
+            }
 
             ApplyStrings();
             Localization.LanguageChanged += Localization_LanguageChanged;
             ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
+        }
+
+        private static Image LoadHero() {
+            try {
+                using (var stream = typeof(AboutForm).Assembly.GetManifestResourceStream("OnTopReplica.AboutHero.jpg")) {
+                    return stream == null ? null : Image.FromStream(new MemoryStream(ReadAll(stream)));
+                }
+            }
+            catch (Exception) {
+                return null;
+            }
+        }
+
+        private static byte[] ReadAll(Stream stream) {
+            using (var copy = new MemoryStream()) {
+                stream.CopyTo(copy);
+                return copy.ToArray();
+            }
         }
 
         private static LinkLabel NewLink(string url) {

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -27,6 +27,7 @@
     <Compile Remove="Native\CommonControls.cs" />
     <None Include="Native\CommonControls.cs" />
     <EmbeddedResource Remove="Strings.tr.resx;Strings.zh-Hans.resx" />
+    <EmbeddedResource Include="Assets\about-hero.jpg" LogicalName="OnTopReplica.AboutHero.jpg" />
     <None Include="Strings.tr.resx;Strings.zh-Hans.resx" />
   </ItemGroup>
 
