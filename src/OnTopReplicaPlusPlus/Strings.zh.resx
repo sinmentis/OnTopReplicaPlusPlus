@@ -663,10 +663,10 @@ OnTopReplica会关闭并应用更新。</value>
     <value>Y</value>
   </data>
   <data name="TrayTooltip" xml:space="preserve">
-    <value>OnTopReplicaPlusPlus – 投到电视</value>
+    <value>OnTopReplicaPlusPlus – 把窗口显示到另一块屏幕</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>打开电视遥控器</value>
+    <value>打开遥控器</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>停止</value>
@@ -678,7 +678,7 @@ OnTopReplica会关闭并应用更新。</value>
     <value>退出</value>
   </data>
   <data name="TvModeTitle" xml:space="preserve">
-    <value>投到电视</value>
+    <value>投到另一块屏幕</value>
   </data>
   <data name="TvModeWindow" xml:space="preserve">
     <value>窗口</value>
@@ -690,7 +690,7 @@ OnTopReplica会关闭并应用更新。</value>
     <value>没有可投放的窗口。</value>
   </data>
   <data name="TvModeDisplay" xml:space="preserve">
-    <value>电视屏幕</value>
+    <value>目标屏幕</value>
   </data>
   <data name="TvModeDisplayItem" xml:space="preserve">
     <value>显示器</value>
@@ -699,13 +699,13 @@ OnTopReplica会关闭并应用更新。</value>
     <value>主屏</value>
   </data>
   <data name="TvModeAudioDevice" xml:space="preserve">
-    <value>电视声音输出</value>
+    <value>声音输出</value>
   </data>
   <data name="TvModeAudioNone" xml:space="preserve">
     <value>不改变声音输出</value>
   </data>
   <data name="TvModeStart" xml:space="preserve">
-    <value>投到电视</value>
+    <value>投到该屏幕</value>
   </data>
   <data name="TvModeStop" xml:space="preserve">
     <value>停止</value>
@@ -717,16 +717,16 @@ OnTopReplica会关闭并应用更新。</value>
     <value>更多</value>
   </data>
   <data name="TvModeCasting" xml:space="preserve">
-    <value>电视上：{0}</value>
+    <value>另一块屏幕上：{0}</value>
   </data>
   <data name="TvModeHint" xml:space="preserve">
-    <value>所选窗口会去掉边框铺满电视，声音也从电视播放。声音按程序切换：同一浏览器的所有窗口都会一起切到电视。</value>
+    <value>声音按程序切换：同一浏览器的所有窗口会一起切过去。</value>
   </data>
   <data name="TvModeMirrorHint" xml:space="preserve">
-    <value>把鼠标移进画面即可操作电视：正常点击、滚动和打字。移出画面即回到本屏。电视上不会出现鼠标指针。</value>
+    <value>把鼠标移进画面即可操作另一块屏幕：正常点击、滚动和打字。移出画面即回到本屏。那块屏幕上不会出现鼠标指针。</value>
   </data>
   <data name="TvModeErrorOneScreen" xml:space="preserve">
-    <value>只找到一块显示器：请先把电视连接为扩展屏幕。</value>
+    <value>只找到一块显示器：请先把另一块屏幕（电视、投影仪或显示器）连接为扩展屏幕。</value>
   </data>
   <data name="TvModeErrorNoWindow" xml:space="preserve">
     <value>请先选择要投放的窗口。</value>
@@ -738,10 +738,10 @@ OnTopReplica会关闭并应用更新。</value>
     <value>此 Windows 版本不支持按程序切换声音输出，声音将保持在默认设备。</value>
   </data>
   <data name="TvModeErrorStart" xml:space="preserve">
-    <value>无法把窗口投到电视：</value>
+    <value>无法把窗口投到另一块屏幕：</value>
   </data>
   <data name="TvModeEnded" xml:space="preserve">
-    <value>已停止：窗口已关闭或电视已断开。</value>
+    <value>已停止：窗口已关闭或屏幕已断开。</value>
   </data>
   <data name="MenuTrayIcon" xml:space="preserve">
     <value>从任务栏隐藏</value>
@@ -807,7 +807,7 @@ OnTopReplica会关闭并应用更新。</value>
     <value>点击输入框后按下快捷键；按退格键清除。程序在后台时快捷键同样有效。</value>
   </data>
   <data name="AboutTagline" xml:space="preserve">
-    <value>把任意窗口显示到电视上，或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
+    <value>把任意窗口铺满到另一块屏幕（电视、投影仪、显示器），或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
   </data>
   <data name="AboutAttribution" xml:space="preserve">
     <value>衍生自 K1tsune12 的 OnTopReplicaPlus，后者又源自 Lorenz Cuno Klopfenstein 的 OnTopReplica。本项目与二者无关联，也未获其认可。</value>
@@ -822,19 +822,19 @@ OnTopReplica会关闭并应用更新。</value>
     <value>更多选项</value>
   </data>
   <data name="SetupPickWindow" xml:space="preserve">
-    <value>选择窗口</value>
+    <value>窗口</value>
   </data>
   <data name="SetupPickTarget" xml:space="preserve">
-    <value>显示到哪里</value>
+    <value>显示方式</value>
   </data>
   <data name="SetupPickWindowFirst" xml:space="preserve">
     <value>先选择一个窗口</value>
   </data>
   <data name="TargetTvTitle" xml:space="preserve">
-    <value>投到电视</value>
+    <value>投到另一块屏幕</value>
   </data>
   <data name="TargetTvDesc" xml:space="preserve">
-    <value>铺满另一块屏幕并带上声音，在这里遥控。</value>
+    <value>无边框铺满，带上声音</value>
   </data>
   <data name="TargetNeedsScreen" xml:space="preserve">
     <value>连接第二块屏幕后可用。</value>
@@ -843,7 +843,7 @@ OnTopReplica会关闭并应用更新。</value>
     <value>置顶小窗</value>
   </data>
   <data name="TargetPipDesc" xml:space="preserve">
-    <value>在本屏一角置顶显示。</value>
+    <value>边工作边看视频或进度</value>
   </data>
   <data name="TvModeScreen" xml:space="preserve">
     <value>屏幕</value>

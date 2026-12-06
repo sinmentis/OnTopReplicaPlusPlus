@@ -57,7 +57,7 @@ namespace OnTopReplica.TvMode {
             if (!TvModeMethods.SetWindowPos(hwnd, IntPtr.Zero, bounds.X, bounds.Y, bounds.Width, bounds.Height,
                 TvModeMethods.SWP_NOZORDER | TvModeMethods.SWP_NOACTIVATE | TvModeMethods.SWP_NOOWNERZORDER | TvModeMethods.SWP_FRAMECHANGED)) {
                 RestorePlacement();
-                throw new InvalidOperationException("Unable to move the window to the TV (it may belong to an elevated application).");
+                throw new InvalidOperationException("Unable to move the window to the other screen (it may belong to an elevated application).");
             }
         }
 

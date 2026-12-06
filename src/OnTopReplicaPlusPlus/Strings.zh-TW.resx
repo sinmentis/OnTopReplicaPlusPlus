@@ -640,10 +640,10 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>Y</value>
   </data>
   <data name="TrayTooltip" xml:space="preserve">
-    <value>OnTopReplicaPlusPlus – 投到電視</value>
+    <value>OnTopReplicaPlusPlus – 把視窗顯示到另一塊螢幕</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>開啟電視遙控器</value>
+    <value>開啟遙控器</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>停止</value>
@@ -655,7 +655,7 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>結束</value>
   </data>
   <data name="TvModeTitle" xml:space="preserve">
-    <value>投到電視</value>
+    <value>投到另一塊螢幕</value>
   </data>
   <data name="TvModeWindow" xml:space="preserve">
     <value>視窗</value>
@@ -667,7 +667,7 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>沒有可投放的視窗。</value>
   </data>
   <data name="TvModeDisplay" xml:space="preserve">
-    <value>電視螢幕</value>
+    <value>目標螢幕</value>
   </data>
   <data name="TvModeDisplayItem" xml:space="preserve">
     <value>顯示器</value>
@@ -676,13 +676,13 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>主螢幕</value>
   </data>
   <data name="TvModeAudioDevice" xml:space="preserve">
-    <value>電視聲音輸出</value>
+    <value>聲音輸出</value>
   </data>
   <data name="TvModeAudioNone" xml:space="preserve">
     <value>不變更聲音輸出</value>
   </data>
   <data name="TvModeStart" xml:space="preserve">
-    <value>投到電視</value>
+    <value>投到該螢幕</value>
   </data>
   <data name="TvModeStop" xml:space="preserve">
     <value>停止</value>
@@ -694,16 +694,16 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>更多</value>
   </data>
   <data name="TvModeCasting" xml:space="preserve">
-    <value>電視上：{0}</value>
+    <value>另一塊螢幕上：{0}</value>
   </data>
   <data name="TvModeHint" xml:space="preserve">
-    <value>所選視窗會去除邊框鋪滿電視，聲音也從電視播放。聲音按程式切換：同一瀏覽器的所有視窗都會一起切到電視。</value>
+    <value>聲音按程式切換：同一瀏覽器的所有視窗會一起切過去。</value>
   </data>
   <data name="TvModeMirrorHint" xml:space="preserve">
-    <value>把滑鼠移進畫面即可操作電視：正常點擊、捲動和打字。移出畫面即回到本螢幕。電視上不會出現滑鼠指標。</value>
+    <value>把滑鼠移進畫面即可操作另一塊螢幕：正常點擊、捲動和打字。移出畫面即回到本螢幕。那塊螢幕上不會出現滑鼠指標。</value>
   </data>
   <data name="TvModeErrorOneScreen" xml:space="preserve">
-    <value>只找到一個顯示器：請先把電視連接為延伸螢幕。</value>
+    <value>只找到一個顯示器：請先把另一塊螢幕（電視、投影機或顯示器）連接為延伸螢幕。</value>
   </data>
   <data name="TvModeErrorNoWindow" xml:space="preserve">
     <value>請先選擇要投放的視窗。</value>
@@ -715,10 +715,10 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>此 Windows 版本不支援按程式切換聲音輸出，聲音將保持在預設裝置。</value>
   </data>
   <data name="TvModeErrorStart" xml:space="preserve">
-    <value>無法把視窗投到電視：</value>
+    <value>無法把視窗投到另一塊螢幕：</value>
   </data>
   <data name="TvModeEnded" xml:space="preserve">
-    <value>已停止：視窗已關閉或電視已中斷連線。</value>
+    <value>已停止：視窗已關閉或螢幕已中斷連線。</value>
   </data>
   <data name="MenuTrayIcon" xml:space="preserve">
     <value>從工作列隱藏</value>
@@ -784,7 +784,7 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>點擊輸入框後按下快速鍵；按退格鍵清除。程式在背景時快速鍵同樣有效。</value>
   </data>
   <data name="AboutTagline" xml:space="preserve">
-    <value>把任意視窗顯示到電視上，或放進本螢幕一個置頂小視窗，同時不耽誤你做自己的事。</value>
+    <value>把任意視窗鋪滿到另一塊螢幕（電視、投影機、顯示器），或放進本螢幕一個置頂小視窗，同時不耽誤你做自己的事。</value>
   </data>
   <data name="AboutAttribution" xml:space="preserve">
     <value>衍生自 K1tsune12 的 OnTopReplicaPlus，後者又源自 Lorenz Cuno Klopfenstein 的 OnTopReplica。本專案與二者無關聯，也未獲其認可。</value>
@@ -799,19 +799,19 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>更多選項</value>
   </data>
   <data name="SetupPickWindow" xml:space="preserve">
-    <value>選擇視窗</value>
+    <value>視窗</value>
   </data>
   <data name="SetupPickTarget" xml:space="preserve">
-    <value>顯示到哪裡</value>
+    <value>顯示方式</value>
   </data>
   <data name="SetupPickWindowFirst" xml:space="preserve">
     <value>先選擇一個視窗</value>
   </data>
   <data name="TargetTvTitle" xml:space="preserve">
-    <value>投到電視</value>
+    <value>投到另一塊螢幕</value>
   </data>
   <data name="TargetTvDesc" xml:space="preserve">
-    <value>鋪滿另一塊螢幕並帶上聲音，在這裡遙控。</value>
+    <value>無邊框鋪滿，帶上聲音</value>
   </data>
   <data name="TargetNeedsScreen" xml:space="preserve">
     <value>連接第二塊螢幕後可用。</value>
@@ -820,7 +820,7 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
     <value>置頂小窗</value>
   </data>
   <data name="TargetPipDesc" xml:space="preserve">
-    <value>在本螢幕一角置頂顯示。</value>
+    <value>邊工作邊看影片或進度</value>
   </data>
   <data name="TvModeScreen" xml:space="preserve">
     <value>螢幕</value>

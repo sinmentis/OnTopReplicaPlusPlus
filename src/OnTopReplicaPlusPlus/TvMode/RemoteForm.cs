@@ -44,7 +44,7 @@ namespace OnTopReplica.TvMode {
         //Setup view
         readonly TableLayoutPanel _setup;
         readonly PictureBox _appIcon;
-        readonly Label _setupTitle;
+        readonly Wordmark _setupTitle;
         readonly FluentButton _setupMore;
         readonly Label _windowLabel;
         readonly WindowList _windows;
@@ -123,8 +123,8 @@ namespace OnTopReplica.TvMode {
             };
             _setup.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
 
-            //Header: app icon, title, "more" menu
-            var header = Row(3, new Padding(0, 0, 0, 12));
+            //Header: app icon, wordmark, "more" menu
+            var header = Row(3, new Padding(0, 0, 0, 14));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -140,9 +140,8 @@ namespace OnTopReplica.TvMode {
             }
             catch (Exception) {
             }
-            _setupTitle = new Label {
-                Font = new Font("Segoe UI Semibold", 14.25f),
-                AutoSize = true,
+            _setupTitle = new Wordmark {
+                Font = new Font("Segoe UI Semibold", 13f),
                 Anchor = AnchorStyles.Left,
                 Margin = Padding.Empty
             };
@@ -156,7 +155,7 @@ namespace OnTopReplica.TvMode {
             windowHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             windowHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             _windowLabel = SectionLabel();
-            _refresh = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.Refresh, AutoSize = true, Anchor = AnchorStyles.Right, Margin = Padding.Empty };
+            _refresh = new FluentButton { Kind = FluentButtonKind.Subtle, Glyph = FluentGlyph.Refresh, Size = new Size(32, 32), Anchor = AnchorStyles.Right, Margin = Padding.Empty };
             _refresh.Click += (s, e) => LoadWindows();
             windowHeader.Controls.Add(_windowLabel, 0, 0);
             windowHeader.Controls.Add(_refresh, 1, 0);
@@ -515,8 +514,9 @@ namespace OnTopReplica.TvMode {
             _hint.ForeColor = muted;
             _castHint.ForeColor = muted;
             _error.ForeColor = Fluent.ErrorText;
-            _windowLabel.ForeColor = ThemeManager.TextColor;
-            _targetLabel.ForeColor = ThemeManager.TextColor;
+            _windowLabel.ForeColor = muted;
+            _targetLabel.ForeColor = muted;
+            _setupTitle.ForeColor = ThemeManager.TextColor;
 
             //The whole setup view sits on the window background (no grey bands behind the rows)
             SetBackground(_setup, ThemeManager.WindowBackground);
@@ -563,7 +563,7 @@ namespace OnTopReplica.TvMode {
             return new Label {
                 AutoSize = true,
                 Anchor = AnchorStyles.Left,
-                Font = new Font("Segoe UI Semibold", 10.5f),
+                Font = new Font("Segoe UI Semibold", 9f),
                 Margin = Padding.Empty
             };
         }
@@ -610,12 +610,11 @@ namespace OnTopReplica.TvMode {
         /// <summary>Assigns every fixed string in the current interface language.</summary>
         private void ApplyStrings() {
             Text = "OnTopReplicaPlusPlus";
-            _setupTitle.Text = Strings.SetupTitle;
             _setupMore.Tip = Strings.SetupMore;
             _more.Tip = Strings.SetupMore;
             _windowLabel.Text = Strings.SetupPickWindow;
             _windowsFrame.EmptyText = Strings.TvModeNoWindows;
-            _refresh.Text = Strings.TvModeRefresh;
+            _refresh.Tip = Strings.TvModeRefresh;
             _targetLabel.Text = Strings.SetupPickTarget;
             _tvCard.Text = Strings.TargetTvTitle;
             _tvCard.Description = Strings.TargetTvDesc;

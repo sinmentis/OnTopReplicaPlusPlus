@@ -10,7 +10,7 @@ OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.c
 OnTopReplicaPlusPlus runs from the notification area (system tray) and has a single window. Click the
 tray icon to open it, pick a window from the list and click one of the two cards to choose where to show it:
 
-- **On the TV** – see *TV mode* below. Pick the screen and its sound output under the card.
+- **Another screen** – a TV, projector or monitor; see *TV mode* below. Pick the screen and its sound output under the card.
 - **Small window** – a live copy of the window in a small window that
   stays on top of everything (picture-in-picture). Double-click the picture to jump to the window.
   - **Select area…** (in the **⋯** menu) crops the picture: drag over the part you want to keep;

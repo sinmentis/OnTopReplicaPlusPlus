@@ -722,10 +722,10 @@ OnTopReplica will be closed and the update installed.</value>
     <value>When enabled, double-clicking the replica restores the window instead</value>
   </data>
   <data name="TrayTooltip" xml:space="preserve">
-    <value>OnTopReplicaPlusPlus – Send to TV</value>
+    <value>OnTopReplicaPlusPlus – Show a window on another screen</value>
   </data>
   <data name="TrayOpenRemote" xml:space="preserve">
-    <value>Open TV remote</value>
+    <value>Open remote</value>
   </data>
   <data name="TrayStop" xml:space="preserve">
     <value>Stop</value>
@@ -737,7 +737,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Exit</value>
   </data>
   <data name="TvModeTitle" xml:space="preserve">
-    <value>Send to TV</value>
+    <value>Send to another screen</value>
   </data>
   <data name="TvModeWindow" xml:space="preserve">
     <value>Window</value>
@@ -749,7 +749,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>No windows to send.</value>
   </data>
   <data name="TvModeDisplay" xml:space="preserve">
-    <value>TV</value>
+    <value>Screen</value>
   </data>
   <data name="TvModeDisplayItem" xml:space="preserve">
     <value>Display</value>
@@ -758,13 +758,13 @@ OnTopReplica will be closed and the update installed.</value>
     <value>primary</value>
   </data>
   <data name="TvModeAudioDevice" xml:space="preserve">
-    <value>TV sound</value>
+    <value>Sound output</value>
   </data>
   <data name="TvModeAudioNone" xml:space="preserve">
     <value>Do not change sound</value>
   </data>
   <data name="TvModeStart" xml:space="preserve">
-    <value>Send to TV</value>
+    <value>Show on that screen</value>
   </data>
   <data name="TvModeStop" xml:space="preserve">
     <value>Stop</value>
@@ -776,16 +776,16 @@ OnTopReplica will be closed and the update installed.</value>
     <value>More</value>
   </data>
   <data name="TvModeCasting" xml:space="preserve">
-    <value>On TV: {0}</value>
+    <value>On the other screen: {0}</value>
   </data>
   <data name="TvModeHint" xml:space="preserve">
-    <value>The window fills the TV without borders and its sound plays there. Sound is switched per program: every window of the same browser follows it.</value>
+    <value>Sound is switched per program: every window of the same browser goes with it.</value>
   </data>
   <data name="TvModeMirrorHint" xml:space="preserve">
-    <value>Move the mouse into the picture to control the TV: click, scroll and type as usual. Move it out to come back. No pointer is ever shown on the TV.</value>
+    <value>Move the mouse into the picture to control the other screen: click, scroll and type as usual. Move it out to come back. No pointer is ever shown on that screen.</value>
   </data>
   <data name="TvModeErrorOneScreen" xml:space="preserve">
-    <value>Connect the TV as an extended display first: only one display was found.</value>
+    <value>Only one display was found: connect another screen (a TV, projector or monitor) as an extended display first.</value>
   </data>
   <data name="TvModeErrorNoWindow" xml:space="preserve">
     <value>Pick a window to send first.</value>
@@ -797,10 +797,10 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Per-program sound switching is not available on this version of Windows; sound stays on the default device.</value>
   </data>
   <data name="TvModeErrorStart" xml:space="preserve">
-    <value>Unable to send the window to the TV:</value>
+    <value>Unable to show the window on the other screen:</value>
   </data>
   <data name="TvModeEnded" xml:space="preserve">
-    <value>Stopped: the window was closed or the TV was disconnected.</value>
+    <value>Stopped: the window was closed or the screen was disconnected.</value>
   </data>
   <data name="SetupTitle" xml:space="preserve">
     <value>Show a window elsewhere</value>
@@ -809,7 +809,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Show on</value>
   </data>
   <data name="PipTarget" xml:space="preserve">
-    <value>This screen – small window on top (no TV)</value>
+    <value>This screen – small window on top</value>
   </data>
   <data name="PipStart" xml:space="preserve">
     <value>Open small window</value>
@@ -848,7 +848,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Click a box and press the shortcut; Backspace clears it. Shortcuts work even when the app is in the background.</value>
   </data>
   <data name="AboutTagline" xml:space="preserve">
-    <value>Show any window on a TV or in a small always-on-top window while you keep working.</value>
+    <value>Show any window full screen on another screen – a TV, projector or monitor – or in a small always-on-top window, while you keep working.</value>
   </data>
   <data name="AboutAttribution" xml:space="preserve">
     <value>Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either.</value>
@@ -863,19 +863,19 @@ OnTopReplica will be closed and the update installed.</value>
     <value>More options</value>
   </data>
   <data name="SetupPickWindow" xml:space="preserve">
-    <value>Choose a window</value>
+    <value>Window</value>
   </data>
   <data name="SetupPickTarget" xml:space="preserve">
-    <value>Where to show it</value>
+    <value>Show it</value>
   </data>
   <data name="SetupPickWindowFirst" xml:space="preserve">
     <value>Choose a window first</value>
   </data>
   <data name="TargetTvTitle" xml:space="preserve">
-    <value>On the TV</value>
+    <value>Another screen</value>
   </data>
   <data name="TargetTvDesc" xml:space="preserve">
-    <value>Fills the other screen, with its sound. You drive it from here.</value>
+    <value>Borderless, with its sound.</value>
   </data>
   <data name="TargetNeedsScreen" xml:space="preserve">
     <value>Connect a second screen to use this.</value>
@@ -884,7 +884,7 @@ OnTopReplica will be closed and the update installed.</value>
     <value>Small window</value>
   </data>
   <data name="TargetPipDesc" xml:space="preserve">
-    <value>Stays on top in a corner of this screen.</value>
+    <value>Watch a video or progress while you work.</value>
   </data>
   <data name="TvModeScreen" xml:space="preserve">
     <value>Screen</value>
