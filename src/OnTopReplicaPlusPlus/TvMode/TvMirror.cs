@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -25,14 +25,15 @@ namespace OnTopReplica.TvMode {
         }
 
         readonly List<Entry> _entries = new List<Entry>();
-        readonly Timer _timer = new Timer { Interval = 100 };
+        //Re-syncs when windows change (about one frame later), with a slow safety net
+        readonly WinEventWatcher _watcher = new WinEventWatcher(16, 1000);
         readonly int _ownProcessId = Process.GetCurrentProcess().Id;
         Screen _tv;
 
         public TvMirror() {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             BackColor = Color.FromArgb(16, 16, 16);
-            _timer.Tick += (s, e) => Sync();
+            _watcher.Changed += (s, e) => Sync();
         }
 
         /// <summary>Gets or sets the mirrored display. Null stops mirroring.</summary>
@@ -43,10 +44,10 @@ namespace OnTopReplica.TvMode {
                 ClearThumbnails();
                 if (_tv != null) {
                     Sync();
-                    _timer.Start();
+                    _watcher.Start();
                 }
                 else {
-                    _timer.Stop();
+                    _watcher.Stop();
                 }
                 Invalidate();
             }
@@ -96,7 +97,7 @@ namespace OnTopReplica.TvMode {
 
         protected override void Dispose(bool disposing) {
             if (disposing) {
-                _timer.Dispose();
+                _watcher.Dispose();
                 ClearThumbnails();
             }
             base.Dispose(disposing);
