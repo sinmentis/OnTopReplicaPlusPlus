@@ -1,0 +1,116 @@
+﻿using System;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using OnTopReplica.Native;
+
+namespace OnTopReplica.TvMode {
+
+    partial class RemoteForm {
+
+        #region TV casting
+
+        private void StartCasting(WindowHandle window) {
+            var display = SelectedDisplay;
+            if (display == null || Screen.AllScreens.Length < 2) {
+                PinError(Strings.TvModeErrorOneScreen);
+                return;
+            }
+
+            var audioId = AudioIdOf(_audio);
+
+            RememberSetupSize();
+            ShowCastingView(window, display);
+
+            var session = new TvSession(window, display, this, _mirror);
+            try {
+                session.Start(audioId);
+            }
+            catch (Exception ex) {
+                Log.WriteException("Unable to start the TV session", ex);
+                session.Dispose();
+                ShowSetupView();
+                PinError(Strings.TvModeErrorStart + " " + ex.Message);
+                return;
+            }
+
+            _session = session;
+            _session.Ended += Session_Ended;
+            _session.AudioFailed += (s, e) => ShowCastAudioError();
+
+            SelectAudio(_castAudio, audioId);
+            ShowCastAudioError();
+            TopMost = _onTop.Checked;
+            ApplySavedOpacity();
+            CastingChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Stops casting to the TV and goes back to the setup view, optionally explaining why.</summary>
+        public void StopCasting(string reason) {
+            if (_session == null)
+                return;
+
+            var session = _session;
+            _session = null;
+            _castWindowTitle = null;
+            session.Ended -= Session_Ended;
+            session.Dispose();
+
+            ShowSetupView();
+            PinError(reason);
+            ReloadLists();
+            CastingChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void Session_Ended(object sender, EventArgs e) {
+            StopCasting(Strings.TvModeEnded);
+            ShowRemote();
+        }
+
+        private void ShowCastAudioError() {
+            if (_session == null)
+                return;
+
+            _castHint.Text = _session.AudioError != null
+                ? Strings.TvModeErrorAudio + " " + _session.AudioError
+                : Strings.TvModeMirrorHint;
+            if (_session.AudioError != null)
+                SelectAudio(_castAudio, null);
+        }
+
+        private void ShowCastingView(WindowHandle window, Screen tv) {
+            SuspendLayout();
+            _castWindowTitle = window.Title;
+            _castTitle.Text = string.Format(Strings.TvModeCasting, window.Title);
+            _castHint.Text = Strings.TvModeMirrorHint;
+            SetChromeless(false);
+            _castAudio.Visible = true;
+            _thumb.Visible = false;
+            _mirror.Visible = true;
+            _onTop.Checked = true;
+            _setup.Visible = false;
+            _casting.Visible = true;
+            MinimumSize = new Size(LogicalToDeviceUnits(480), LogicalToDeviceUnits(300));
+            ResumeLayout(true);
+
+            //Mirror sized to the TV's aspect ratio, on the screen hosting the remote (never the TV)
+            var home = Screen.AllScreens.FirstOrDefault(s => s.DeviceName != tv.DeviceName && s.Bounds.Contains(Bounds.Location))
+                ?? Screen.AllScreens.FirstOrDefault(s => s.Primary && s.DeviceName != tv.DeviceName)
+                ?? Screen.AllScreens.First(s => s.DeviceName != tv.DeviceName);
+            var area = home.WorkingArea;
+            int chrome = Height - ClientSize.Height;
+            int extraHeight = _toolbar.Height + _castHint.Height;
+            int width = Math.Min(LogicalToDeviceUnits(760), area.Width * 2 / 3);
+            int height = width * tv.Bounds.Height / Math.Max(1, tv.Bounds.Width) + extraHeight + chrome;
+            if (height > area.Height * 3 / 4) {
+                height = area.Height * 3 / 4;
+                width = (height - extraHeight - chrome) * tv.Bounds.Width / Math.Max(1, tv.Bounds.Height) + (Width - ClientSize.Width);
+            }
+            Bounds = new Rectangle(area.Right - width - LogicalToDeviceUnits(24), area.Bottom - height - LogicalToDeviceUnits(24), width, height);
+        }
+
+        #endregion
+
+    }
+
+}
