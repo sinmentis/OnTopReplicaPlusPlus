@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
@@ -21,6 +21,11 @@ namespace OnTopReplica.Theming {
     static class Fluent {
 
         #region Tokens
+
+        //Point-sized fonts are DPI independent, so they can be shared by every owner-drawn control.
+        public static readonly Font TitleFont = new Font("Segoe UI Semibold", 10.5f);
+        public static readonly Font CaptionFont = new Font("Segoe UI", 8.75f);
+        public static readonly Font SmallFont = new Font("Segoe UI", 8.25f);
 
         public static Color CardBackground { get { return ThemeManager.IsDark ? Color.FromArgb(43, 43, 43) : Color.FromArgb(251, 251, 251); } }
         public static Color CardBorder { get { return ThemeManager.IsDark ? Color.FromArgb(58, 58, 58) : Color.FromArgb(226, 226, 226); } }

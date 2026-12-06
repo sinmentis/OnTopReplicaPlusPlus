@@ -56,15 +56,19 @@ namespace OnTopReplica {
                         hIcon = IntPtr.Zero;
                     }
 
-					if (hIcon != IntPtr.Zero) {
-						_icon = Icon.FromHandle(hIcon);
-					}
-					else {
+					if (hIcon == IntPtr.Zero) {
 						//Fetch icon from window class
                         hIcon = (IntPtr)WindowMethods.GetClassLong(_handle, WindowMethods.ClassLong.IconSmall);
+					}
 
-						if (hIcon.ToInt64() != 0) {
-							_icon = Icon.FromHandle(hIcon);
+					//The handle belongs to the window: keep a private copy that stays valid after it changes or closes
+					if (hIcon != IntPtr.Zero) {
+						try {
+							using var borrowed = Icon.FromHandle(hIcon);
+							_icon = (Icon)borrowed.Clone();
+						}
+						catch (Exception) {
+							_icon = null;
 						}
 					}
 				}

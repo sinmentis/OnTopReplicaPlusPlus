@@ -89,8 +89,7 @@ namespace OnTopReplica.TvMode {
 
         protected override void OnDrawItem(DrawItemEventArgs e) {
             var g = e.Graphics;
-            using (var back = new SolidBrush(BackColor))
-                g.FillRectangle(back, e.Bounds);
+            g.Clear(BackColor);
             if (e.Index < 0 || e.Index >= Items.Count)
                 return;
 
@@ -124,7 +123,8 @@ namespace OnTopReplica.TvMode {
             int textWidth = (int)row.Right - textX - Px(8);
             const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.Left;
             bool hasSource = !string.IsNullOrEmpty(entry.Source) && !string.Equals(entry.Source, entry.Window.Title, StringComparison.OrdinalIgnoreCase);
-            using (var small = new Font("Segoe UI", 8.25f)) {
+            {
+                var small = Fluent.SmallFont;
                 int titleHeight = Font.Height;
                 int total = titleHeight + (hasSource ? small.Height : 0);
                 int y = (int)(row.Y + (row.Height - total) / 2f);

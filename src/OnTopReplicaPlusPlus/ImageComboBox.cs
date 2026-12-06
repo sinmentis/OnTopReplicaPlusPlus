@@ -19,7 +19,7 @@ namespace OnTopReplica {
                 return;
 
             Rectangle bounds = ea.Bounds;
-            var foreBrush = new SolidBrush(ea.ForeColor);
+            using var foreBrush = new SolidBrush(ea.ForeColor);
             int textLeftBound = (IconList == null) ? bounds.Left : bounds.Left + IconList.ImageSize.Width;
 
             var drawObject = Items[ea.Index];

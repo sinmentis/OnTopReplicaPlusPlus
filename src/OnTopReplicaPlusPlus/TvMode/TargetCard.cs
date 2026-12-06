@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -159,7 +159,8 @@ namespace OnTopReplica.TvMode {
 
             int y = (int)art.Bottom + Px(10);
             var titleColor = _available ? ThemeManager.TextColor : Fluent.TertiaryText;
-            using (var titleFont = new Font("Segoe UI Semibold", 10.5f)) {
+            {
+                var titleFont = Fluent.TitleFont;
                 var titleBounds = new Rectangle(pad, y, Width - pad * 2, titleFont.Height + Px(2));
                 TextRenderer.DrawText(g, Text, titleFont, titleBounds, titleColor,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
@@ -168,11 +169,9 @@ namespace OnTopReplica.TvMode {
 
             var description = _available ? _description : (_unavailableText ?? _description);
             if (!string.IsNullOrEmpty(description)) {
-                using (var small = new Font("Segoe UI", 8.75f)) {
-                    var bounds = new Rectangle(pad, y, Width - pad * 2, Height - y - Px(8));
-                    TextRenderer.DrawText(g, description, small, bounds, Fluent.SecondaryText,
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
-                }
+                var bounds = new Rectangle(pad, y, Width - pad * 2, Height - y - Px(8));
+                TextRenderer.DrawText(g, description, Fluent.CaptionFont, bounds, Fluent.SecondaryText,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
             }
         }
 
