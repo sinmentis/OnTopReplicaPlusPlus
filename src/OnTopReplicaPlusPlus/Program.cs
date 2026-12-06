@@ -4,15 +4,12 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
-using OnTopReplica.Update;
 
 namespace OnTopReplica {
     
     static class Program {
 
         public static PlatformSupport Platform { get; private set; }
-
-        public static UpdateManager Update { get; private set; }
 
         /// <summary>
         /// The main entry point for the application.
@@ -65,8 +62,6 @@ namespace OnTopReplica {
             Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
             using (var app = new TvMode.TrayApp()) {
-                InitializeUpdates(app.UpdateHost);
-
                 Log.Write("Entering application loop");
                 Application.Run(app);
             }
@@ -76,29 +71,6 @@ namespace OnTopReplica {
             Settings.Default.Save();
 
             Log.Write("Shutting down OnTopReplica");
-        }
-
-        static void InitializeUpdates(System.Windows.Forms.Form host) {
-            Update = new UpdateManager(host);
-            Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
-            //Automatic update checking is disabled in this fork: updates are obtained
-            //manually from the GitHub releases page (see the About panel's button).
-        }
-
-        /// <summary>
-        /// Callback that handles update checking.
-        /// </summary>
-        static void UpdateManager_CheckCompleted(object sender, UpdateCheckCompletedEventArgs e) {
-            if (e.Success && e.Information != null) {
-                Log.Write("Update check successful (latest version is {0})", e.Information.LatestVersion);
-
-                if (e.Information.IsNewVersionAvailable) {
-                    Update.ConfirmAndInstall();
-                }
-            }
-            else {
-                Log.WriteException("Unable to check for updates", e.Error);
-            }
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e) {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
 using OnTopReplica.Theming;
@@ -49,11 +49,6 @@ namespace OnTopReplica.TvMode {
             UpdateMenu();
 
             _remote.ShowRemote();
-        }
-
-        /// <summary>The form update checks marshal through.</summary>
-        public Form UpdateHost {
-            get { return _remote; }
         }
 
         private void ThemeManager_ThemeChanged(object sender, EventArgs e) {

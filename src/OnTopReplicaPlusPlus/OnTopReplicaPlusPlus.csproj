@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -15,7 +15,7 @@
     <LangVersion>latest</LangVersion>
     <SatelliteResourceLanguages>cs;da;de;es;fi;it;ja-JP;no;pl;pt;pt-BR;ru;zh;zh-TW</SatelliteResourceLanguages>
     <!-- Windows-Forms-Aero only ships a .NET Framework build; it is pure WinForms/P/Invoke and runs on .NET. -->
-    <NoWarn>$(NoWarn);NU1701;CA1416;SYSLIB0014;WFO1000;WFDEV001;WFDEV004;CS0672;SYSLIB0003;SYSLIB0051</NoWarn>
+    <NoWarn>$(NoWarn);NU1701;CA1416;WFO1000;WFDEV001;WFDEV004;CS0672;SYSLIB0003;SYSLIB0051</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

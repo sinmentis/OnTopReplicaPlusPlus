@@ -10,8 +10,7 @@
 
 namespace OnTopReplica {
     using System;
-    
-    
+        
     /// <summary>
     ///   A strongly-typed resource class, for looking up localized strings, etc.
     /// </summary>
@@ -61,110 +60,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Created by: %..
-        /// </summary>
-        internal static string AboutAuthor {
-            get {
-                return ResourceManager.GetString("AboutAuthor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Lorenz Cuno Klopfenstein.
-        /// </summary>
-        internal static string AboutAuthorContent {
-            get {
-                return ResourceManager.GetString("AboutAuthorContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Abort update process..
-        /// </summary>
-        internal static string AboutButtonCancelTT {
-            get {
-                return ResourceManager.GetString("AboutButtonCancelTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show details about OnTopReplica..
-        /// </summary>
-        internal static string AboutButtonExpanderTT {
-            get {
-                return ResourceManager.GetString("AboutButtonExpanderTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset all OnTopReplica settings..
-        /// </summary>
-        internal static string AboutButtonResetTT {
-            get {
-                return ResourceManager.GetString("AboutButtonResetTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Update OnTopReplica now..
-        /// </summary>
-        internal static string AboutButtonUpdateTT {
-            get {
-                return ResourceManager.GetString("AboutButtonUpdateTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Care to contribute to the project? You are welcome to improve available translations, start a new one for your native language or to check out the % from CodePlex..
-        /// </summary>
-        internal static string AboutContribute {
-            get {
-                return ResourceManager.GetString("AboutContribute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to source code.
-        /// </summary>
-        internal static string AboutContributeContent {
-            get {
-                return ResourceManager.GetString("AboutContributeContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica is based upon the WindowsFormsAero library and some other libraries and code sources. %..
-        /// </summary>
-        internal static string AboutCreditsSources {
-            get {
-                return ResourceManager.GetString("AboutCreditsSources", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Read the full credits.
         /// </summary>
         internal static string AboutCreditsSourcesContent {
             get {
                 return ResourceManager.GetString("AboutCreditsSourcesContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Contribute.
-        /// </summary>
-        internal static string AboutDividerContribute {
-            get {
-                return ResourceManager.GetString("AboutDividerContribute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Credits.
-        /// </summary>
-        internal static string AboutDividerCredits {
-            get {
-                return ResourceManager.GetString("AboutDividerCredits", resourceCulture);
             }
         }
         
@@ -178,38 +78,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Updates.
-        /// </summary>
-        internal static string AboutDividerUpdates {
-            get {
-                return ResourceManager.GetString("AboutDividerUpdates", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The application is licensed under the % license, which meets the terms of the &quot;open-source&quot; definition specified by OSI..
-        /// </summary>
-        internal static string AboutLicense {
-            get {
-                return ResourceManager.GetString("AboutLicense", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Microsoft Reciprocal (MS-RL).
         /// </summary>
         internal static string AboutLicenseContent {
             get {
                 return ResourceManager.GetString("AboutLicenseContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A lightweight, real-time, always on top thumbnail of a window of your choice..
-        /// </summary>
-        internal static string AboutSlogan {
-            get {
-                return ResourceManager.GetString("AboutSlogan", resourceCulture);
             }
         }
         
@@ -223,165 +96,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Translators: {0}.
-        /// </summary>
-        internal static string AboutTranslators {
-            get {
-                return ResourceManager.GetString("AboutTranslators", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Christian Olaechea M., Daniel Zeus.EX, Federico Lorenzo, Goran Brecelj, Jan Romanczyk, Marco Kraxner, Patrik (batupata), Raúl Morillo, René Mihula, Roberto Leiro, Rodrigo Lourenço, Thomas Amundsen, Eric Hoffmann..
-        /// </summary>
-        internal static string AboutTranslatorsContent {
-            get {
-                return ResourceManager.GetString("AboutTranslatorsContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Check now!.
-        /// </summary>
-        internal static string AboutUpdatesCheckNow {
-            get {
-                return ResourceManager.GetString("AboutUpdatesCheckNow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica automatically checks for updates at every start up..
-        /// </summary>
-        internal static string AboutUpdatesDisclaimer {
-            get {
-                return ResourceManager.GetString("AboutUpdatesDisclaimer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Version {0}.
         /// </summary>
         internal static string AboutVersion {
             get {
                 return ResourceManager.GetString("AboutVersion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica.
-        /// </summary>
-        internal static string ApplicationName {
-            get {
-                return ResourceManager.GetString("ApplicationName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset window completely?.
-        /// </summary>
-        internal static string AskReset {
-            get {
-                return ResourceManager.GetString("AskReset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &amp;Reset
-        ///All settings will be lost..
-        /// </summary>
-        internal static string AskResetButtonOk {
-            get {
-                return ResourceManager.GetString("AskResetButtonOk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Can be used to reset all settings if you lost control over the window or moved it beyond the screen boundary..
-        /// </summary>
-        internal static string AskResetContent {
-            get {
-                return ResourceManager.GetString("AskResetContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset.
-        /// </summary>
-        internal static string AskResetTitle {
-            get {
-                return ResourceManager.GetString("AskResetTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset settings?.
-        /// </summary>
-        internal static string AskSettingReset {
-            get {
-                return ResourceManager.GetString("AskSettingReset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This will erase all settings of OnTopReplica, returning it to the original state right after installation (all saved information, like stored regions, will be lost)..
-        /// </summary>
-        internal static string AskSettingResetContent {
-            get {
-                return ResourceManager.GetString("AskSettingResetContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset settings.
-        /// </summary>
-        internal static string AskSettingResetTitle {
-            get {
-                return ResourceManager.GetString("AskSettingResetTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &amp;Cancel.
-        /// </summary>
-        internal static string ButtonCancel {
-            get {
-                return ResourceManager.GetString("ButtonCancel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Draw regions using mouse..
-        /// </summary>
-        internal static string DrawRegions {
-            get {
-                return ResourceManager.GetString("DrawRegions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Details.
-        /// </summary>
-        internal static string ErrorDetailButton {
-            get {
-                return ResourceManager.GetString("ErrorDetailButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Details on Windows Aero.
-        /// </summary>
-        internal static string ErrorDetailsAero {
-            get {
-                return ResourceManager.GetString("ErrorDetailsAero", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Windows Aero is only available on Windows Vista Home Premium or higher..
-        /// </summary>
-        internal static string ErrorDetailsAeroInfo {
-            get {
-                return ResourceManager.GetString("ErrorDetailsAeroInfo", resourceCulture);
             }
         }
         
@@ -402,42 +121,6 @@ namespace OnTopReplica {
         internal static string ErrorDwmOffContent {
             get {
                 return ResourceManager.GetString("ErrorDwmOffContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error details.
-        /// </summary>
-        internal static string ErrorGenericInfoButton {
-            get {
-                return ResourceManager.GetString("ErrorGenericInfoButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error: .
-        /// </summary>
-        internal static string ErrorGenericInfoText {
-            get {
-                return ResourceManager.GetString("ErrorGenericInfoText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to It appears that the selected window has been closed or is not valid anymore..
-        /// </summary>
-        internal static string ErrorGenericThumbnailHandleError {
-            get {
-                return ResourceManager.GetString("ErrorGenericThumbnailHandleError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error.
-        /// </summary>
-        internal static string ErrorGenericTitle {
-            get {
-                return ResourceManager.GetString("ErrorGenericTitle", resourceCulture);
             }
         }
         
@@ -470,403 +153,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to create thumbnail.
-        /// </summary>
-        internal static string ErrorUnableToCreateThumbnail {
-            get {
-                return ResourceManager.GetString("ErrorUnableToCreateThumbnail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unable to fit window..
-        /// </summary>
-        internal static string ErrorUnableToFit {
-            get {
-                return ResourceManager.GetString("ErrorUnableToFit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unable to check for updates..
-        /// </summary>
-        internal static string ErrorUpdate {
-            get {
-                return ResourceManager.GetString("ErrorUpdate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to It appears that OnTopReplica wasn&apos;t installed using &apos;ClickOnce&apos;. You&apos;ll have to update manually (visit &lt;a href=&quot;http://ontopreplica.codeplex.com&quot;&gt;OnTopReplica&apos;s homepage&lt;/a&gt;)..
-        /// </summary>
-        internal static string ErrorUpdateContent {
-            get {
-                return ResourceManager.GetString("ErrorUpdateContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica was unable to check whether an updated version is available. Make sure you are connected to the Internet. If you are, the website may be temporarily down..
-        /// </summary>
-        internal static string ErrorUpdateContentGeneric {
-            get {
-                return ResourceManager.GetString("ErrorUpdateContentGeneric", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mode.
-        /// </summary>
-        internal static string FullscreenMode {
-            get {
-                return ResourceManager.GetString("FullscreenMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Always on top.
-        /// </summary>
-        internal static string FullscreenModeAlwaysOnTop {
-            get {
-                return ResourceManager.GetString("FullscreenModeAlwaysOnTop", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Forces OnTopReplica to stay always on top..
-        /// </summary>
-        internal static string FullscreenModeAlwaysOnTopTT {
-            get {
-                return ResourceManager.GetString("FullscreenModeAlwaysOnTopTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click through.
-        /// </summary>
-        internal static string FullscreenModeClickThrough {
-            get {
-                return ResourceManager.GetString("FullscreenModeClickThrough", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica will behave like a transparent overlay that lets your clicks through to the windows below..
-        /// </summary>
-        internal static string FullscreenModeClickThroughTT {
-            get {
-                return ResourceManager.GetString("FullscreenModeClickThroughTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Standard.
-        /// </summary>
-        internal static string FullscreenModeNormal {
-            get {
-                return ResourceManager.GetString("FullscreenModeNormal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Behaves like an ordinary window. You can bring other windows above OnTopReplica..
-        /// </summary>
-        internal static string FullscreenModeNormalTT {
-            get {
-                return ResourceManager.GetString("FullscreenModeNormalTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica fullscreen.
-        /// </summary>
-        internal static string FullscreenTitle {
-            get {
-                return ResourceManager.GetString("FullscreenTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable.
-        /// </summary>
-        internal static string GroupSwitchModeDisableButton {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeDisableButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Group mode.
-        /// </summary>
-        internal static string GroupSwitchModeEnableButton {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeEnableButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select multiple windows to enable..
-        /// </summary>
-        internal static string GroupSwitchModeStatusDisabled {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeStatusDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Group switch mode is enabled..
-        /// </summary>
-        internal static string GroupSwitchModeStatusEnabled {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeStatusEnabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Group switch mode:.
-        /// </summary>
-        internal static string GroupSwitchModeTitle {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Windows.
-        /// </summary>
-        internal static string GroupSwitchModeWindows {
-            get {
-                return ResourceManager.GetString("GroupSwitchModeWindows", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Homepage: www.codeplex.com/ontopreplica..
-        /// </summary>
-        internal static string Homepage {
-            get {
-                return ResourceManager.GetString("Homepage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Do you want to enable &quot;click forwarding&quot;?.
-        /// </summary>
-        internal static string InfoClickForwarding {
-            get {
-                return ResourceManager.GetString("InfoClickForwarding", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to If this mode is enabled, OnTopReplica will forward all left mouse clicks to the window that is being cloned (this will allow you to do basic mouse operations on the cloned window without having to activate it).
-        ///
-        ///To exit this mode, push ESC..
-        /// </summary>
-        internal static string InfoClickForwardingContent {
-            get {
-                return ResourceManager.GetString("InfoClickForwardingContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click forwarding.
-        /// </summary>
-        internal static string InfoClickForwardingTitle {
-            get {
-                return ResourceManager.GetString("InfoClickForwardingTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Click-Through mode?.
-        /// </summary>
-        internal static string InfoClickThrough {
-            get {
-                return ResourceManager.GetString("InfoClickThrough", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click-through only works if it has been enabled in the Resize submenu and if the window is semi-transparent..
-        /// </summary>
-        internal static string InfoClickThroughDetails {
-            get {
-                return ResourceManager.GetString("InfoClickThroughDetails", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to In this mode the fullscreen window will behave as a partially transparent overlay, allowing you to click on the other windows behind it.
-        ///
-        ///To return to normal mode anytime, activate OnTopReplica by clicking on the task bar (or the tray icon)..
-        /// </summary>
-        internal static string InfoClickThroughInformation {
-            get {
-                return ResourceManager.GetString("InfoClickThroughInformation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No, thank you.
-        ///You can enable click-through later.
-        /// </summary>
-        internal static string InfoClickThroughNo {
-            get {
-                return ResourceManager.GetString("InfoClickThroughNo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use Click-Through.
-        /// </summary>
-        internal static string InfoClickThroughOk {
-            get {
-                return ResourceManager.GetString("InfoClickThroughOk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Click-Through mode.
-        /// </summary>
-        internal static string InfoClickThroughTitle {
-            get {
-                return ResourceManager.GetString("InfoClickThroughTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica has been updated..
-        /// </summary>
-        internal static string InfoUpdated {
-            get {
-                return ResourceManager.GetString("InfoUpdated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to In order to use the updated version of OnTopReplica you&apos;ll have to restart the application..
-        /// </summary>
-        internal static string InfoUpdatedContent {
-            get {
-                return ResourceManager.GetString("InfoUpdatedContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Update successful.
-        /// </summary>
-        internal static string InfoUpdatedTitle {
-            get {
-                return ResourceManager.GetString("InfoUpdatedTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica is up to date..
-        /// </summary>
-        internal static string InfoUpToDate {
-            get {
-                return ResourceManager.GetString("InfoUpToDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No update available.
-        /// </summary>
-        internal static string InfoUpToDateTitle {
-            get {
-                return ResourceManager.GetString("InfoUpToDateTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Language.
-        /// </summary>
-        internal static string Language {
-            get {
-                return ResourceManager.GetString("Language", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to About....
         /// </summary>
         internal static string MenuAbout {
             get {
                 return ResourceManager.GetString("MenuAbout", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hides the main window and displays the &quot;about&quot; box..
-        /// </summary>
-        internal static string MenuAboutTT {
-            get {
-                return ResourceManager.GetString("MenuAboutTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Advanced.
-        /// </summary>
-        internal static string MenuAdvanced {
-            get {
-                return ResourceManager.GetString("MenuAdvanced", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show window border.
-        /// </summary>
-        internal static string MenuChrome {
-            get {
-                return ResourceManager.GetString("MenuChrome", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Toggles the display of the window border..
-        /// </summary>
-        internal static string MenuChromeTT {
-            get {
-                return ResourceManager.GetString("MenuChromeTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Click forwarding.
-        /// </summary>
-        internal static string MenuClickForwarding {
-            get {
-                return ResourceManager.GetString("MenuClickForwarding", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable &quot;click forwarding&quot; to the cloned window..
-        /// </summary>
-        internal static string MenuClickForwardingTT {
-            get {
-                return ResourceManager.GetString("MenuClickForwardingTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Click-Through.
-        /// </summary>
-        internal static string MenuClickThrough {
-            get {
-                return ResourceManager.GetString("MenuClickThrough", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica will behave like a transparent overlay that lets your clicks through to the windows below..
-        /// </summary>
-        internal static string MenuClickThroughTT {
-            get {
-                return ResourceManager.GetString("MenuClickThroughTT", resourceCulture);
             }
         }
         
@@ -880,92 +171,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Closes OnTopReplica..
-        /// </summary>
-        internal static string MenuCloseTT {
-            get {
-                return ResourceManager.GetString("MenuCloseTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 2:1 Double.
-        /// </summary>
-        internal static string MenuFitDouble {
-            get {
-                return ResourceManager.GetString("MenuFitDouble", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fullscreen.
-        /// </summary>
-        internal static string MenuFitFullscreen {
-            get {
-                return ResourceManager.GetString("MenuFitFullscreen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1:2 Half.
-        /// </summary>
-        internal static string MenuFitHalf {
-            get {
-                return ResourceManager.GetString("MenuFitHalf", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1:1 Fit to window.
-        /// </summary>
-        internal static string MenuFitOriginal {
-            get {
-                return ResourceManager.GetString("MenuFitOriginal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1:4 Quarter.
-        /// </summary>
-        internal static string MenuFitQuarter {
-            get {
-                return ResourceManager.GetString("MenuFitQuarter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Group Switch mode.
-        /// </summary>
-        internal static string MenuGroupSwitch {
-            get {
-                return ResourceManager.GetString("MenuGroupSwitch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica will automatically clone a window from an user defined group, switching to the one least recently activated to the foreground..
-        /// </summary>
-        internal static string MenuGroupSwitchTT {
-            get {
-                return ResourceManager.GetString("MenuGroupSwitchTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 100% (opaque).
         /// </summary>
         internal static string MenuOp100 {
             get {
                 return ResourceManager.GetString("MenuOp100", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sets OnTopReplica to be completely opaque..
-        /// </summary>
-        internal static string MenuOp100TT {
-            get {
-                return ResourceManager.GetString("MenuOp100TT", resourceCulture);
             }
         }
         
@@ -979,29 +189,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sets OnTopReplica to 25% opacity..
-        /// </summary>
-        internal static string MenuOp25TT {
-            get {
-                return ResourceManager.GetString("MenuOp25TT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 50%.
         /// </summary>
         internal static string MenuOp50 {
             get {
                 return ResourceManager.GetString("MenuOp50", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sets OnTopReplica to 50% opacity..
-        /// </summary>
-        internal static string MenuOp50TT {
-            get {
-                return ResourceManager.GetString("MenuOp50TT", resourceCulture);
             }
         }
         
@@ -1015,236 +207,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sets OnTopReplica to 75% opacity..
-        /// </summary>
-        internal static string MenuOp75TT {
-            get {
-                return ResourceManager.GetString("MenuOp75TT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Opacity.
         /// </summary>
         internal static string MenuOpacity {
             get {
                 return ResourceManager.GetString("MenuOpacity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Open.
-        /// </summary>
-        internal static string MenuOpen {
-            get {
-                return ResourceManager.GetString("MenuOpen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Displays OnTopReplica..
-        /// </summary>
-        internal static string MenuOpenTT {
-            get {
-                return ResourceManager.GetString("MenuOpenTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bottom Left.
-        /// </summary>
-        internal static string MenuPosBottomLeft {
-            get {
-                return ResourceManager.GetString("MenuPosBottomLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bottom Right.
-        /// </summary>
-        internal static string MenuPosBottomRight {
-            get {
-                return ResourceManager.GetString("MenuPosBottomRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Center.
-        /// </summary>
-        internal static string MenuPosCenter {
-            get {
-                return ResourceManager.GetString("MenuPosCenter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disabled.
-        /// </summary>
-        internal static string MenuPosDisabled {
-            get {
-                return ResourceManager.GetString("MenuPosDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Position lock.
-        /// </summary>
-        internal static string MenuPosition {
-            get {
-                return ResourceManager.GetString("MenuPosition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Automatically position OnTopReplica on the current screen..
-        /// </summary>
-        internal static string MenuPositionTT {
-            get {
-                return ResourceManager.GetString("MenuPositionTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Top Left.
-        /// </summary>
-        internal static string MenuPosTopLeft {
-            get {
-                return ResourceManager.GetString("MenuPosTopLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Top Right.
-        /// </summary>
-        internal static string MenuPosTopRight {
-            get {
-                return ResourceManager.GetString("MenuPosTopRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Quit fullscreen mode.
-        /// </summary>
-        internal static string MenuQuitFullscreen {
-            get {
-                return ResourceManager.GetString("MenuQuitFullscreen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Recall last position and size.
-        /// </summary>
-        internal static string MenuRecall {
-            get {
-                return ResourceManager.GetString("MenuRecall", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Toggles whether OnTopReplica should store its last position and size and use them when it is restarted..
-        /// </summary>
-        internal static string MenuRecallTT {
-            get {
-                return ResourceManager.GetString("MenuRecallTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Minimize.
-        /// </summary>
-        internal static string MenuReduce {
-            get {
-                return ResourceManager.GetString("MenuReduce", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Minimizes OnTopReplica to the task bar (or the tray)..
-        /// </summary>
-        internal static string MenuReduceTT {
-            get {
-                return ResourceManager.GetString("MenuReduceTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select region....
-        /// </summary>
-        internal static string MenuRegion {
-            get {
-                return ResourceManager.GetString("MenuRegion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Switches to &quot;region mode&quot;, that allows you to select a limited region of the source&apos;s window as thumbnail..
-        /// </summary>
-        internal static string MenuRegionTT {
-            get {
-                return ResourceManager.GetString("MenuRegionTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset window.
-        /// </summary>
-        internal static string MenuReset {
-            get {
-                return ResourceManager.GetString("MenuReset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resets OnTopReplica settings and its main window..
-        /// </summary>
-        internal static string MenuResetTT {
-            get {
-                return ResourceManager.GetString("MenuResetTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resize.
-        /// </summary>
-        internal static string MenuResize {
-            get {
-                return ResourceManager.GetString("MenuResize", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Double-click to restore.
-        /// </summary>
-        internal static string MenuRestore {
-            get {
-                return ResourceManager.GetString("MenuRestore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restore last cloned window.
-        /// </summary>
-        internal static string MenuRestoreLast {
-            get {
-                return ResourceManager.GetString("MenuRestoreLast", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to When enabled, OnTopReplica will attempt to restore the last cloned window on start up..
-        /// </summary>
-        internal static string MenuRestoreLastTT {
-            get {
-                return ResourceManager.GetString("MenuRestoreLastTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to When enabled, double-clicking the replica restores the window instead.
-        /// </summary>
-        internal static string MenuRestoreTT {
-            get {
-                return ResourceManager.GetString("MenuRestoreTT", resourceCulture);
             }
         }
         
@@ -1258,263 +225,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Displays the settings panel..
-        /// </summary>
-        internal static string MenuSettingsTT {
-            get {
-                return ResourceManager.GetString("MenuSettingsTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Switch to window.
-        /// </summary>
-        internal static string MenuSwitch {
-            get {
-                return ResourceManager.GetString("MenuSwitch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Switches to the source window and hides OnTopReplica..
-        /// </summary>
-        internal static string MenuSwitchTT {
-            get {
-                return ResourceManager.GetString("MenuSwitchTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select window.
-        /// </summary>
-        internal static string MenuWindows {
-            get {
-                return ResourceManager.GetString("MenuWindows", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to - none -.
-        /// </summary>
-        internal static string MenuWindowsNone {
-            get {
-                return ResourceManager.GetString("MenuWindowsNone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Displays a list of window you can select as thumbnail source..
-        /// </summary>
-        internal static string MenuWindowsTT {
-            get {
-                return ResourceManager.GetString("MenuWindowsTT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to - whole -.
-        /// </summary>
-        internal static string MenuWindowsWholeRegion {
-            get {
-                return ResourceManager.GetString("MenuWindowsWholeRegion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bottom.
-        /// </summary>
-        internal static string RegionsBottom {
-            get {
-                return ResourceManager.GetString("RegionsBottom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Current region:.
-        /// </summary>
-        internal static string RegionsCurrentRegion {
-            get {
-                return ResourceManager.GetString("RegionsCurrentRegion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete.
-        /// </summary>
-        internal static string RegionsDeleteButton {
-            get {
-                return ResourceManager.GetString("RegionsDeleteButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Done.
-        /// </summary>
-        internal static string RegionsDoneButton {
-            get {
-                return ResourceManager.GetString("RegionsDoneButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Height.
-        /// </summary>
-        internal static string RegionsHeight {
-            get {
-                return ResourceManager.GetString("RegionsHeight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Left.
-        /// </summary>
-        internal static string RegionsLeft {
-            get {
-                return ResourceManager.GetString("RegionsLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset.
-        /// </summary>
-        internal static string RegionsResetButton {
-            get {
-                return ResourceManager.GetString("RegionsResetButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Right.
-        /// </summary>
-        internal static string RegionsRight {
-            get {
-                return ResourceManager.GetString("RegionsRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Save.
-        /// </summary>
-        internal static string RegionsSaveButton {
-            get {
-                return ResourceManager.GetString("RegionsSaveButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stored regions.
-        /// </summary>
-        internal static string RegionsStoredRegions {
-            get {
-                return ResourceManager.GetString("RegionsStoredRegions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Regions:.
-        /// </summary>
-        internal static string RegionsTitle {
-            get {
-                return ResourceManager.GetString("RegionsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Top.
-        /// </summary>
-        internal static string RegionsTop {
-            get {
-                return ResourceManager.GetString("RegionsTop", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Width.
-        /// </summary>
-        internal static string RegionsWidth {
-            get {
-                return ResourceManager.GetString("RegionsWidth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to X.
-        /// </summary>
-        internal static string RegionsX {
-            get {
-                return ResourceManager.GetString("RegionsX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Y.
-        /// </summary>
-        internal static string RegionsY {
-            get {
-                return ResourceManager.GetString("RegionsY", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Right-click here to start....
         /// </summary>
         internal static string RightClick {
             get {
                 return ResourceManager.GetString("RightClick", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clone current window.
-        /// </summary>
-        internal static string SettingsHotKeyClone {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyClone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cycle regions.
-        /// </summary>
-        internal static string SettingsHotKeyCycleRegion {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyCycleRegion", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Click-through.
-        /// </summary>
-        internal static string SettingsHotKeyClickThrough {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyClickThrough", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Click forwarding.
-        /// </summary>
-        internal static string SettingsHotKeyClickForwarding {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyClickForwarding", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to These system-wide shortcuts can also be used when OnTopReplica is not in focus..
-        /// </summary>
-        internal static string SettingsHotKeyDescription {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show/Hide.
-        /// </summary>
-        internal static string SettingsHotKeyShowHide {
-            get {
-                return ResourceManager.GetString("SettingsHotKeyShowHide", resourceCulture);
             }
         }
         
@@ -1537,92 +252,11 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Changes apply right away..
-        /// </summary>
-        internal static string SettingsLanguageImmediate {
-            get {
-                return ResourceManager.GetString("SettingsLanguageImmediate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Dark.
         /// </summary>
         internal static string SettingsThemeDark {
             get {
                 return ResourceManager.GetString("SettingsThemeDark", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Theme.
-        /// </summary>
-        internal static string MenuTheme {
-            get {
-                return ResourceManager.GetString("MenuTheme", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hide from taskbar.
-        /// </summary>
-        internal static string MenuTrayIcon {
-            get {
-                return ResourceManager.GetString("MenuTrayIcon", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Keep this window off the taskbar. Reopen it from the OnTopReplicaPlusPlus icon in the notification area.
-        /// </summary>
-        internal static string MenuTrayIconTT {
-            get {
-                return ResourceManager.GetString("MenuTrayIconTT", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Saved regions.
-        /// </summary>
-        internal static string MenuSavedRegions {
-            get {
-                return ResourceManager.GetString("MenuSavedRegions", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mode.
-        /// </summary>
-        internal static string MenuMode {
-            get {
-                return ResourceManager.GetString("MenuMode", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Standard.
-        /// </summary>
-        internal static string MenuModeStandard {
-            get {
-                return ResourceManager.GetString("MenuModeStandard", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Fullscreen.
-        /// </summary>
-        internal static string MenuModeFullscreen {
-            get {
-                return ResourceManager.GetString("MenuModeFullscreen", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to All screens.
-        /// </summary>
-        internal static string MenuModeAllScreens {
-            get {
-                return ResourceManager.GetString("MenuModeAllScreens", resourceCulture);
             }
         }
         
@@ -1663,138 +297,6 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cancel update
-        ///OnTopReplica will prompt you the next time it is started..
-        /// </summary>
-        internal static string UpdateAvailableCommandCancel {
-            get {
-                return ResourceManager.GetString("UpdateAvailableCommandCancel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Download
-        ///Install OnTopReplica {0}..
-        /// </summary>
-        internal static string UpdateAvailableCommandOk {
-            get {
-                return ResourceManager.GetString("UpdateAvailableCommandOk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The new version can be downloaded and installed from the official website..
-        /// </summary>
-        internal static string UpdateAvailableContent {
-            get {
-                return ResourceManager.GetString("UpdateAvailableContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Installed version: {0}
-        ///Available version: {1}.
-        /// </summary>
-        internal static string UpdateAvailableExpanded {
-            get {
-                return ResourceManager.GetString("UpdateAvailableExpanded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Version {0} available.
-        /// </summary>
-        internal static string UpdateAvailableInstruction {
-            get {
-                return ResourceManager.GetString("UpdateAvailableInstruction", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0}/{1} bytes downloaded..
-        /// </summary>
-        internal static string UpdateDownloadingContent {
-            get {
-                return ResourceManager.GetString("UpdateDownloadingContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Downloading....
-        /// </summary>
-        internal static string UpdateDownloadingInstruction {
-            get {
-                return ResourceManager.GetString("UpdateDownloadingInstruction", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The latest version of OnTopReplica is already installed. The program automatically checks for updates at every start.
-        ///
-        ///You can keep up to date about OnTopReplica&apos;s development, suggest improvements and new features by &lt;a href=&quot;website&quot;&gt;visiting the official website&lt;/a&gt;..
-        /// </summary>
-        internal static string UpdateInfoContent {
-            get {
-                return ResourceManager.GetString("UpdateInfoContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Latest stable version released on {0}..
-        /// </summary>
-        internal static string UpdateInfoFooter {
-            get {
-                return ResourceManager.GetString("UpdateInfoFooter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica is up to date.
-        /// </summary>
-        internal static string UpdateInfoInstruction {
-            get {
-                return ResourceManager.GetString("UpdateInfoInstruction", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Install
-        ///OnTopReplica will be closed and the update installed..
-        /// </summary>
-        internal static string UpdateReadyCommandOk {
-            get {
-                return ResourceManager.GetString("UpdateReadyCommandOk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica version {0} is ready to be installed on your computer..
-        /// </summary>
-        internal static string UpdateReadyContent {
-            get {
-                return ResourceManager.GetString("UpdateReadyContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Update ready.
-        /// </summary>
-        internal static string UpdateReadyInstruction {
-            get {
-                return ResourceManager.GetString("UpdateReadyInstruction", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OnTopReplica updates.
-        /// </summary>
-        internal static string UpdateTitle {
-            get {
-                return ResourceManager.GetString("UpdateTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to OnTopReplicaPlusPlus – Send to TV.
         /// </summary>
         internal static string TrayTooltip {
@@ -1802,7 +304,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TrayTooltip", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Open TV remote.
         /// </summary>
@@ -1811,7 +313,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TrayOpenRemote", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Stop sending to TV.
         /// </summary>
@@ -1820,16 +322,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TrayStop", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Classic clone window.
-        /// </summary>
-        internal static string TrayClassic {
-            get {
-                return ResourceManager.GetString("TrayClassic", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Exit.
         /// </summary>
@@ -1838,25 +331,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TrayExit", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Send to TV.
-        /// </summary>
-        internal static string TvModeTitle {
-            get {
-                return ResourceManager.GetString("TvModeTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Window.
-        /// </summary>
-        internal static string TvModeWindow {
-            get {
-                return ResourceManager.GetString("TvModeWindow", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Refresh.
         /// </summary>
@@ -1865,7 +340,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeRefresh", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to No windows to send..
         /// </summary>
@@ -1874,16 +349,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeNoWindows", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to TV.
-        /// </summary>
-        internal static string TvModeDisplay {
-            get {
-                return ResourceManager.GetString("TvModeDisplay", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Display.
         /// </summary>
@@ -1892,7 +358,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeDisplayItem", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to primary.
         /// </summary>
@@ -1901,7 +367,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeDisplayPrimary", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to TV sound.
         /// </summary>
@@ -1910,7 +376,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeAudioDevice", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Do not change sound.
         /// </summary>
@@ -1919,7 +385,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeAudioNone", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Send to TV.
         /// </summary>
@@ -1928,16 +394,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeStart", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Stop.
-        /// </summary>
-        internal static string TvModeStop {
-            get {
-                return ResourceManager.GetString("TvModeStop", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Keep on top.
         /// </summary>
@@ -1946,16 +403,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeOnTop", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to More.
-        /// </summary>
-        internal static string TvModeMore {
-            get {
-                return ResourceManager.GetString("TvModeMore", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to On TV: {0}.
         /// </summary>
@@ -1964,7 +412,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeCasting", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The window fills the TV without borders and its sound plays there. Sound is swit.
         /// </summary>
@@ -1973,7 +421,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeHint", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Move the mouse into the picture to control the TV: click, scroll and type as usu.
         /// </summary>
@@ -1982,7 +430,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeMirrorHint", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Connect the TV as an extended display first: only one display was found..
         /// </summary>
@@ -1991,7 +439,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeErrorOneScreen", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pick a window to send first..
         /// </summary>
@@ -2000,7 +448,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeErrorNoWindow", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Sound could not be switched:.
         /// </summary>
@@ -2009,7 +457,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeErrorAudio", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Per-program sound switching is not available on this version of Windows; sound s.
         /// </summary>
@@ -2018,7 +466,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeErrorAudioUnavailable", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Unable to send the window to the TV:.
         /// </summary>
@@ -2027,7 +475,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeErrorStart", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Stopped: the window was closed or the TV was disconnected..
         /// </summary>
@@ -2036,31 +484,7 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeEnded", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show a window elsewhere.
-        /// </summary>
-        internal static string SetupTitle {
-            get {
-                return ResourceManager.GetString("SetupTitle", resourceCulture);
-            }
-        }
-        /// <summary>
-        ///   Looks up a localized string similar to Show on.
-        /// </summary>
-        internal static string TvModeTarget {
-            get {
-                return ResourceManager.GetString("TvModeTarget", resourceCulture);
-            }
-        }
-        /// <summary>
-        ///   Looks up a localized string similar to This screen – small window on top (no TV).
-        /// </summary>
-        internal static string PipTarget {
-            get {
-                return ResourceManager.GetString("PipTarget", resourceCulture);
-            }
-        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Open small window.
         /// </summary>
