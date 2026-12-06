@@ -369,6 +369,60 @@ namespace OnTopReplica {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Built-in display.
+        /// </summary>
+        internal static string TvModeDisplayBuiltIn {
+            get {
+                return ResourceManager.GetString("TvModeDisplayBuiltIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to left of primary.
+        /// </summary>
+        internal static string TvModeDisplayLeft {
+            get {
+                return ResourceManager.GetString("TvModeDisplayLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to right of primary.
+        /// </summary>
+        internal static string TvModeDisplayRight {
+            get {
+                return ResourceManager.GetString("TvModeDisplayRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to above primary.
+        /// </summary>
+        internal static string TvModeDisplayAbove {
+            get {
+                return ResourceManager.GetString("TvModeDisplayAbove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to below primary.
+        /// </summary>
+        internal static string TvModeDisplayBelow {
+            get {
+                return ResourceManager.GetString("TvModeDisplayBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SELECTED.
+        /// </summary>
+        internal static string TvModeIdentifySelected {
+            get {
+                return ResourceManager.GetString("TvModeIdentifySelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TV sound.
         /// </summary>
         internal static string TvModeAudioDevice {
@@ -580,15 +634,6 @@ namespace OnTopReplica {
         internal static string AboutTagline {
             get {
                 return ResourceManager.GetString("AboutTagline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either..
-        /// </summary>
-        internal static string AboutAttribution {
-            get {
-                return ResourceManager.GetString("AboutAttribution", resourceCulture);
             }
         }
         

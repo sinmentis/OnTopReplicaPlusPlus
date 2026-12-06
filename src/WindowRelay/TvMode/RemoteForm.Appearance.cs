@@ -96,11 +96,10 @@ namespace OnTopReplica.TvMode {
 
             //Item texts depend on the language too: rename them in place, keeping the selections
             _loading = true;
-            for (int i = 0; i < _display.Items.Count; i++) {
-                var item = (DisplayItem)_display.Items[i];
-                item.Text = DisplayText(item.Screen, i + 1);
-                _display.Items[i] = item;
-            }
+            var displays = _display.Items.Cast<DisplayItem>().ToList();
+            LabelDisplays(displays);
+            for (int i = 0; i < displays.Count; i++)
+                _display.Items[i] = displays[i];
             foreach (var combo in new[] { _audio, _castAudio }) {
                 if (combo.Items.Count == 0)
                     continue;

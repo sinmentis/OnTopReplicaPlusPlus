@@ -210,6 +210,24 @@
   <data name="TvModeDisplayPrimary" xml:space="preserve">
     <value>主屏</value>
   </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>内置屏幕</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>主屏左侧</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>主屏右侧</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>主屏上方</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>主屏下方</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>已选择</value>
+  </data>
   <data name="TvModeAudioDevice" xml:space="preserve">
     <value>声音输出</value>
   </data>
@@ -296,9 +314,6 @@
   </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>把任意窗口铺满到另一块屏幕（电视、投影仪、显示器），或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
-  </data>
-  <data name="AboutAttribution" xml:space="preserve">
-    <value>衍生自 K1tsune12 的 OnTopReplicaPlus，后者又源自 Lorenz Cuno Klopfenstein 的 OnTopReplica。本项目与二者无关联，也未获其认可。</value>
   </data>
   <data name="AboutProjectPage" xml:space="preserve">
     <value>GitHub 项目主页</value>

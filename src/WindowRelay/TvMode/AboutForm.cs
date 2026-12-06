@@ -15,7 +15,6 @@ namespace OnTopReplica.TvMode {
         readonly Label _name;
         readonly Label _version;
         readonly Label _tagline;
-        readonly Label _attribution;
         readonly LinkLabel _projectLink;
         readonly LinkLabel _updatesLink;
         readonly LinkLabel _licenseLink;
@@ -46,8 +45,7 @@ namespace OnTopReplica.TvMode {
 
             _name = new Label { AutoSize = true, Text = "WindowRelay", Font = new Font("Segoe UI Semibold", 15f), Margin = new Padding(0) };
             _version = new Label { AutoSize = true, Margin = new Padding(1, 0, 0, 12) };
-            _tagline = new Label { AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 0, 0, 12) };
-            _attribution = new Label { AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 0, 0, 14) };
+            _tagline = new Label { AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 0, 0, 14) };
 
             _projectLink = NewLink(AppStrings.ApplicationWebsite);
             _updatesLink = NewLink(AppStrings.UpdateFeed);
@@ -66,7 +64,7 @@ namespace OnTopReplica.TvMode {
             CancelButton = _close;
 
             layout.Controls.AddRange(new Control[] {
-                _name, _version, _tagline, _attribution,
+                _name, _version, _tagline,
                 _projectLink, _updatesLink, _licenseLink, _creditsLink,
                 buttonRow
             });
@@ -151,7 +149,6 @@ namespace OnTopReplica.TvMode {
             Text = Strings.AboutTitle;
             _version.Text = string.Format(Strings.AboutVersion, Application.ProductVersion);
             _tagline.Text = Strings.AboutTagline;
-            _attribution.Text = Strings.AboutAttribution;
             _projectLink.Text = Strings.AboutProjectPage;
             _updatesLink.Text = Strings.AboutReleases;
             _licenseLink.Text = Strings.AboutDividerLicense + ": " + Strings.AboutLicenseContent;

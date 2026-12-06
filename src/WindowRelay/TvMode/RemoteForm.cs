@@ -20,8 +20,9 @@ namespace OnTopReplica.TvMode {
 
         sealed class DisplayItem {
             public Screen Screen;
-            public string Text;
-            public override string ToString() { return Text; }
+            public string Title;
+            public string Detail;
+            public override string ToString() { return Title + "  ·  " + Detail; }
         }
 
         sealed class AudioItem {
@@ -55,6 +56,7 @@ namespace OnTopReplica.TvMode {
         readonly TableLayoutPanel _tvFields;
         readonly Label _displayLabel;
         readonly ComboBox _display;
+        readonly DisplayIdentifier _identifier = new DisplayIdentifier();
         readonly Label _audioLabel;
         readonly ComboBox _audio;
         readonly Label _hint;
@@ -217,6 +219,8 @@ namespace OnTopReplica.TvMode {
             _tvFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             _display = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
             _display.SelectedIndexChanged += Display_Changed;
+            _display.DropDown += (s, e) => IdentifyAllDisplays(0);
+            _display.DropDownClosed += (s, e) => IdentifyAllDisplays(1600);
             _audio = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 6) };
             _audio.SelectedIndexChanged += Audio_Changed;
             _tvFields.Controls.Add(_displayLabel = FieldLabel(), 0, 0);
@@ -551,6 +555,7 @@ namespace OnTopReplica.TvMode {
                 _deviceRefreshTimer.Dispose();
                 _overlayTimer.Dispose();
                 _overlay?.Dispose();
+                _identifier.Dispose();
                 _moreMenu.Dispose();
                 _listRefreshTimer.Dispose();
                 foreach (var icon in _iconCache.Values)

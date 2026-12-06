@@ -8,7 +8,7 @@ using System.Runtime.Versioning;
 // associated with an assembly.
 [assembly: SupportedOSPlatform("windows")]
 [assembly: AssemblyTitle("WindowRelay")]
-[assembly: AssemblyDescription("Show a window on another screen or in picture-in-picture. Derived from OnTopReplica by Lorenz Cuno Klopfenstein and OnTopReplicaPlus by K1tsune12.")]
+[assembly: AssemblyDescription("Show a window on another screen or in picture-in-picture.")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("WindowRelay contributors")]
 [assembly: AssemblyProduct("WindowRelay")]

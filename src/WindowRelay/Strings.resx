@@ -223,6 +223,24 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="TvModeDisplayPrimary" xml:space="preserve">
     <value>primary</value>
   </data>
+  <data name="TvModeDisplayBuiltIn" xml:space="preserve">
+    <value>Built-in display</value>
+  </data>
+  <data name="TvModeDisplayLeft" xml:space="preserve">
+    <value>left of primary</value>
+  </data>
+  <data name="TvModeDisplayRight" xml:space="preserve">
+    <value>right of primary</value>
+  </data>
+  <data name="TvModeDisplayAbove" xml:space="preserve">
+    <value>above primary</value>
+  </data>
+  <data name="TvModeDisplayBelow" xml:space="preserve">
+    <value>below primary</value>
+  </data>
+  <data name="TvModeIdentifySelected" xml:space="preserve">
+    <value>SELECTED</value>
+  </data>
   <data name="TvModeAudioDevice" xml:space="preserve">
     <value>Sound output</value>
   </data>
@@ -297,9 +315,6 @@ You must run this application on Windows Vista Home Premium or better.</value>
   </data>
   <data name="AboutTagline" xml:space="preserve">
     <value>Show any window full screen on another screen – a TV, projector or monitor – or in a small always-on-top window, while you keep working.</value>
-  </data>
-  <data name="AboutAttribution" xml:space="preserve">
-    <value>Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either.</value>
   </data>
   <data name="AboutProjectPage" xml:space="preserve">
     <value>Project page on GitHub</value>

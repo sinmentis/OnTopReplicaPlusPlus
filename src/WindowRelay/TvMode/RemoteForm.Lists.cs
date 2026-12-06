@@ -214,9 +214,10 @@ namespace OnTopReplica.TvMode {
 
             _loading = true;
             _display.Items.Clear();
-            int index = 1;
-            foreach (var screen in Screen.AllScreens) {
-                var item = new DisplayItem { Screen = screen, Text = DisplayText(screen, index++) };
+            var items = Screen.AllScreens.Select(screen => new DisplayItem { Screen = screen }).ToList();
+            LabelDisplays(items);
+            foreach (var item in items) {
+                var screen = item.Screen;
                 _display.Items.Add(item);
 
                 bool hostsForm = screen.DeviceName == formScreen.DeviceName;
@@ -237,10 +238,64 @@ namespace OnTopReplica.TvMode {
                 _pipChosen = true;
         }
 
-        private static string DisplayText(Screen screen, int index) {
-            var b = screen.Bounds;
-            return string.Format("{0} {1}  ·  {2}×{3}{4}", Strings.TvModeDisplayItem, index, b.Width, b.Height,
-                screen.Primary ? "  ·  " + Strings.TvModeDisplayPrimary : string.Empty);
+        /// <summary>
+        /// Names every screen the way people recognise it: the monitor's own name (from its EDID),
+        /// its resolution and where it sits relative to the primary screen. Windows' display numbers
+        /// are avoided because they rarely match what Settings shows.
+        /// </summary>
+        private static void LabelDisplays(IList<DisplayItem> items) {
+            var names = DisplayNames.Query();
+            var primary = Screen.PrimaryScreen?.Bounds ?? Rectangle.Empty;
+
+            var titles = new List<string>();
+            int unnamed = 0;
+            foreach (var item in items) {
+                names.TryGetValue(item.Screen.DeviceName, out var info);
+                string title = info?.FriendlyName;
+                if (string.IsNullOrWhiteSpace(title))
+                    title = info?.Connection == DisplayConnection.Internal ? Strings.TvModeDisplayBuiltIn : Strings.TvModeDisplayItem + " " + (++unnamed);
+                titles.Add(title.Trim());
+            }
+
+            for (int i = 0; i < items.Count; i++) {
+                string title = titles[i];
+                //Two identical monitors: tell them apart with a number
+                if (titles.Count(t => string.Equals(t, title, StringComparison.CurrentCultureIgnoreCase)) > 1)
+                    title += " " + (titles.Take(i + 1).Count(t => string.Equals(t, titles[i], StringComparison.CurrentCultureIgnoreCase)));
+
+                var screen = items[i].Screen;
+                var b = screen.Bounds;
+                items[i].Title = title;
+                items[i].Detail = string.Format("{0}×{1}  ·  {2}", b.Width, b.Height, PositionOf(b, primary, screen.Primary));
+            }
+        }
+
+        private static string PositionOf(Rectangle bounds, Rectangle primary, bool isPrimary) {
+            if (isPrimary || primary.IsEmpty)
+                return Strings.TvModeDisplayPrimary;
+            bool overlapsHorizontally = bounds.Left < primary.Right && bounds.Right > primary.Left;
+            if (!overlapsHorizontally)
+                return bounds.Left >= primary.Right ? Strings.TvModeDisplayRight : Strings.TvModeDisplayLeft;
+            return bounds.Top >= primary.Bottom ? Strings.TvModeDisplayBelow : Strings.TvModeDisplayAbove;
+        }
+
+        /// <summary>
+        /// Shows each screen's name on the screen itself, the chosen one outlined.
+        /// A zero duration keeps the labels up until called again with a duration.
+        /// </summary>
+        private void IdentifyAllDisplays(int durationMs) {
+            var selected = (_display.SelectedItem as DisplayItem)?.Screen?.DeviceName;
+            _identifier.Show(_display.Items.Cast<DisplayItem>().Select(item => Label(item, item.Screen.DeviceName == selected)), durationMs);
+        }
+
+        /// <summary>Briefly shows the label of the chosen screen only.</summary>
+        private void FlashSelectedDisplay() {
+            if (_display.SelectedItem is DisplayItem item)
+                _identifier.Show(new[] { Label(item, true) }, 1600);
+        }
+
+        private static DisplayIdentifier.ScreenLabel Label(DisplayItem item, bool selected) {
+            return new DisplayIdentifier.ScreenLabel { Screen = item.Screen, Title = item.Title, Detail = item.Detail, Selected = selected };
         }
 
         private void LoadAudioDevices() {
@@ -318,6 +373,11 @@ namespace OnTopReplica.TvMode {
                 return;
             SelectSavedAudioDevice();
             ApplyTarget();
+            //While the list is open every label stays up; otherwise point out the chosen screen
+            if (_display.DroppedDown)
+                IdentifyAllDisplays(0);
+            else
+                FlashSelectedDisplay();
         }
 
         /// <summary>Adapts the setup view to the chosen target (TV or small window).</summary>
