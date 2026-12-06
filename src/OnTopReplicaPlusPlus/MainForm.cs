@@ -12,6 +12,7 @@ using OnTopReplica.Update;
 using OnTopReplica.WindowSeekers;
 using WindowsFormsAero.Dwm;
 using WindowsFormsAero.TaskDialog;
+using TaskDialog = WindowsFormsAero.TaskDialog.TaskDialog;
 
 namespace OnTopReplica {
 

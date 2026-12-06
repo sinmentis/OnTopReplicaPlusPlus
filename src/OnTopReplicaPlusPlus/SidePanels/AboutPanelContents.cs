@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using OnTopReplica.Update;
 using System.Diagnostics;
 using WindowsFormsAero.TaskDialog;
+using TaskDialog = WindowsFormsAero.TaskDialog.TaskDialog;
 using System.IO;
 using WindowsFormsAero;
 

@@ -18,19 +18,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Setup NuGet
-        uses: NuGet/setup-nuget@v2
+      - name: Publish app (Release, framework-dependent, win-x64)
+        run: dotnet publish src\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.csproj -c Release -r win-x64 --self-contained false -p:DebugType=None -o publish
 
-      - name: Restore NuGet packages
-        run: nuget restore src\OnTopReplicaPlusPlus\packages.config -SolutionDirectory src
-
-      - name: Build app and PostInstaller (Release)
-        run: |
-          msbuild src\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.csproj /p:Configuration=Release /m
-          msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
+      - name: Build PostInstaller (Release)
+        run: msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
 
       - name: Install NSIS
         run: choco install nsis -y --no-progress
@@ -42,11 +42,8 @@ jobs:
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}"
-          $rel = "src\OnTopReplicaPlusPlus\bin\Release"
-          New-Item -ItemType Directory -Force "dist\portable" | Out-Null
-          robocopy $rel "dist\portable" /E /XF *.pdb *.xml *.exe.manifest
-          if ($LASTEXITCODE -lt 8) { $LASTEXITCODE = 0 }
-          Compress-Archive -Path "dist\portable\*" -DestinationPath "dist\OnTopReplicaPlusPlus_${ver}_portable.zip" -Force
+          New-Item -ItemType Directory -Force "dist" | Out-Null
+          Compress-Archive -Path "publish\*" -DestinationPath "dist\OnTopReplicaPlusPlus_${ver}_portable.zip" -Force
           Compress-Archive -Path "Installer\OnTopReplicaPlusPlus-Setup.exe" -DestinationPath "dist\OnTopReplicaPlusPlus_${ver}_Setup.zip" -Force
 
       - name: Publish GitHub Release

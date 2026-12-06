@@ -50,12 +50,12 @@ RequestExecutionLevel user
 
 # INITIALIZATION AND ERROR CHECKING
 Function .onInit
-  ${HasDotNet4} $R0
+  ${HasDesktopRuntime10} $R0
   ${If} $R0 == 1
 	;noop
   ${Else}
-	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Microsoft .NET Framework 4.0 appears not to be installed.$\n$\nOnTopReplicaPlusPlus requires .NET 4.0 to run: please install it before running the installer.$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
-		Abort ".NET 4.0 required to install"
+	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "The .NET 10 Desktop Runtime (x64) appears not to be installed.$\n$\nOnTopReplicaPlusPlus requires it to run: download it from https://dotnet.microsoft.com/download/dotnet/10.0 .$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
+		Abort ".NET 10 Desktop Runtime required to install"
 	proceedAnyway:
   ${EndIf}
 FunctionEnd
@@ -107,34 +107,12 @@ Section "!OnTopReplicaPlusPlus" OnTopReplicaPlusPlus
 	;Ensure that old VistaControls.dll is removed
 	Delete "$INSTDIR\VistaControls.dll"
 
-	;Main installation
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\OnTopReplicaPlusPlus.exe"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\OnTopReplicaPlusPlus.exe.config"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\WindowsFormsAero.dll"
-
-	;Text stuff
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\CREDITS.txt"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\LICENSE.txt"
+	;Main installation: everything produced by "dotnet publish" (app, satellite assemblies, CREDITS/LICENSE)
+	File /r "..\publish\*.*"
 
 	;Post installer
 	File "..\src\PostInstaller\bin\Release\PostInstaller.exe"
 	File "..\src\PostInstaller\bin\Release\PostInstaller.exe.config"
-
-	;Install localization files
-	SetOutPath "$INSTDIR\it"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\it\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\cs"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\cs\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\da"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\da\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\de"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\de\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\es"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\es\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\pl"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\pl\OnTopReplicaPlusPlus.resources.dll"
-	SetOutPath "$INSTDIR\pt-BR"
-	File "..\src\OnTopReplicaPlusPlus\bin\Release\pt-BR\OnTopReplicaPlusPlus.resources.dll"
 
 	;Uninstaller
 	WriteUninstaller "$INSTDIR\${UNINSTALLER_NAME}"

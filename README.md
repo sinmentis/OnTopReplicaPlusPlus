@@ -1,6 +1,6 @@
 # OnTopReplicaPlusPlus
 
-A real-time, always-on-top clone of any window you choose. For Windows Vista, 7, 8, 10 and 11.
+A real-time, always-on-top clone of any window you choose. For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
 
 OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.com/K1tsune12/OnTopReplicaPlus) by K1tsune12, which is itself a fork of [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein. All credit for the original app goes to its author, and for the OnTopReplicaPlus improvements (saved settings, dark theme, quality-of-life fixes) to K1tsune12. This project is not affiliated with or endorsed by either of them.
 
@@ -30,7 +30,13 @@ Download the latest release from the [Releases page](https://github.com/sinmenti
 - portable.zip - extract and run the .exe, no installation needed.
 
 ## Build
-Open `src/OnTopReplicaPlusPlus.sln` in Visual Studio 2019 or 2022 (Community is fine) with the ".NET desktop development" workload, then build in Release.
+Requires the .NET 10 SDK.
+
+```
+dotnet build src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release
+```
+
+Or open `src/OnTopReplicaPlusPlus.sln` in Visual Studio 2022 (17.14+) or later. To produce the files shipped in a release, run `dotnet publish src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release -r win-x64 --self-contained false -o publish`.
 
 ## License
 Licensed under the [MS-RL](LICENSE), like OnTopReplica and OnTopReplicaPlus. Original work copyright Lorenz Cuno Klopfenstein; see LICENSE. Not affiliated with or endorsed by Lorenz Cuno Klopfenstein or K1tsune12.

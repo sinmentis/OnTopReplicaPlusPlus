@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using WindowsFormsAero.TaskDialog;
+using TaskDialog = WindowsFormsAero.TaskDialog.TaskDialog;
 
 namespace OnTopReplica.Update {
 

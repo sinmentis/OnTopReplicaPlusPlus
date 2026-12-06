@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 using WindowsFormsAero.TaskDialog;
+using TaskDialog = WindowsFormsAero.TaskDialog.TaskDialog;
 
 namespace OnTopReplica {
     partial class MainForm {

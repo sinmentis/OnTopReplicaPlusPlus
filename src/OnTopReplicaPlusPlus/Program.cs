@@ -42,6 +42,7 @@ namespace OnTopReplica {
 
             Log.Write("Platform support initialized");
 
+            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 

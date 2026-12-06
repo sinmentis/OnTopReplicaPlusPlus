@@ -30,3 +30,21 @@ Function HasDotNet4Core
 	
 	exit:
 FunctionEnd
+
+; .NET 10 Desktop Runtime (x64) checker: looks for any 10.x folder of Microsoft.WindowsDesktop.App.
+!macro HasDesktopRuntime10 OutVar
+	Call HasDesktopRuntime10Core
+	Pop ${OutVar}
+!macroend
+
+!define HasDesktopRuntime10 "!insertmacro HasDesktopRuntime10"
+
+Function HasDesktopRuntime10Core
+	FindFirst $R0 $R1 "$PROGRAMFILES64\dotnet\shared\Microsoft.WindowsDesktop.App\10.*"
+	FindClose $R0
+	${If} $R1 != ""
+		Push 1
+	${Else}
+		Push 0
+	${EndIf}
+FunctionEnd

@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using OnTopReplica.Properties;
 using WindowsFormsAero.TaskDialog;
+using TaskDialog = WindowsFormsAero.TaskDialog.TaskDialog;
 using OnTopReplica.SidePanels;
 
 namespace OnTopReplica {
