@@ -589,7 +589,7 @@ namespace OnTopReplica.TvMode {
             SuspendHotKeys();
             try {
                 using (var form = new SettingsForm()) {
-                    form.ShowDialog(this);
+                    ShowModal(form);
                     Settings.Default.HotKeyShowHide = form.RemoteHotKey ?? string.Empty;
                     Settings.Default.HotKeyCloneCurrent = form.PipHotKey ?? string.Empty;
                 }
@@ -601,7 +601,17 @@ namespace OnTopReplica.TvMode {
 
         private void OpenAbout() {
             using (var form = new AboutForm())
-                form.ShowDialog(this);
+                ShowModal(form);
+        }
+
+        /// <summary>
+        /// Shows a dialog that stays above this (possibly top-most) window: a dialog hidden behind
+        /// it would leave the whole window disabled with no way to close the dialog.
+        /// </summary>
+        private void ShowModal(Form dialog) {
+            dialog.TopMost = TopMost;
+            dialog.Shown += (s, e) => dialog.Activate();
+            dialog.ShowDialog(this);
         }
 
         #endregion

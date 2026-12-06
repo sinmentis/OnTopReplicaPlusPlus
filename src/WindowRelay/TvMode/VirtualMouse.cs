@@ -78,7 +78,8 @@ namespace OnTopReplica.TvMode {
 
         private bool CanHost() {
             var form = _mirror.FindForm();
-            return form != null && form.Visible && form.WindowState != FormWindowState.Minimized && _mirror.Visible && _mirror.TvScreen != null;
+            //A disabled form means a modal dialog is open: input must stay on the main screen for it
+            return form != null && form.Visible && VirtualMouseMethods.IsWindowEnabled(form.Handle) && form.WindowState != FormWindowState.Minimized && _mirror.Visible && _mirror.TvScreen != null;
         }
 
         private Rectangle ScreenArea {

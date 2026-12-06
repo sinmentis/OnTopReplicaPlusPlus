@@ -97,6 +97,10 @@ namespace OnTopReplica.Native {
         public static partial IntPtr GetAncestor(IntPtr hWnd, uint flags);
 
         [LibraryImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool IsWindowEnabled(IntPtr hWnd);
+
+        [LibraryImport("user32.dll")]
         public static partial IntPtr WindowFromPoint(NPoint point);
 
         [LibraryImport("user32.dll")]
