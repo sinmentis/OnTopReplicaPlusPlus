@@ -1,8 +1,37 @@
-# OnTopReplicaPlusPlus
+# OnTopReplicaPlusPlus – send any window to a second screen or TV, or keep it on top
 
-Show any window somewhere else while you keep working: full screen on a TV connected as an extended
-display (with its sound, controlled from your own screen), or in a small always-on-top window on your
-own screen. For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+![OnTopReplicaPlusPlus: any window on another screen with its own sound, or in an always-on-top picture-in-picture window](docs/images/social-preview.png)
+
+[![License: MS-RL](https://img.shields.io/badge/license-MS--RL-blue)](LICENSE)
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+[![Download](https://img.shields.io/badge/download-releases-2ea44f)](https://github.com/sinmentis/OnTopReplicaPlusPlus/releases)
+
+**OnTopReplicaPlusPlus** is a free, open-source Windows app that shows any window somewhere else while
+you keep working:
+
+- **On another screen** – play a browser video full screen on a **TV, projector or second monitor**
+  connected over HDMI, **with that program's sound on the TV only**, and control it with your mouse from
+  a live picture on your own screen. The TV never shows your pointer or your other windows.
+- **In a small window** – a live, borderless, **always-on-top picture-in-picture** copy of any window
+  (not just videos): a meeting, a livestream, a build or download progress bar, a chat. Crop it to one
+  area, or let it rotate between several windows.
+
+For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+
+<p align="center"><img src="docs/images/main-window.png" width="356" alt="OnTopReplicaPlusPlus main window: pick a window, then choose Another screen or Small window"></p>
+
+## Features
+- Extended-display "TV mode": borderless full screen on the chosen screen at its native resolution, no
+  screen capture or re-encoding, restored exactly when you stop.
+- Per-app audio routing: only the chosen program plays on the TV's HDMI audio (or any other output);
+  everything else stays on your speakers or headset.
+- Remote control from a live replica: click, double-click, scroll and type into the TV window without
+  moving your real pointer onto the TV; the mouse is kept off the TV while it plays.
+- Always-on-top picture-in-picture for any window, with opacity, region cropping and multi-window rotation.
+- Built on the Windows DWM thumbnail API: live, GPU-composited, low CPU, works with any app.
+- Tray app with global shortcuts, light/dark theme, and an English, 简体中文 and 繁體中文 interface
+  (plus partial translations inherited from OnTopReplica).
 
 OnTopReplicaPlusPlus is a derivative work of [OnTopReplicaPlus](https://github.com/K1tsune12/OnTopReplicaPlus) by K1tsune12, which is itself a fork of [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein. All credit for the original app goes to its author, and for the OnTopReplicaPlus improvements (saved settings, dark theme, quality-of-life fixes) to K1tsune12. This project is not affiliated with or endorsed by either of them.
 
@@ -88,6 +117,38 @@ Implementation notes: Win32 calls use source-generated `[LibraryImport]` P/Invok
 audio-device changes are picked up through WinEvent hooks, `SystemEvents.DisplaySettingsChanged` and
 `IMMNotificationClient` instead of polling timers. Windows Forms does not support trimming or Native AOT,
 so releases are a single framework-dependent ReadyToRun exe that needs the .NET 10 Desktop Runtime.
+
+## FAQ
+**How do I play a video on my TV while I keep working on my PC monitor?**
+Connect the TV as an extended display (Windows + P > *Extend*), pick the browser window in
+OnTopReplicaPlusPlus, choose **Another screen**, select the TV and its HDMI sound output, and click
+**Show on that screen**. The video fills the TV; you keep your own screen and control the TV from the
+live picture.
+
+**Can I send only one app's audio to the HDMI TV and keep the rest on my headphones?**
+Yes. TV mode switches the sound of the chosen program to the output you pick and puts it back when
+you stop. It works per program, so use a separate browser for the TV.
+
+**How do I keep a window always on top in Windows 10 or 11?**
+Choose **Small window**: you get a live, always-on-top, picture-in-picture copy of any window, which
+you can move, resize, crop to one area and make semi-transparent.
+
+**Is it a screen recorder or a streaming tool?**
+No. Nothing is captured or encoded: Windows draws the real window on the TV, and the small window is a
+live DWM thumbnail, so there is no lag and very little CPU use.
+
+**How is it different from OnTopReplica?**
+It keeps OnTopReplica's live always-on-top replica and adds TV mode (borderless full screen on another
+display, per-app audio routing, control without a pointer on the TV), a redesigned tray-based Fluent
+interface and a .NET 10 code base.
+
+## 中文简介
+OnTopReplicaPlusPlus 是一款免费开源的 Windows 10/11 工具：
+- **投到另一块屏幕**：把浏览器视频等任意窗口无边框铺满电视、投影仪或副屏（HDMI 扩展屏），
+  **只把这个程序的声音切到电视**，其他声音留在耳机或音箱；在自己屏幕上的实时画面里用鼠标操作电视上的内容，电视上看不到你的鼠标和其他窗口。
+- **置顶小窗（画中画）**：把任意窗口变成始终置顶的实时小窗，边工作边看视频、直播、会议、下载或编译进度，可裁剪区域、调透明度、多个窗口轮换。
+
+界面支持简体中文和繁體中文，在 *⋯ > 设置* 中切换。
 
 ## License
 Licensed under the [MS-RL](LICENSE), like OnTopReplica and OnTopReplicaPlus. Original work copyright Lorenz Cuno Klopfenstein; see LICENSE. Not affiliated with or endorsed by Lorenz Cuno Klopfenstein or K1tsune12.
