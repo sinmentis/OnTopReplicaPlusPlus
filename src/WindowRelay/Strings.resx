@@ -1,0 +1,352 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutCreditsSourcesContent" xml:space="preserve">
+    <value>Read the full credits</value>
+  </data>
+  <data name="AboutDividerLicense" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+    <comment>Can be left blank.</comment>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About WindowRelay</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="ErrorDwmOff" xml:space="preserve">
+    <value>'Desktop Composition' is not enabled.</value>
+  </data>
+  <data name="ErrorDwmOffContent" xml:space="preserve">
+    <value>You must enable desktop composition, by selecting 'Windows Aero' as the theme used by Windows.
+
+To do so, right-click on the desktop and click on Personalize.</value>
+  </data>
+  <data name="ErrorNoDwm" xml:space="preserve">
+    <value>Desktop Composition' is not supported on your Operating System.
+You must run this application on Windows Vista Home Premium or better.</value>
+  </data>
+  <data name="ErrorNoDwmTitle" xml:space="preserve">
+    <value>Desktop Composition unsupported</value>
+  </data>
+  <data name="ErrorNoThumbnail" xml:space="preserve">
+    <value>No thumbnail loaded.</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>About...</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="MenuOp100" xml:space="preserve">
+    <value>100% (opaque)</value>
+  </data>
+  <data name="MenuOp25" xml:space="preserve">
+    <value>25%</value>
+  </data>
+  <data name="MenuOp50" xml:space="preserve">
+    <value>50%</value>
+  </data>
+  <data name="MenuOp75" xml:space="preserve">
+    <value>75%</value>
+  </data>
+  <data name="MenuOpacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Settings...</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>Right-click here to start...</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Theme:</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="SettingsHotKeyTitle" xml:space="preserve">
+    <value>Hot keys:</value>
+  </data>
+  <data name="SettingsLanguageTitle" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – Show a window on another screen</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>Open remote</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>No windows to send.</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>primary</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>Sound output</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>Do not change sound</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>Show on that screen</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>Keep on top</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>On the other screen: {0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>Sound is switched per program: every window of the same browser goes with it.</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>Move the mouse into the picture to control the other screen: click, scroll and type as usual. Move it out to come back. No pointer is ever shown on that screen.</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>Only one display was found: connect another screen (a TV, projector or monitor) as an extended display first.</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>Pick a window to send first.</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>Sound could not be switched:</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>Per-program sound switching is not available on this version of Windows; sound stays on the default device.</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>Unable to show the window on the other screen:</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>Stopped: the window was closed or the screen was disconnected.</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>Open small window</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>Shows a live copy of the window in a small window that stays on top of this screen. Ctrl+click several windows and the small window always shows the one you are not using.</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · rotating {1} windows</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>Drag to move · double-click to jump to the window · right-click for options</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>Drag over the picture to choose the area to show. Esc cancels.</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>Stopped: the window was closed.</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>Select area…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>Show whole window</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>Current window → small window</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>Show/hide this window</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>Click a box and press the shortcut; Backspace clears it. Shortcuts work even when the app is in the background.</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>Show any window full screen on another screen – a TV, projector or monitor – or in a small always-on-top window, while you keep working.</value>
+  </data>
+  <data name="AboutAttribution" xml:space="preserve">
+    <value>Derived from OnTopReplicaPlus by K1tsune12, itself a fork of OnTopReplica by Lorenz Cuno Klopfenstein. Not affiliated with or endorsed by either.</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>Project page on GitHub</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>Check for updates (releases)</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>Show it</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>Choose a window first</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>Another screen</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>Borderless, with its sound.</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>Connect a second screen to use this.</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>Small window</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>Watch a video or progress while you work.</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Search windows</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>No windows match your search</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>Keep on top</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>Close small window</value>
+  </data>
+</root>

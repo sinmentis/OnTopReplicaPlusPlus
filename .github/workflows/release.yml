@@ -1,7 +1,7 @@
 name: Build and Release
 
 # Builds the app + installer and publishes a GitHub Release whenever a version
-# tag (e.g. v1.1) is pushed.
+# tag (e.g. v2) is pushed.
 on:
   push:
     tags:
@@ -27,7 +27,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Publish app (Release, framework-dependent single-file ReadyToRun exe, win-x64)
-        run: dotnet publish src\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.csproj -c Release -r win-x64 -p:DebugType=None -o publish
+        run: dotnet publish src\WindowRelay\WindowRelay.csproj -c Release -r win-x64 -p:DebugType=None -o publish
 
       - name: Build PostInstaller (Release)
         run: msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
@@ -43,14 +43,22 @@ jobs:
         run: |
           $ver = "${{ github.ref_name }}"
           New-Item -ItemType Directory -Force "dist" | Out-Null
-          Compress-Archive -Path "publish\*" -DestinationPath "dist\OnTopReplicaPlusPlus_${ver}_portable.zip" -Force
-          Compress-Archive -Path "Installer\OnTopReplicaPlusPlus-Setup.exe" -DestinationPath "dist\OnTopReplicaPlusPlus_${ver}_Setup.zip" -Force
+          Compress-Archive -Path "publish\*" -DestinationPath "dist\WindowRelay_${ver}_portable.zip" -Force
+          Compress-Archive -Path "Installer\WindowRelay-Setup.exe" -DestinationPath "dist\WindowRelay_${ver}_Setup.zip" -Force
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: OnTopReplicaPlusPlus ${{ github.ref_name }}
+          name: WindowRelay ${{ github.ref_name }}
+          body: |
+            WindowRelay (formerly OnTopReplicaPlusPlus) lets you control a window on another screen
+            with separate per-app audio, or keep a live picture-in-picture window on your desktop.
+
+            - **Setup.zip**: installer with Start menu shortcuts.
+            - **portable.zip**: extract and run without installation.
+
+            Requires Windows 10/11 and the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
           generate_release_notes: true
           files: |
-            dist/OnTopReplicaPlusPlus_${{ github.ref_name }}_portable.zip
-            dist/OnTopReplicaPlusPlus_${{ github.ref_name }}_Setup.zip
+            dist/WindowRelay_${{ github.ref_name }}_portable.zip
+            dist/WindowRelay_${{ github.ref_name }}_Setup.zip

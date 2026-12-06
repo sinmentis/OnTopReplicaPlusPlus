@@ -5,6 +5,7 @@
 **/publish/*
 **/UpgradeLog*.htm
 Installer/OnTopReplicaPlusPlus-Setup.exe
+Installer/WindowRelay-Setup.exe
 src/Installer/output/*
 *.user
 *.suo

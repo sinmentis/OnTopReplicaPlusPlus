@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutCreditsSourcesContent" xml:space="preserve">
+    <value>查看全部Credits</value>
+  </data>
+  <data name="AboutDividerLicense" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="AboutLicenseContent" xml:space="preserve">
+    <value>Microsoft Reciprocal (MS-RL)</value>
+    <comment>Can be left blank.</comment>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>关于 WindowRelay</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="ErrorDwmOff" xml:space="preserve">
+    <value>”桌面布局“(DWM)未启用。</value>
+  </data>
+  <data name="ErrorDwmOffContent" xml:space="preserve">
+    <value>你必须打开桌面布局，可以选择带有”Windows Aero“的Windows主题。
+
+要这么做请在桌面上右键选择个性化。</value>
+  </data>
+  <data name="ErrorNoDwm" xml:space="preserve">
+    <value>“桌面布局”不支持你的操作系统。你必须在Windows Vista家庭高级版或更高级的系统上运行本程序。</value>
+  </data>
+  <data name="ErrorNoDwmTitle" xml:space="preserve">
+    <value>桌面布局不支持</value>
+  </data>
+  <data name="ErrorNoThumbnail" xml:space="preserve">
+    <value>未加载缩略图。</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>关于…</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MenuOp100" xml:space="preserve">
+    <value>100% （不透明）</value>
+  </data>
+  <data name="MenuOp25" xml:space="preserve">
+    <value>25%</value>
+  </data>
+  <data name="MenuOp50" xml:space="preserve">
+    <value>50%</value>
+  </data>
+  <data name="MenuOp75" xml:space="preserve">
+    <value>75%</value>
+  </data>
+  <data name="MenuOpacity" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>设置…</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>右键开始…</value>
+  </data>
+  <data name="SettingsHotKeyTitle" xml:space="preserve">
+    <value>快捷键：</value>
+  </data>
+  <data name="SettingsLanguageTitle" xml:space="preserve">
+    <value>语言：</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>WindowRelay – 把窗口显示到另一块屏幕</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>打开遥控器</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>没有可投放的窗口。</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>主屏</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>声音输出</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>不改变声音输出</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>投到该屏幕</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>置顶</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>另一块屏幕上：{0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>声音按程序切换：同一浏览器的所有窗口会一起切过去。</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>把鼠标移进画面即可操作另一块屏幕：正常点击、滚动和打字。移出画面即回到本屏。那块屏幕上不会出现鼠标指针。</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>只找到一块显示器：请先把另一块屏幕（电视、投影仪或显示器）连接为扩展屏幕。</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>请先选择要投放的窗口。</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>无法切换声音输出：</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>此 Windows 版本不支持按程序切换声音输出，声音将保持在默认设备。</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>无法把窗口投到另一块屏幕：</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>已停止：窗口已关闭或屏幕已断开。</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>主题：</value>
+  </data>
+  <data name="SettingsThemeSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="SettingsThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="SettingsThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="PipStart" xml:space="preserve">
+    <value>打开小窗</value>
+  </data>
+  <data name="PipHint" xml:space="preserve">
+    <value>在本屏用一个置顶小窗实时显示所选窗口。按住 Ctrl 多选几个窗口，小窗会自动显示你当前没在用的那个。</value>
+  </data>
+  <data name="PipGroupShowing" xml:space="preserve">
+    <value>{0} · 轮换 {1} 个窗口</value>
+  </data>
+  <data name="PipViewHint" xml:space="preserve">
+    <value>拖动可移动 · 双击跳到原窗口 · 右键打开菜单</value>
+  </data>
+  <data name="PipRegionHint" xml:space="preserve">
+    <value>在画面上拖出要显示的区域，Esc 取消。</value>
+  </data>
+  <data name="PipEnded" xml:space="preserve">
+    <value>已停止：窗口已关闭。</value>
+  </data>
+  <data name="MenuSelectRegion" xml:space="preserve">
+    <value>选择显示区域…</value>
+  </data>
+  <data name="MenuWholeWindow" xml:space="preserve">
+    <value>显示整个窗口</value>
+  </data>
+  <data name="SettingsHotKeyPip" xml:space="preserve">
+    <value>当前窗口放进小窗</value>
+  </data>
+  <data name="SettingsHotKeyRemote" xml:space="preserve">
+    <value>显示/隐藏本窗口</value>
+  </data>
+  <data name="SettingsHotKeyHint" xml:space="preserve">
+    <value>点击输入框后按下快捷键；按退格键清除。程序在后台时快捷键同样有效。</value>
+  </data>
+  <data name="AboutTagline" xml:space="preserve">
+    <value>把任意窗口铺满到另一块屏幕（电视、投影仪、显示器），或放进本屏一个置顶小窗，同时不耽误你干自己的事。</value>
+  </data>
+  <data name="AboutAttribution" xml:space="preserve">
+    <value>衍生自 K1tsune12 的 OnTopReplicaPlus，后者又源自 Lorenz Cuno Klopfenstein 的 OnTopReplica。本项目与二者无关联，也未获其认可。</value>
+  </data>
+  <data name="AboutProjectPage" xml:space="preserve">
+    <value>GitHub 项目主页</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>检查更新（发布页）</value>
+  </data>
+  <data name="SetupMore" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="SetupPickWindow" xml:space="preserve">
+    <value>窗口</value>
+  </data>
+  <data name="SetupPickTarget" xml:space="preserve">
+    <value>显示方式</value>
+  </data>
+  <data name="SetupPickWindowFirst" xml:space="preserve">
+    <value>先选择一个窗口</value>
+  </data>
+  <data name="TargetTvTitle" xml:space="preserve">
+    <value>投到另一块屏幕</value>
+  </data>
+  <data name="TargetTvDesc" xml:space="preserve">
+    <value>无边框铺满，带上声音</value>
+  </data>
+  <data name="TargetNeedsScreen" xml:space="preserve">
+    <value>连接第二块屏幕后可用。</value>
+  </data>
+  <data name="TargetPipTitle" xml:space="preserve">
+    <value>置顶小窗</value>
+  </data>
+  <data name="TargetPipDesc" xml:space="preserve">
+    <value>边工作边看视频或进度</value>
+  </data>
+  <data name="TvModeScreen" xml:space="preserve">
+    <value>屏幕</value>
+  </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>搜索窗口</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>没有匹配的窗口</value>
+  </data>
+  <data name="PipPin" xml:space="preserve">
+    <value>保持置顶</value>
+  </data>
+  <data name="PipClose" xml:space="preserve">
+    <value>关闭小窗</value>
+  </data>
+</root>

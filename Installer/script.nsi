@@ -4,22 +4,22 @@
 !include "DotNet.nsh"
 
 # INIT
-Name "OnTopReplicaPlusPlus"
-InstallDir "$LOCALAPPDATA\OnTopReplicaPlusPlus"
-OutFile "OnTopReplicaPlusPlus-Setup.exe"
+Name "WindowRelay"
+InstallDir "$LOCALAPPDATA\WindowRelay"
+OutFile "WindowRelay-Setup.exe"
 RequestExecutionLevel user
 
 # REFS
-!define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnTopReplicaPlusPlus"
-!define START_LINK_DIR "$STARTMENU\Programs\OnTopReplicaPlusPlus"
-!define START_LINK_RUN "$STARTMENU\Programs\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.lnk"
-!define START_LINK_UNINSTALLER "$STARTMENU\Programs\OnTopReplicaPlusPlus\Uninstall OnTopReplicaPlusPlus.lnk"
-!define UNINSTALLER_NAME "OnTopReplicaPlusPlus-Uninstall.exe"
-!define WEBSITE_LINK "https://github.com/sinmentis/OnTopReplicaPlusPlus"
+!define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowRelay"
+!define START_LINK_DIR "$STARTMENU\Programs\WindowRelay"
+!define START_LINK_RUN "$STARTMENU\Programs\WindowRelay\WindowRelay.lnk"
+!define START_LINK_UNINSTALLER "$STARTMENU\Programs\WindowRelay\Uninstall WindowRelay.lnk"
+!define UNINSTALLER_NAME "WindowRelay-Uninstall.exe"
+!define WEBSITE_LINK "https://github.com/sinmentis/WindowRelay"
 
 # GRAPHICS
-!define MUI_ICON "..\OriginalAssets\new-flat-icon.ico"
-!define MUI_UNICON "..\OriginalAssets\new-flat-icon.ico"
+!define MUI_ICON "..\src\WindowRelay\new-flat-icon.ico"
+!define MUI_UNICON "..\src\WindowRelay\new-flat-icon.ico"
 !define MUI_HEADERIMAGE
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "header.bmp"
@@ -28,10 +28,10 @@ RequestExecutionLevel user
 #!define MUI_UNWELCOMEFINISHPAGE_BITMAP "banner.bmp"
 
 # TEXT AND SETTINGS
-!define MUI_PAGE_HEADER_TEXT "OnTopReplicaPlusPlus"
+!define MUI_PAGE_HEADER_TEXT "WindowRelay"
 
-!define MUI_FINISHPAGE_RUN "$INSTDIR\OnTopReplicaPlusPlus.exe"
-;!define MUI_FINISHPAGE_RUN_TEXT "Run OnTopReplicaPlusPlus now."
+!define MUI_FINISHPAGE_RUN "$INSTDIR\WindowRelay.exe"
+;!define MUI_FINISHPAGE_RUN_TEXT "Run WindowRelay now."
 
 ;Do not skip to finish automatially
 !define MUI_FINISHPAGE_NOAUTOCLOSE
@@ -54,7 +54,7 @@ Function .onInit
   ${If} $R0 == 1
 	;noop
   ${Else}
-	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "The .NET 10 Desktop Runtime (x64) appears not to be installed.$\n$\nOnTopReplicaPlusPlus requires it to run: download it from https://dotnet.microsoft.com/download/dotnet/10.0 .$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
+	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "The .NET 10 Desktop Runtime (x64) appears not to be installed.$\n$\nWindowRelay requires it to run: download it from https://dotnet.microsoft.com/download/dotnet/10.0 .$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
 		Abort ".NET 10 Desktop Runtime required to install"
 	proceedAnyway:
   ${EndIf}
@@ -63,10 +63,10 @@ FunctionEnd
 # CALLBACKS
 Function RegisterApplication
 	;Register uninstaller into Add/Remove panel (for local user only)
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "OnTopReplicaPlusPlus"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\OnTopReplicaPlusPlus.exe$\""
-	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "Lorenz Cuno Klopfenstein"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "3.5"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "WindowRelay"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\WindowRelay.exe$\""
+	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "WindowRelay contributors"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "2.0.0"
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "EstimatedSize" 992 ;KB
 	WriteRegStr HKCU "${REG_UNINSTALL}" "HelpLink" "${WEBSITE_LINK}"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "URLInfoAbout" "${WEBSITE_LINK}"
@@ -75,16 +75,16 @@ Function RegisterApplication
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "NoModify" 1
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "NoRepair" 1
 	WriteRegStr HKCU "${REG_UNINSTALL}" "UninstallString" "$\"$INSTDIR\${UNINSTALLER_NAME}$\""
-	WriteRegStr HKCU "${REG_UNINSTALL}" "Comments" "Uninstalls OnTopReplicaPlusPlus."
+	WriteRegStr HKCU "${REG_UNINSTALL}" "Comments" "Uninstalls WindowRelay."
 
 	;Links
 	SetShellVarContext current
 	CreateDirectory "${START_LINK_DIR}"
-	CreateShortCut "${START_LINK_RUN}" "$INSTDIR\OnTopReplicaPlusPlus.exe"
+	CreateShortCut "${START_LINK_RUN}" "$INSTDIR\WindowRelay.exe"
 	CreateShortCut "${START_LINK_UNINSTALLER}" "$INSTDIR\${UNINSTALLER_NAME}"
 
 	;Fix link with AppID
-	ExecWait '"$INSTDIR\PostInstaller.exe" "${START_LINK_RUN}" "OnTopReplicaPlusPlus.MainForm"' $0
+	ExecWait '"$INSTDIR\PostInstaller.exe" "${START_LINK_RUN}" "WindowRelay.MainForm"' $0
 	DetailPrint "Post installation shortcut fix (returned $0)."
 FunctionEnd
 
@@ -98,7 +98,7 @@ Function un.DeregisterApplication
 FunctionEnd
 
 # INSTALL SECTIONS
-Section "!OnTopReplicaPlusPlus" OnTopReplicaPlusPlus
+Section "!WindowRelay" WindowRelay
 	SectionIn RO
 
 	SetOutPath $INSTDIR
@@ -120,11 +120,8 @@ Section "!OnTopReplicaPlusPlus" OnTopReplicaPlusPlus
 SectionEnd
 
 Section "Uninstall"
-	;Remove whole directory (settings.json and logs live here too)
+	;Remove the installation; legacy settings are kept for compatibility.
 	RMDir /r "$INSTDIR"
-
-	;Remove local AppData folder (settings and logs), in case it differs from INSTDIR
-	RMDir /r "$LOCALAPPDATA\OnTopReplicaPlusPlus"
 
 	;Remove uninstaller
 	Call un.DeregisterApplication
