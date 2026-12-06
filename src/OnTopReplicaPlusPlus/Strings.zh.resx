@@ -339,4 +339,10 @@
   <data name="TvModeScreen" xml:space="preserve">
     <value>屏幕</value>
   </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>搜索窗口</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>没有匹配的窗口</value>
+  </data>
 </root>

@@ -11,7 +11,8 @@ namespace OnTopReplica.Theming {
         Refresh,
         Stop,
         Check,
-        Window
+        Window,
+        Search
     }
 
     /// <summary>
@@ -125,6 +126,11 @@ namespace OnTopReplica.Theming {
                         using (var path = RoundRect(new RectangleF(1.5f, 2.5f, 13f, 11f), 2f))
                             g.DrawPath(pen, path);
                         g.DrawLine(pen, 1.8f, 5.6f, 14.2f, 5.6f);
+                        break;
+
+                    case FluentGlyph.Search:
+                        g.DrawEllipse(pen, 2.5f, 2.5f, 8.5f, 8.5f);
+                        g.DrawLine(pen, 9.9f, 9.9f, 13.6f, 13.6f);
                         break;
                 }
             }

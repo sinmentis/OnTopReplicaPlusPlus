@@ -43,41 +43,31 @@ namespace OnTopReplica {
 			}
 		}
 
-		Icon _icon = null;
-		bool _iconFetched = false;
-		public Icon Icon {
-			get {
-				if (!_iconFetched) {
-					//Fetch icon from window
-					IntPtr hIcon;
+        /// <summary>
+        /// Creates a bitmap of the window's small icon (or null). Safe to call from any thread:
+        /// it only sends WM_GETICON with a timeout, so hung windows cannot block the caller for long.
+        /// </summary>
+        public Bitmap CreateIconBitmap() {
+            if (MessagingMethods.SendMessageTimeout(_handle, WM.GETICON, new IntPtr(2), new IntPtr(0),
+                MessagingMethods.SendMessageTimeoutFlags.AbortIfHung | MessagingMethods.SendMessageTimeoutFlags.Block, 500, out IntPtr hIcon) == IntPtr.Zero) {
+                hIcon = IntPtr.Zero;
+            }
+            if (hIcon == IntPtr.Zero) {
+                //Fetch icon from window class
+                hIcon = (IntPtr)WindowMethods.GetClassLong(_handle, WindowMethods.ClassLong.IconSmall);
+            }
+            if (hIcon == IntPtr.Zero)
+                return null;
 
-                    if (MessagingMethods.SendMessageTimeout(_handle, WM.GETICON, new IntPtr(2), new IntPtr(0),
-                        MessagingMethods.SendMessageTimeoutFlags.AbortIfHung | MessagingMethods.SendMessageTimeoutFlags.Block, 500, out hIcon) == IntPtr.Zero) {
-                        hIcon = IntPtr.Zero;
-                    }
-
-					if (hIcon == IntPtr.Zero) {
-						//Fetch icon from window class
-                        hIcon = (IntPtr)WindowMethods.GetClassLong(_handle, WindowMethods.ClassLong.IconSmall);
-					}
-
-					//The handle belongs to the window: keep a private copy that stays valid after it changes or closes
-					if (hIcon != IntPtr.Zero) {
-						try {
-							using var borrowed = Icon.FromHandle(hIcon);
-							_icon = (Icon)borrowed.Clone();
-						}
-						catch (Exception) {
-							_icon = null;
-						}
-					}
-				}
-
-				_iconFetched = true;
-
-				return _icon;
-			}
-		}
+            try {
+                //The handle belongs to the window: ToBitmap copies the pixels, Icon.FromHandle does not take ownership
+                using var borrowed = Icon.FromHandle(hIcon);
+                return borrowed.ToBitmap();
+            }
+            catch (Exception) {
+                return null;
+            }
+        }
 
         string _class = null;
 

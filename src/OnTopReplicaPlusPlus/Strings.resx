@@ -340,4 +340,10 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="TvModeScreen" xml:space="preserve">
     <value>Screen</value>
   </data>
+  <data name="SetupSearch" xml:space="preserve">
+    <value>Search windows</value>
+  </data>
+  <data name="SetupNoMatches" xml:space="preserve">
+    <value>No windows match your search</value>
+  </data>
 </root>

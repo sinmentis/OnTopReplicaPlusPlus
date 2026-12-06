@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using OnTopReplica.AntiBrowserOcclusion;
 using OnTopReplica.Native;
@@ -102,6 +103,10 @@ namespace OnTopReplica.TvMode {
         bool _pipChosen;
         Size _setupSize;
         HashSet<IntPtr> _lastWindows = new HashSet<IntPtr>();
+        readonly List<WindowEntry> _allWindows = new List<WindowEntry>();
+        readonly Dictionary<IntPtr, Bitmap> _iconCache = new Dictionary<IntPtr, Bitmap>();
+        readonly Dictionary<uint, string> _sourceCache = new Dictionary<uint, string>();
+        readonly Timer _listRefreshTimer;
 
         public RemoteForm() {
             SuspendLayout();
@@ -176,6 +181,13 @@ namespace OnTopReplica.TvMode {
                 Dock = DockStyle.Fill,
                 MinimumSize = new Size(0, 140),
                 Margin = new Padding(0, 0, 0, 18)
+            };
+            _windowsFrame.SearchChanged += (s, e) => ApplyWindowFilter();
+            _listRefreshTimer = new Timer { Interval = 400 };
+            _listRefreshTimer.Tick += (s, e) => {
+                _listRefreshTimer.Stop();
+                if (Visible && !IsActive)
+                    LoadWindows();
             };
 
             //Step 2: where to show it
@@ -399,6 +411,8 @@ namespace OnTopReplica.TvMode {
                 int code = (int)m.WParam.ToInt64();
                 if (code == HookMethods.HSHELL_WINDOWACTIVATED || code == HookMethods.HSHELL_RUDEAPPACTIVATED)
                     GroupWindowActivated(m.LParam);
+                else if (code == HookMethods.HSHELL_WINDOWCREATED || code == HookMethods.HSHELL_WINDOWDESTROYED || code == HookMethods.HSHELL_REDRAW)
+                    ScheduleWindowListRefresh();
             }
             base.WndProc(ref m);
         }
@@ -467,10 +481,21 @@ namespace OnTopReplica.TvMode {
             ReloadLists();
         }
 
+        protected override void OnActivated(EventArgs e) {
+            base.OnActivated(e);
+            //Coming back to the app: the open windows may have changed meanwhile
+            ScheduleWindowListRefresh();
+        }
+
         protected override void OnKeyDown(KeyEventArgs e) {
             if (e.KeyCode == Keys.Escape && _thumb.DrawMouseRegions) {
                 EndRegionSelection();
                 e.Handled = true;
+                return;
+            }
+            if (e.KeyData == (Keys.Control | Keys.F) && _setup.Visible) {
+                _windowsFrame.FocusSearch();
+                e.Handled = e.SuppressKeyPress = true;
                 return;
             }
             base.OnKeyDown(e);
@@ -495,7 +520,10 @@ namespace OnTopReplica.TvMode {
                 _session?.Dispose();
                 _pipTimer.Dispose();
                 _moreMenu.Dispose();
-                DisposeWindowEntries();
+                _listRefreshTimer.Dispose();
+                foreach (var icon in _iconCache.Values)
+                    icon?.Dispose();
+                _iconCache.Clear();
             }
             base.Dispose(disposing);
         }
@@ -613,7 +641,8 @@ namespace OnTopReplica.TvMode {
             _setupMore.Tip = Strings.SetupMore;
             _more.Tip = Strings.SetupMore;
             _windowLabel.Text = Strings.SetupPickWindow;
-            _windowsFrame.EmptyText = Strings.TvModeNoWindows;
+            _windowsFrame.EmptyText = _allWindows.Count == 0 ? Strings.TvModeNoWindows : Strings.SetupNoMatches;
+            _windowsFrame.SearchPlaceholder = Strings.SetupSearch;
             _refresh.Tip = Strings.TvModeRefresh;
             _targetLabel.Text = Strings.SetupPickTarget;
             _tvCard.Text = Strings.TargetTvTitle;
@@ -659,37 +688,73 @@ namespace OnTopReplica.TvMode {
             ApplyTarget();
         }
 
+        /// <summary>
+        /// Re-lists the windows. Enumeration is quick; icons and program names (which need to talk to
+        /// other processes) come from caches or are loaded in the background and painted in when ready.
+        /// </summary>
         private void LoadWindows() {
+            _listRefreshTimer.Stop();
             var selected = _windows.SelectedIndices.Count > 0
                 ? new HashSet<IntPtr>(SelectedWindows.Select(w => w.Handle))
                 : _lastWindows;
-            int ownPid = Process.GetCurrentProcess().Id;
+            int ownPid = Environment.ProcessId;
 
             var seeker = new TaskWindowSeeker { OwnerHandle = Handle, SkipNotVisibleWindows = true };
             seeker.Refresh();
 
-            var sources = new Dictionary<uint, string>();
-            _windows.BeginUpdate();
-            DisposeWindowEntries();
-            _windows.Items.Clear();
+            _allWindows.Clear();
+            var alive = new HashSet<IntPtr>();
+            var pids = new HashSet<uint>();
+            var pending = new List<WindowEntry>();
             foreach (var window in seeker.Windows) {
                 uint pid = (uint)TvModeMethods.GetWindowProcessId(window.Handle);
                 if (pid == ownPid)
                     continue;
 
-                var entry = new WindowEntry { Window = window, Source = SourceName(pid, sources) };
-                try {
-                    entry.Icon = window.Icon?.ToBitmap();
-                }
-                catch (Exception) {
-                }
+                var entry = new WindowEntry { Window = window, Pid = pid };
+                bool hasIcon = _iconCache.TryGetValue(window.Handle, out entry.Icon);
+                bool hasSource = _sourceCache.TryGetValue(pid, out entry.Source);
+                if (!hasIcon || !hasSource)
+                    pending.Add(entry);
+                _allWindows.Add(entry);
+                alive.Add(window.Handle);
+                pids.Add(pid);
+            }
 
+            //Forget closed windows and exited processes
+            foreach (var gone in _iconCache.Keys.Where(h => !alive.Contains(h)).ToList()) {
+                _iconCache[gone]?.Dispose();
+                _iconCache.Remove(gone);
+            }
+            foreach (var gone in _sourceCache.Keys.Where(p => !pids.Contains(p)).ToList())
+                _sourceCache.Remove(gone);
+
+            ApplyWindowFilter(selected, true);
+            if (pending.Count > 0)
+                LoadWindowDetailsAsync(pending);
+        }
+
+        /// <summary>Fills the list with the windows matching the search, keeping the selection and scroll position.</summary>
+        private void ApplyWindowFilter(ICollection<IntPtr> selected = null, bool keepScroll = false) {
+            selected ??= new HashSet<IntPtr>(SelectedWindows.Select(w => w.Handle));
+            var query = _windowsFrame.SearchText;
+            int top = _windows.TopIndex;
+
+            _windows.BeginUpdate();
+            _windows.Items.Clear();
+            foreach (var entry in _allWindows) {
+                if (!entry.Matches(query))
+                    continue;
                 int index = _windows.Items.Add(entry);
-                if (selected.Contains(window.Handle) && (_windows.SelectionMode != SelectionMode.One || _windows.SelectedIndices.Count == 0))
+                if (selected.Contains(entry.Window.Handle) && (_windows.SelectionMode != SelectionMode.One || _windows.SelectedIndices.Count == 0))
                     _windows.SetSelected(index, true);
             }
+            if (keepScroll && _windows.Items.Count > 0)
+                _windows.TopIndex = Math.Min(top, _windows.Items.Count - 1);
             _windows.EndUpdate();
-            _windowsFrame.UpdateEmptyState();
+
+            _windowsFrame.EmptyText = _allWindows.Count == 0 ? Strings.TvModeNoWindows : Strings.SetupNoMatches;
+            _windowsFrame.UpdateEmptyState(_allWindows.Count > 0);
 
             if (_windows.SelectedIndices.Count > 0) {
                 int first = _windows.SelectedIndices[0];
@@ -700,13 +765,52 @@ namespace OnTopReplica.TvMode {
             UpdateSetupState();
         }
 
-        /// <summary>Friendly name of the program owning a window (e.g. "Google Chrome"), cached per process.</summary>
-        private static string SourceName(uint pid, Dictionary<uint, string> cache) {
-            if (cache.TryGetValue(pid, out var name))
-                return name;
+        private async void LoadWindowDetailsAsync(List<WindowEntry> entries) {
+            var work = entries.Select(e => (e.Window, e.Pid, NeedIcon: e.Icon == null && !_iconCache.ContainsKey(e.Window.Handle),
+                NeedSource: !_sourceCache.ContainsKey(e.Pid))).ToList();
+
+            var results = await Task.Run(() => {
+                var names = new Dictionary<uint, string>();
+                var icons = new List<(IntPtr Handle, Bitmap Icon)>();
+                foreach (var item in work) {
+                    if (item.NeedIcon)
+                        icons.Add((item.Window.Handle, item.Window.CreateIconBitmap()));
+                    if (item.NeedSource && !names.ContainsKey(item.Pid))
+                        names[item.Pid] = SourceName(item.Pid);
+                }
+                return (icons, names);
+            });
+
+            //Keep only what still belongs to a listed window (the list may have been refreshed meanwhile)
+            var listed = new HashSet<IntPtr>(_allWindows.Select(e => e.Window.Handle));
+            foreach (var (handle, icon) in results.icons) {
+                if (IsDisposed || !listed.Contains(handle) || _iconCache.ContainsKey(handle))
+                    icon?.Dispose();
+                else
+                    _iconCache[handle] = icon;
+            }
+            if (IsDisposed)
+                return;
+            foreach (var pair in results.names)
+                _sourceCache[pair.Key] = pair.Value;
+
+            foreach (var entry in _allWindows) {
+                if (entry.Icon == null)
+                    _iconCache.TryGetValue(entry.Window.Handle, out entry.Icon);
+                if (entry.Source == null)
+                    _sourceCache.TryGetValue(entry.Pid, out entry.Source);
+            }
+            if (_windowsFrame.SearchText.Length > 0)
+                ApplyWindowFilter();
+            else
+                _windows.Invalidate();
+        }
+
+        /// <summary>Friendly name of the program owning a window (e.g. "Google Chrome").</summary>
+        private static string SourceName(uint pid) {
             try {
                 using (var process = Process.GetProcessById((int)pid)) {
-                    name = process.ProcessName;
+                    var name = process.ProcessName;
                     try {
                         var description = process.MainModule?.FileVersionInfo.FileDescription;
                         if (!string.IsNullOrWhiteSpace(description))
@@ -715,18 +819,20 @@ namespace OnTopReplica.TvMode {
                     catch (Exception) {
                         //Elevated or protected processes: keep the process name
                     }
+                    return name;
                 }
             }
             catch (Exception) {
-                name = null;
+                return null;
             }
-            cache[pid] = name;
-            return name;
         }
 
-        private void DisposeWindowEntries() {
-            foreach (var entry in _windows.Items.OfType<WindowEntry>())
-                entry.Dispose();
+        /// <summary>Re-lists the windows shortly after windows open or close, while the setup view is on screen.</summary>
+        private void ScheduleWindowListRefresh() {
+            if (!Visible || IsActive || WindowState == FormWindowState.Minimized)
+                return;
+            _listRefreshTimer.Stop();
+            _listRefreshTimer.Start();
         }
 
         private List<WindowHandle> SelectedWindows {

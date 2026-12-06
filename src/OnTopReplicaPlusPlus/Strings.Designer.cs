@@ -706,5 +706,23 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("TvModeScreen", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search windows.
+        /// </summary>
+        internal static string SetupSearch {
+            get {
+                return ResourceManager.GetString("SetupSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No windows match your search.
+        /// </summary>
+        internal static string SetupNoMatches {
+            get {
+                return ResourceManager.GetString("SetupNoMatches", resourceCulture);
+            }
+        }
     }
 }
