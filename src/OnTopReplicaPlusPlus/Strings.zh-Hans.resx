@@ -591,8 +591,8 @@ To return to normal mode anytime, activate OnTopReplica by clicking on the task 
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>语言：</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>需要重启本程序</value>
+  <data name="SettingsLanguageImmediate" xml:space="preserve">
+    <value>更改会立即生效。</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>设置</value>

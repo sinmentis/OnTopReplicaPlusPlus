@@ -61,6 +61,13 @@ namespace OnTopReplica {
             _labelGlass.ForeColor = color;
         }
 
+        /// <summary>
+        /// Re-applies the placeholder hint text after the interface language changed.
+        /// </summary>
+        public void Localize() {
+            _labelGlass.Text = Strings.RightClick;
+        }
+
         #region Properties and settings
 
         ThumbnailRegion _currentRegion;

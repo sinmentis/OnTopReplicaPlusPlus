@@ -134,7 +134,7 @@ namespace OnTopReplica.SidePanels {
 
         private void LocalizePanel() {
             groupLanguage.Text = Strings.SettingsLanguageTitle;
-            lblLanguage.Text = Strings.SettingsRestartRequired;
+            lblLanguage.Text = Strings.SettingsLanguageImmediate;
 
             groupHotkeys.Text = Strings.SettingsHotKeyTitle;
             lblHotKeyShowHide.Text = Strings.SettingsHotKeyShowHide;
@@ -145,6 +145,25 @@ namespace OnTopReplica.SidePanels {
             label1.Text = Strings.SettingsHotKeyDescription;
 
             btnClose.Text = Strings.MenuClose;
+
+            if (_lblDescription != null)
+                _lblDescription.Text = Strings.SettingsHotKeyDescription;
+            if (_groupTheme != null) {
+                _groupTheme.Text = Strings.SettingsThemeTitle;
+
+                _themeLoading = true;
+                int selected = _comboTheme.SelectedIndex;
+                _comboTheme.Items[0] = Strings.SettingsThemeSystem;
+                _comboTheme.Items[1] = Strings.SettingsThemeLight;
+                _comboTheme.Items[2] = Strings.SettingsThemeDark;
+                _comboTheme.SelectedIndex = selected;
+                _themeLoading = false;
+            }
+        }
+
+        public override void OnLanguageChanged() {
+            base.OnLanguageChanged();
+            LocalizePanel();
         }
 
         public override void OnFirstShown(MainForm form) {
@@ -263,7 +282,9 @@ namespace OnTopReplica.SidePanels {
             if (item == null)
                 return;
 
-            Settings.Default.Language = item.Tag as CultureInfo;
+            var culture = item.Tag as CultureInfo;
+            Settings.Default.Language = culture;
+            Localization.Apply(culture);
         }
 
         #endregion

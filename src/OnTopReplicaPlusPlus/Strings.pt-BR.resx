@@ -613,9 +613,6 @@ Você pode ativar 'click-trough' mais tarde</value>
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>Idioma:</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>Requer que o OnTopReplica seja reiniciado.</value>
-  </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Configurações</value>
   </data>

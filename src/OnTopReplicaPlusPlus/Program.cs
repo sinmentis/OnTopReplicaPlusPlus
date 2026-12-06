@@ -15,8 +15,6 @@ namespace OnTopReplica {
 
         public static UpdateManager Update { get; private set; }
 
-        static MainForm _mainForm;
-
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -63,70 +61,68 @@ namespace OnTopReplica {
                 return;
             
             //Load language
-            Thread.CurrentThread.CurrentUICulture = Settings.Default.Language;
+            Localization.Initialize(Settings.Default.Language);
 
-            //Undo TV mode audio routing left behind by a session that did not exit cleanly
+            //Undo TV mode state left behind by a session that did not exit cleanly
+            TvMode.CursorHider.RestoreIfLeftHidden();
             TvMode.AudioRouter.RestorePending();
+            Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
-            //Show form
-            using (_mainForm = new MainForm(options)) {
-                Application.Idle += _handlerIdleUpdater;
+            //Runs from the tray: the TV remote is the main surface, the classic clone window opens
+            //on demand (or right away when started with command line options)
+            using (var app = new TvMode.TrayApp(options, args.Length > 0, CreateMainForm)) {
+                Update = new UpdateManager(app.UpdateHost);
+                Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
+                //Automatic update checking is disabled in this fork: updates are obtained
+                //manually from the GitHub releases page (see the About panel's button).
 
                 Log.Write("Entering application loop");
-
-                //Enter GUI loop
-                Application.Run(_mainForm);
-
-                //Re-enable chrome to store correct position (position is stored always WITH chrome: when restoring fails, the position stays ok)
-                Settings.Default.RestoreLastShowChrome = _mainForm.IsChromeVisible;
-                if (!_mainForm.IsChromeVisible)
-                    _mainForm.IsChromeVisible = true;
-
-                //Persist settings
-                Log.Write("Last position before shutdown: {0}, size: {1}", _mainForm.Location, _mainForm.Size);
-                Settings.Default.RestoreLastPosition = _mainForm.Location;
-                Settings.Default.RestoreLastSize = _mainForm.ClientSize;
-
-                //Persist the current opacity so it is restored on the next launch
-                Settings.Default.Opacity = (byte)Math.Round(_mainForm.Opacity * 255.0);
-
-                //Store last thumbnail, if any
-                if (_mainForm.ThumbnailPanel.IsShowingThumbnail && _mainForm.CurrentThumbnailWindowHandle != null) {
-                    Settings.Default.RestoreLastWindowTitle = _mainForm.CurrentThumbnailWindowHandle.Title;
-                    Settings.Default.RestoreLastWindowHwnd = _mainForm.CurrentThumbnailWindowHandle.Handle.ToInt64();
-                    Settings.Default.RestoreLastWindowClass = _mainForm.CurrentThumbnailWindowHandle.Class;
-                }
-                else {
-                    Settings.Default.RestoreLastWindowTitle = string.Empty;
-                    Settings.Default.RestoreLastWindowHwnd = 0;
-                    Settings.Default.RestoreLastWindowClass = string.Empty;
-                }
-
-                //Store the last selected region (crop), if any, so it can be re-applied next time.
-                Settings.Default.RestoreLastRegion = _mainForm.SelectedThumbnailRegion;
-                Log.Write("Persisting last region: {0}", (object)_mainForm.SelectedThumbnailRegion ?? "(none)");
-
-                Log.Write("Persisting settings");
-                Settings.Default.Save();
+                Application.Run(app);
             }
+
+            Log.Write("Persisting settings");
+            Settings.Default.Save();
 
             Log.Write("Shutting down OnTopReplica");
         }
 
-        private static EventHandler _handlerIdleUpdater = new EventHandler(Application_Idle);
+        static MainForm CreateMainForm(Options options) {
+            return new MainForm(options ?? StartupOptions.Factory.CreateOptions(new string[0]));
+        }
 
         /// <summary>
-        /// Callback detecting application idle time.
+        /// Stores the classic clone window's state so it is restored next time it opens.
         /// </summary>
-        static void Application_Idle(object sender, EventArgs e) {
-            Application.Idle -= _handlerIdleUpdater;
+        public static void PersistMainFormState(MainForm form) {
+            //Re-enable chrome to store correct position (position is stored always WITH chrome: when restoring fails, the position stays ok)
+            Settings.Default.RestoreLastShowChrome = form.IsChromeVisible;
+            if (!form.IsChromeVisible)
+                form.IsChromeVisible = true;
 
-            Update = new UpdateManager(_mainForm);
-            Update.UpdateCheckCompleted += new EventHandler<UpdateCheckCompletedEventArgs>(UpdateManager_CheckCompleted);
+            Log.Write("Last position before closing: {0}, size: {1}", form.Location, form.Size);
+            Settings.Default.RestoreLastPosition = form.Location;
+            Settings.Default.RestoreLastSize = form.ClientSize;
 
-            //Automatic update checking is disabled in this fork: updates are obtained
-            //manually from the GitHub releases page (see the About panel's button).
-            //Update.CheckForUpdate();
+            //Persist the current opacity so it is restored on the next launch
+            Settings.Default.Opacity = (byte)Math.Round(form.Opacity * 255.0);
+
+            //Store last thumbnail, if any
+            if (form.ThumbnailPanel.IsShowingThumbnail && form.CurrentThumbnailWindowHandle != null) {
+                Settings.Default.RestoreLastWindowTitle = form.CurrentThumbnailWindowHandle.Title;
+                Settings.Default.RestoreLastWindowHwnd = form.CurrentThumbnailWindowHandle.Handle.ToInt64();
+                Settings.Default.RestoreLastWindowClass = form.CurrentThumbnailWindowHandle.Class;
+            }
+            else {
+                Settings.Default.RestoreLastWindowTitle = string.Empty;
+                Settings.Default.RestoreLastWindowHwnd = 0;
+                Settings.Default.RestoreLastWindowClass = string.Empty;
+            }
+
+            //Store the last selected region (crop), if any, so it can be re-applied next time.
+            Settings.Default.RestoreLastRegion = form.SelectedThumbnailRegion;
+            Log.Write("Persisting last region: {0}", (object)form.SelectedThumbnailRegion ?? "(none)");
+
+            Settings.Default.Save();
         }
 
         /// <summary>
@@ -146,6 +142,14 @@ namespace OnTopReplica {
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e) {
+            //Never leave the user without a cursor or with the cursor clipped
+            try {
+                TvMode.CursorHider.Show();
+                Native.TvModeMethods.ReleaseCursorClip();
+            }
+            catch (Exception) {
+            }
+
             Log.WriteException("Unhandled exception", e.ExceptionObject as Exception);
 
             string path = AppPaths.GenerateCrashDumpPath();

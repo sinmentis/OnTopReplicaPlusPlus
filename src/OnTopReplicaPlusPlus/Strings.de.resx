@@ -596,9 +596,6 @@ Durchklicken kann später aktiviert werden</value>
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>Sprache:</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>Benötigt einen Neustart.</value>
-  </data>
   <data name="UpdateDownloadingInstruction" xml:space="preserve">
     <value>Herunterladen...</value>
   </data>

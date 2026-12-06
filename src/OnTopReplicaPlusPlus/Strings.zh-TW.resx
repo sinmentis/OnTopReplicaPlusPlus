@@ -246,8 +246,8 @@
   <data name="MenuRestoreLast" xml:space="preserve">
     <value>還原成最後一個監視的視窗</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>需要重新啟動。</value>
+  <data name="SettingsLanguageImmediate" xml:space="preserve">
+    <value>變更會立即生效。</value>
   </data>
   <data name="AboutCreditsSourcesContent" xml:space="preserve">
     <value>查看全部 Credits</value>
@@ -638,5 +638,86 @@ OnTopReplica 會在下次啟動的時候提醒你。</value>
   </data>
   <data name="RegionsY" xml:space="preserve">
     <value>Y</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>OnTopReplicaPlusPlus – 投到電視</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>開啟電視遙控器</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>停止投放</value>
+  </data>
+  <data name="TrayClassic" xml:space="preserve">
+    <value>經典副本視窗</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="TvModeTitle" xml:space="preserve">
+    <value>投到電視</value>
+  </data>
+  <data name="TvModeWindow" xml:space="preserve">
+    <value>視窗</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>沒有可投放的視窗。</value>
+  </data>
+  <data name="TvModeDisplay" xml:space="preserve">
+    <value>電視螢幕</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>顯示器</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>主螢幕</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>電視聲音輸出</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>不變更聲音輸出</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>投到電視</value>
+  </data>
+  <data name="TvModeStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>置頂</value>
+  </data>
+  <data name="TvModeMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>電視上：{0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>所選視窗會去除邊框鋪滿電視，聲音也從電視播放。聲音按程式切換：同一瀏覽器的所有視窗都會一起切到電視。</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>把滑鼠移進畫面即可操作電視：正常點擊、捲動和打字。移出畫面即回到本螢幕。電視上不會出現滑鼠指標。</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>只找到一個顯示器：請先把電視連接為延伸螢幕。</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>請先選擇要投放的視窗。</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>無法切換聲音輸出：</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>此 Windows 版本不支援按程式切換聲音輸出，聲音將保持在預設裝置。</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>無法把視窗投到電視：</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>已停止：視窗已關閉或電視已中斷連線。</value>
   </data>
 </root>

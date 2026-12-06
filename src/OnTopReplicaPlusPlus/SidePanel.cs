@@ -56,6 +56,12 @@ namespace OnTopReplica {
         }
 
         /// <summary>
+        /// Is called after the interface language changed, to re-apply the panel's strings.
+        /// </summary>
+        public virtual void OnLanguageChanged() {
+        }
+
+        /// <summary>
         /// Gets the side panel's title.
         /// </summary>
         public virtual string Title {

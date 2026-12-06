@@ -22,6 +22,15 @@ namespace OnTopReplica {
             RequestClosingHandler = new EventHandler(Panel_RequestClosing);
 
             Theming.ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
+            Localization.LanguageChanged += Localization_LanguageChanged;
+        }
+
+        private void Localization_LanguageChanged(object sender, EventArgs e) {
+            if (CurrentSidePanel == null)
+                return;
+
+            CurrentSidePanel.OnLanguageChanged();
+            this.Text = CurrentSidePanel.Title;
         }
 
         private void ThemeManager_ThemeChanged(object sender, EventArgs e) {
@@ -45,6 +54,7 @@ namespace OnTopReplica {
             base.OnClosing(e);
 
             Theming.ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
+            Localization.LanguageChanged -= Localization_LanguageChanged;
 
             //Ensure side panel closing code is run
             FreeSidePanel();

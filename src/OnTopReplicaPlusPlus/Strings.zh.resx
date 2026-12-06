@@ -585,8 +585,8 @@
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>语言：</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>需要重启。</value>
+  <data name="SettingsLanguageImmediate" xml:space="preserve">
+    <value>更改会立即生效。</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>设置</value>
@@ -661,5 +661,86 @@ OnTopReplica会关闭并应用更新。</value>
   </data>
   <data name="RegionsY" xml:space="preserve">
     <value>Y</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>OnTopReplicaPlusPlus – 投到电视</value>
+  </data>
+  <data name="TrayOpenRemote" xml:space="preserve">
+    <value>打开电视遥控器</value>
+  </data>
+  <data name="TrayStop" xml:space="preserve">
+    <value>停止投放</value>
+  </data>
+  <data name="TrayClassic" xml:space="preserve">
+    <value>经典副本窗口</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TvModeTitle" xml:space="preserve">
+    <value>投到电视</value>
+  </data>
+  <data name="TvModeWindow" xml:space="preserve">
+    <value>窗口</value>
+  </data>
+  <data name="TvModeRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="TvModeNoWindows" xml:space="preserve">
+    <value>没有可投放的窗口。</value>
+  </data>
+  <data name="TvModeDisplay" xml:space="preserve">
+    <value>电视屏幕</value>
+  </data>
+  <data name="TvModeDisplayItem" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="TvModeDisplayPrimary" xml:space="preserve">
+    <value>主屏</value>
+  </data>
+  <data name="TvModeAudioDevice" xml:space="preserve">
+    <value>电视声音输出</value>
+  </data>
+  <data name="TvModeAudioNone" xml:space="preserve">
+    <value>不改变声音输出</value>
+  </data>
+  <data name="TvModeStart" xml:space="preserve">
+    <value>投到电视</value>
+  </data>
+  <data name="TvModeStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TvModeOnTop" xml:space="preserve">
+    <value>置顶</value>
+  </data>
+  <data name="TvModeMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="TvModeCasting" xml:space="preserve">
+    <value>电视上：{0}</value>
+  </data>
+  <data name="TvModeHint" xml:space="preserve">
+    <value>所选窗口会去掉边框铺满电视，声音也从电视播放。声音按程序切换：同一浏览器的所有窗口都会一起切到电视。</value>
+  </data>
+  <data name="TvModeMirrorHint" xml:space="preserve">
+    <value>把鼠标移进画面即可操作电视：正常点击、滚动和打字。移出画面即回到本屏。电视上不会出现鼠标指针。</value>
+  </data>
+  <data name="TvModeErrorOneScreen" xml:space="preserve">
+    <value>只找到一块显示器：请先把电视连接为扩展屏幕。</value>
+  </data>
+  <data name="TvModeErrorNoWindow" xml:space="preserve">
+    <value>请先选择要投放的窗口。</value>
+  </data>
+  <data name="TvModeErrorAudio" xml:space="preserve">
+    <value>无法切换声音输出：</value>
+  </data>
+  <data name="TvModeErrorAudioUnavailable" xml:space="preserve">
+    <value>此 Windows 版本不支持按程序切换声音输出，声音将保持在默认设备。</value>
+  </data>
+  <data name="TvModeErrorStart" xml:space="preserve">
+    <value>无法把窗口投到电视：</value>
+  </data>
+  <data name="TvModeEnded" xml:space="preserve">
+    <value>已停止：窗口已关闭或电视已断开。</value>
   </data>
 </root>

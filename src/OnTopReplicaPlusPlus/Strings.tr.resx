@@ -593,9 +593,6 @@ direkt-tıklayı daha sonra etkinleştirebilirsiniz.</value>
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>Dil:</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>Yeniden başlatma gerektirir.</value>
-  </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Ayarlar</value>
   </data>

@@ -18,6 +18,11 @@ namespace OnTopReplica.SidePanels {
             buttonCancel.Text = Strings.GroupSwitchModeDisableButton;
         }
 
+        public override void OnLanguageChanged() {
+            base.OnLanguageChanged();
+            LocalizePanel();
+        }
+
         public override string Title {
             get {
                 return Strings.MenuGroupSwitch;

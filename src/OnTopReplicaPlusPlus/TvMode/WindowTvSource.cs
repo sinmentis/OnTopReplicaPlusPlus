@@ -76,12 +76,6 @@ namespace OnTopReplica.TvMode {
             TvModeMethods.SetWindowPlacement(hwnd, ref placement);
         }
 
-        public override void ShowPreview(MainForm form) {
-            //Re-clone even if already cloned: the source size changed, the aspect ratio must follow
-            var sameWindow = form.CurrentThumbnailWindowHandle != null && form.CurrentThumbnailWindowHandle.Handle == _window.Handle;
-            form.SetThumbnail(_window, sameWindow ? form.SelectedThumbnailRegion : null);
-        }
-
         public override IEnumerable<int> GetAudioProcessIds() {
             if (IsAlive && IsTvScreen(Screen.FromHandle(_window.Handle)))
                 yield return TvModeMethods.GetWindowProcessId(_window.Handle);

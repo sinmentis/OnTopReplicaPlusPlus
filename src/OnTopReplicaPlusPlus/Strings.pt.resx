@@ -591,9 +591,6 @@ You can enable click-through later</value>
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>Language:</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>Requires a restart.</value>
-  </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Settings</value>
   </data>

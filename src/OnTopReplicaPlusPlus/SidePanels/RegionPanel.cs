@@ -41,6 +41,11 @@ namespace OnTopReplica.SidePanels {
             this.ResumeLayout();
         }
 
+        public override void OnLanguageChanged() {
+            base.OnLanguageChanged();
+            Localize();
+        }
+
         /// <summary>
         /// Updates the labels for the region value selectors and the relative mode checkbox.
         /// </summary>

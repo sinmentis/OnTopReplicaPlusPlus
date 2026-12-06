@@ -9,7 +9,7 @@ namespace OnTopReplica.TvMode {
     /// </summary>
     enum TvSourceKind {
         /// <summary>A single window, made borderless and stretched over the TV display.
-        /// Previewed on the main screen with a DWM thumbnail.</summary>
+        /// Previewed by the remote's TV mirror.</summary>
         Window,
 
         /// <summary>The whole TV display (planned). The TV keeps being driven natively by
@@ -45,9 +45,6 @@ namespace OnTopReplica.TvMode {
 
         /// <summary>Undoes <see cref="PlaceOnTv"/>.</summary>
         public abstract void RestorePlacement();
-
-        /// <summary>Shows the live preview of the source on the main form.</summary>
-        public abstract void ShowPreview(MainForm form);
 
         /// <summary>
         /// Gets the processes whose audio must currently play on the TV

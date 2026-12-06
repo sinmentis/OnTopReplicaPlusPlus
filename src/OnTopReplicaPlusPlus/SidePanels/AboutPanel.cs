@@ -17,6 +17,11 @@ namespace OnTopReplica.SidePanels {
             labelVersion.Text = string.Format(Strings.AboutVersion, Application.ProductVersion);
         }
 
+        public override void OnLanguageChanged() {
+            base.OnLanguageChanged();
+            labelVersion.Text = string.Format(Strings.AboutVersion, Application.ProductVersion);
+        }
+
         public override string Title {
             get {
                 return Strings.AboutTitle;

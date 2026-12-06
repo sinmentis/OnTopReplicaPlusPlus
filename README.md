@@ -1,4 +1,4 @@
-# OnTopReplicaPlusPlus
+﻿# OnTopReplicaPlusPlus
 
 A real-time, always-on-top clone of any window you choose. For Windows 10 and 11 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
 
@@ -25,36 +25,45 @@ Pick any window and OnTopReplicaPlusPlus shows a live, always-on-top copy of it.
 - Full Brazilian Portuguese translation.
 
 ## TV mode (added in OnTopReplicaPlusPlus)
-Watch a window on a TV connected as an extended display while you keep working on your own screen.
+Watch a window on a TV connected as an extended display while you keep working on your own screen,
+and control it from your own screen without the TV ever showing your pointer.
 
-1. Clone the window you want on the TV (usually a browser playing a video).
-2. Open the menu and choose **Send to TV…**.
-3. Pick the TV display and, optionally, the TV's audio output (remembered per display).
-4. Click **Send to TV**. The window loses its borders and fills the whole TV; the clone on your screen
-   forwards clicks and mouse wheel to it; the mouse cannot move onto the TV; the application's sound
+OnTopReplicaPlusPlus starts in the notification area (system tray). Click its icon to open the
+**TV remote**:
+
+1. Pick the window to send (usually a browser playing a video), the TV display and, optionally, the
+   TV's sound output (remembered per display).
+2. Click **Send to TV**. The window loses its borders and fills the whole TV, and that program's sound
    plays only on the chosen output.
-5. Press **Esc** in the clone or choose **Exit TV mode** to restore the window, its audio and the mouse.
+3. The remote now shows a live picture of the whole TV. Move the mouse into the picture to control the
+   TV: click, double-click, scroll and type as usual (tabs, buttons and keyboard shortcuts all work).
+   Move it out of the picture to get your own screen back. No pointer is ever drawn on the TV, and the
+   real mouse cannot wander onto it.
+4. Click **Stop** (or *Stop sending to TV* in the tray menu) to restore the window, its sound and the
+   mouse. Closing the window or disconnecting the TV stops automatically.
+
+The classic always-on-top clone window is still available from the tray menu (*Classic clone window*)
+or by starting OnTopReplicaPlusPlus with command-line options. Changing the language in its settings
+applies immediately everywhere, without a restart.
 
 The TV shows the real window at the display's native resolution and refresh rate: Windows drives it
 directly, nothing is captured and re-sent, and OnTopReplicaPlusPlus never changes display modes.
 
 Limitations:
-- Audio is redirected per application (executable), not per window: every window of that browser plays
-  on the TV. Use a separate browser just for the TV. A program that has not produced sound yet is routed
+- Sound is switched per program (executable), not per window: every window of that browser plays on
+  the TV. Use a separate browser just for the TV. A program that has not produced sound yet is routed
   as soon as it does.
-- Audio routing relies on an undocumented Windows interface (the one behind *Settings > Sound > Volume
-  mixer*) and may stop working after a Windows update; TV mode then still works without audio routing.
-  Routings left behind by a crash are undone on the next start.
-- Only clicks and the mouse wheel are forwarded, not the keyboard.
-- DRM-protected video (Netflix etc.) may appear black in the clone; the TV itself is unaffected.
-- Windows running as administrator cannot be moved by a non-elevated OnTopReplicaPlusPlus.
+- Sound switching relies on an undocumented Windows interface (the one behind *Settings > Sound >
+  Volume mixer*) and may stop working after a Windows update; TV mode then still works without it.
+  Switches left behind by a crash are undone on the next start.
+- While you control the TV, the real pointer briefly moves onto the TV for each click; it is hidden
+  there, but pointers drawn by the page itself (custom CSS cursors) may still appear.
+- DRM-protected video (Netflix etc.) may appear black in the remote's picture; the TV itself is
+  unaffected.
+- Windows running as administrator cannot be moved or controlled by a non-elevated
+  OnTopReplicaPlusPlus.
 - Tip: in Windows 11, *Settings > Personalization > Taskbar > Taskbar behaviors > Show my taskbar on all
   displays* (off) keeps the taskbar off the TV.
-
-Planned: sending a whole display to the TV with a live preview. Window previews use DWM thumbnails
-(composited by Windows, practically free, in sync with the source); whole-display previews will need
-Windows.Graphics.Capture, which costs GPU time proportional to the display's resolution and refresh
-rate, adds 1-2 frames of latency, and shows protected content as black.
 
 ## Install
 Download the latest release from the [Releases page](https://github.com/sinmentis/OnTopReplicaPlusPlus/releases):

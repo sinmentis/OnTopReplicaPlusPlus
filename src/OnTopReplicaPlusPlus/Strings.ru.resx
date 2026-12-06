@@ -587,9 +587,6 @@
   <data name="SettingsLanguageTitle" xml:space="preserve">
     <value>Язык:</value>
   </data>
-  <data name="SettingsRestartRequired" xml:space="preserve">
-    <value>Требуется перезапуск.</value>
-  </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Настройки</value>
   </data>
