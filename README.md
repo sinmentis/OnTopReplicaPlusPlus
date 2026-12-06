@@ -82,12 +82,12 @@ Requires the .NET 10 SDK.
 dotnet build src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release
 ```
 
-Or open `src/OnTopReplicaPlusPlus.sln` in Visual Studio 2022 (17.14+) or later. To produce the files shipped in a release, run `dotnet publish src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release -r win-x64 --self-contained false -o publish`.
+Or open `src/OnTopReplicaPlusPlus.sln` in Visual Studio 2022 (17.14+) or later. To produce the files shipped in a release, run `dotnet publish src/OnTopReplicaPlusPlus/OnTopReplicaPlusPlus.csproj -c Release -o publish`: it produces one framework-dependent, ReadyToRun-precompiled `OnTopReplicaPlusPlus.exe` (translations included) next to LICENSE and CREDITS.
 
 Implementation notes: Win32 calls use source-generated `[LibraryImport]` P/Invoke; window, screen and
 audio-device changes are picked up through WinEvent hooks, `SystemEvents.DisplaySettingsChanged` and
 `IMMNotificationClient` instead of polling timers. Windows Forms does not support trimming or Native AOT,
-and ReadyToRun gave no measurable startup gain, so releases are plain framework-dependent builds.
+so releases are a single framework-dependent ReadyToRun exe that needs the .NET 10 Desktop Runtime.
 
 ## License
 Licensed under the [MS-RL](LICENSE), like OnTopReplica and OnTopReplicaPlus. Original work copyright Lorenz Cuno Klopfenstein; see LICENSE. Not affiliated with or endorsed by Lorenz Cuno Klopfenstein or K1tsune12.

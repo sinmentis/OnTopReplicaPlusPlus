@@ -20,6 +20,18 @@
     <NoWarn>$(NoWarn);NU1701;WFO1000</NoWarn>
   </PropertyGroup>
 
+  <!-- dotnet publish: one framework-dependent, ReadyToRun-precompiled exe (plus LICENSE/CREDITS).
+       Trimming and Native AOT are not supported by Windows Forms. -->
+  <PropertyGroup>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Windows-Forms-Aero" Version="3.0.1" />
   </ItemGroup>

@@ -26,8 +26,8 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Publish app (Release, framework-dependent, win-x64)
-        run: dotnet publish src\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.csproj -c Release -r win-x64 --self-contained false -p:DebugType=None -o publish
+      - name: Publish app (Release, framework-dependent single-file ReadyToRun exe, win-x64)
+        run: dotnet publish src\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.csproj -c Release -r win-x64 -p:DebugType=None -o publish
 
       - name: Build PostInstaller (Release)
         run: msbuild src\PostInstaller\PostInstaller.csproj /p:Configuration=Release /m
