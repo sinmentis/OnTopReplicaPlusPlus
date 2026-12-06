@@ -364,4 +364,58 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Kleines Fenster schließen</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Jetzt suchen</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Suche nach Updates…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Du bist auf dem neuesten Stand</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} ist die neueste Version.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} ist verfügbar</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Du hast {0}. WindowRelay wird beendet und neu gestartet; was du auf einem anderen Bildschirm zeigst, wird gestoppt.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Aktualisieren und neu starten</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Später</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Update wird heruntergeladen…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Update konnte nicht installiert werden</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Suche nach Updates fehlgeschlagen</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Downloadseite öffnen</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Neuerungen</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Zum Aktualisieren klicken.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Auf {0} aktualisieren</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Automatisch nach Updates suchen</value>
+  </data>
 </root>

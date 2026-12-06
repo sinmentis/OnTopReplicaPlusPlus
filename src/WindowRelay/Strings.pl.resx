@@ -363,4 +363,58 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Zamknij małe okno</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Sprawdź aktualizacje</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Sprawdź teraz</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Sprawdzanie aktualizacji…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Masz najnowszą wersję</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} to najnowsza wersja.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Dostępna jest wersja WindowRelay {0}</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Masz wersję {0}. WindowRelay zamknie się i uruchomi ponownie; to, co wyświetlasz na innym ekranie, zostanie zatrzymane.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Aktualizuj i uruchom ponownie</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Później</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Pobieranie aktualizacji…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Nie udało się zainstalować aktualizacji</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Nie udało się sprawdzić aktualizacji</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Otwórz stronę pobierania</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Co nowego</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Kliknij, aby zaktualizować.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Aktualizuj do {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Aktualizacje</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Automatycznie sprawdzaj aktualizacje</value>
+  </data>
 </root>

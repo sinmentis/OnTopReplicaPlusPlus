@@ -363,4 +363,58 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Zavřít malé okno</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Zkontrolovat aktualizace</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Zkontrolovat</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Hledání aktualizací…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Máte nejnovější verzi</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} je nejnovější verze.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Je k dispozici WindowRelay {0}</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Máte verzi {0}. WindowRelay se zavře a znovu spustí; to, co zobrazujete na jiné obrazovce, se zastaví.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Aktualizovat a restartovat</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Později</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Stahování aktualizace…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Aktualizaci se nepodařilo nainstalovat</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Aktualizace se nepodařilo zkontrolovat</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Otevřít stránku ke stažení</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Co je nového</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Klikněte pro aktualizaci.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Aktualizovat na {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Automaticky kontrolovat aktualizace</value>
+  </data>
 </root>

@@ -364,4 +364,58 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Chiudi finestra piccola</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Controlla aggiornamenti</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Controlla ora</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Ricerca aggiornamenti…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Hai la versione più recente</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} è la versione più recente.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} è disponibile</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Hai la {0}. WindowRelay si chiuderà e si riavvierà; ciò che stai mostrando su un altro schermo verrà interrotto.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Aggiorna e riavvia</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Download dell'aggiornamento…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Impossibile installare l'aggiornamento</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Impossibile controllare gli aggiornamenti</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Apri pagina di download</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Novità</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Fai clic per aggiornare.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Aggiorna a {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Aggiornamenti</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Controlla automaticamente gli aggiornamenti</value>
+  </data>
 </root>

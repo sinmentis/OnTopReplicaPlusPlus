@@ -136,6 +136,17 @@ namespace OnTopReplica.Properties {
             set { _data.HotKeyCloneCurrent = value; }
         }
 
+        public bool AutoCheckUpdates {
+            get { return _data.AutoCheckUpdates; }
+            set { _data.AutoCheckUpdates = value; }
+        }
+
+        /// <summary>When updates were last checked automatically (UTC).</summary>
+        public DateTime LastUpdateCheck {
+            get { return new DateTime(Math.Clamp(_data.LastUpdateCheckTicks, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks), DateTimeKind.Utc); }
+            set { _data.LastUpdateCheckTicks = value.ToUniversalTime().Ticks; }
+        }
+
         public string HotKeyShowHide {
             get { return _data.HotKeyShowHide; }
             set { _data.HotKeyShowHide = value; }
@@ -444,6 +455,8 @@ namespace OnTopReplica.Properties {
             RestoreLastRegionHeight = 0;
             Theme = "System";
             ShowTrayIcon = false;
+            AutoCheckUpdates = true;
+            LastUpdateCheckTicks = 0;
             SavedRegions = new List<SerializableRegion>();
             TvAudioDevices = new List<SerializableTvAudioDevice>();
             TvPendingAudioResets = new List<SerializableTvAudioReset>();
@@ -488,6 +501,8 @@ namespace OnTopReplica.Properties {
         [DataMember] public int RestoreLastRegionHeight;
         [DataMember] public string Theme;
         [DataMember] public bool ShowTrayIcon;
+        [DataMember] public bool AutoCheckUpdates;
+        [DataMember] public long LastUpdateCheckTicks;
         [DataMember] public List<SerializableRegion> SavedRegions;
         [DataMember] public List<SerializableTvAudioDevice> TvAudioDevices;
         [DataMember] public List<SerializableTvAudioReset> TvPendingAudioResets;

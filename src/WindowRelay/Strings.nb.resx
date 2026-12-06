@@ -363,4 +363,58 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Lukk lite vindu</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Se etter oppdateringer</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Se etter nå</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Ser etter oppdateringer…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Du har nyeste versjon</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} er nyeste versjon.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} er tilgjengelig</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Du har {0}. WindowRelay lukkes og starter på nytt; det du viser på en annen skjerm, stopper.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Oppdater og start på nytt</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Senere</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Laster ned oppdatering…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Kunne ikke installere oppdateringen</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Kunne ikke se etter oppdateringer</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Åpne nedlastingssiden</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Klikk for å oppdatere.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Oppdater til {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Oppdateringer</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Se etter oppdateringer automatisk</value>
+  </data>
 </root>

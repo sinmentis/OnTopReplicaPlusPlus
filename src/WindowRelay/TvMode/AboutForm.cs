@@ -48,7 +48,8 @@ namespace OnTopReplica.TvMode {
             _tagline = new Label { AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 0, 0, 14) };
 
             _projectLink = NewLink(AppStrings.ApplicationWebsite);
-            _updatesLink = NewLink(AppStrings.UpdateFeed);
+            _updatesLink = NewLink(null);
+            _updatesLink.LinkClicked += (s, e) => UpdateUi.Show(this);
             _licenseLink = NewLink(AppStrings.MsRlLicenseLink);
             _creditsLink = NewLink(null);
             _creditsLink.LinkClicked += (s, e) => {
@@ -150,7 +151,7 @@ namespace OnTopReplica.TvMode {
             _version.Text = string.Format(Strings.AboutVersion, Application.ProductVersion);
             _tagline.Text = Strings.AboutTagline;
             _projectLink.Text = Strings.AboutProjectPage;
-            _updatesLink.Text = Strings.AboutReleases;
+            _updatesLink.Text = Strings.UpdateCheck;
             _licenseLink.Text = Strings.AboutDividerLicense + ": " + Strings.AboutLicenseContent;
             _creditsLink.Text = Strings.AboutCreditsSourcesContent;
             _close.Text = Strings.MenuClose;

@@ -363,4 +363,58 @@ Programmet kræver Windows Vista Home Premium eller nyere.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Luk lille vindue</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Søg efter opdateringer</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Søg nu</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Søger efter opdateringer…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Du har den nyeste version</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} er den nyeste version.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} er tilgængelig</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Du har {0}. WindowRelay lukker og starter igen; det, du viser på en anden skærm, stopper.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Opdater og genstart</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Senere</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Henter opdatering…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Opdateringen kunne ikke installeres</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Kunne ikke søge efter opdateringer</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Åbn downloadsiden</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Nyheder</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Klik for at opdatere.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Opdater til {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Opdateringer</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Søg automatisk efter opdateringer</value>
+  </data>
 </root>

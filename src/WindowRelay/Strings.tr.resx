@@ -363,4 +363,58 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Küçük pencereyi kapat</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Şimdi denetle</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Güncellemeler denetleniyor…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>En son sürümü kullanıyorsunuz</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} en son sürüm.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} kullanıma sunuldu</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Kullandığınız sürüm: {0}. WindowRelay kapanıp yeniden başlayacak; başka bir ekranda gösterdiğiniz içerik duracak.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Güncelle ve yeniden başlat</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Güncelleme indiriliyor…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Güncelleme yüklenemedi</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Güncellemeler denetlenemedi</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>İndirme sayfasını aç</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Yenilikler</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Güncellemek için tıklayın.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>{0} sürümüne güncelle</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Güncellemeleri otomatik denetle</value>
+  </data>
 </root>

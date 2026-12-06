@@ -49,6 +49,9 @@ namespace OnTopReplica {
             //Load language
             Localization.Initialize(Settings.Default.Language);
 
+            //After an in-app update: wait for the old version to exit and remove its files
+            TvMode.Updater.FinishPendingUpdate(args);
+
             //One instance per session: a second launch just brings up the running window
             if (!TvMode.SingleInstance.TryClaim()) {
                 Log.Write("Already running: showing the existing window");

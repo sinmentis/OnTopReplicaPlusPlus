@@ -779,5 +779,167 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("PipClose", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check for updates.
+        /// </summary>
+        internal static string UpdateCheck {
+            get {
+                return ResourceManager.GetString("UpdateCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check now.
+        /// </summary>
+        internal static string UpdateCheckNow {
+            get {
+                return ResourceManager.GetString("UpdateCheckNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking for updates….
+        /// </summary>
+        internal static string UpdateChecking {
+            get {
+                return ResourceManager.GetString("UpdateChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You're up to date.
+        /// </summary>
+        internal static string UpdateUpToDate {
+            get {
+                return ResourceManager.GetString("UpdateUpToDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is the latest version..
+        /// </summary>
+        internal static string UpdateUpToDateDetail {
+            get {
+                return ResourceManager.GetString("UpdateUpToDateDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WindowRelay {0} is available.
+        /// </summary>
+        internal static string UpdateAvailable {
+            get {
+                return ResourceManager.GetString("UpdateAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have {0}. WindowRelay will close and restart; anything you're showing on another screen will stop..
+        /// </summary>
+        internal static string UpdateAvailableDetail {
+            get {
+                return ResourceManager.GetString("UpdateAvailableDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update and restart.
+        /// </summary>
+        internal static string UpdateNow {
+            get {
+                return ResourceManager.GetString("UpdateNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Later.
+        /// </summary>
+        internal static string UpdateLater {
+            get {
+                return ResourceManager.GetString("UpdateLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloading update….
+        /// </summary>
+        internal static string UpdateDownloading {
+            get {
+                return ResourceManager.GetString("UpdateDownloading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't install the update.
+        /// </summary>
+        internal static string UpdateFailed {
+            get {
+                return ResourceManager.GetString("UpdateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't check for updates.
+        /// </summary>
+        internal static string UpdateCheckFailed {
+            get {
+                return ResourceManager.GetString("UpdateCheckFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open download page.
+        /// </summary>
+        internal static string UpdateOpenPage {
+            get {
+                return ResourceManager.GetString("UpdateOpenPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What's new.
+        /// </summary>
+        internal static string UpdateReleaseNotes {
+            get {
+                return ResourceManager.GetString("UpdateReleaseNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to update..
+        /// </summary>
+        internal static string UpdateBalloon {
+            get {
+                return ResourceManager.GetString("UpdateBalloon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update to {0}.
+        /// </summary>
+        internal static string UpdateTrayItem {
+            get {
+                return ResourceManager.GetString("UpdateTrayItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updates.
+        /// </summary>
+        internal static string SettingsUpdatesTitle {
+            get {
+                return ResourceManager.GetString("SettingsUpdatesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check for updates automatically.
+        /// </summary>
+        internal static string SettingsAutoUpdate {
+            get {
+                return ResourceManager.GetString("SettingsAutoUpdate", resourceCulture);
+            }
+        }
     }
 }

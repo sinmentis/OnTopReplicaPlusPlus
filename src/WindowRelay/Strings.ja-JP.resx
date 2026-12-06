@@ -363,4 +363,58 @@
   <data name="PipClose" xml:space="preserve">
     <value>小さいウィンドウを閉じる</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>更新を確認</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>更新を確認しています…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>最新バージョンです</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} が最新バージョンです。</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} が利用可能です</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>現在のバージョンは {0} です。WindowRelay は終了して再起動します。別の画面に表示中の内容は停止します。</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>更新して再起動</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>更新をダウンロードしています…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>更新をインストールできませんでした</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>更新を確認できませんでした</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>ダウンロードページを開く</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>クリックして更新します。</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>{0} に更新</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>更新を自動的に確認</value>
+  </data>
 </root>

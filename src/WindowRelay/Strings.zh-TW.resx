@@ -362,4 +362,58 @@
   <data name="PipClose" xml:space="preserve">
     <value>關閉小窗</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>立即檢查</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>正在檢查更新…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>已是最新版本</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} 是最新版本。</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} 已發布</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>目前版本 {0}。更新時 WindowRelay 會關閉並重新啟動，正在投放到其他螢幕的內容會停止。</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>更新並重新啟動</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>稍後</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>正在下載更新…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>更新安裝失敗</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>無法檢查更新</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>開啟下載頁面</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>更新內容</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>按一下即可更新。</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>更新到 {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>自動檢查更新</value>
+  </data>
 </root>

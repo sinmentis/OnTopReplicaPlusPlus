@@ -364,4 +364,58 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Close small window</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>You're up to date</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} is the latest version.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} is available</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>You have {0}. WindowRelay will close and restart; anything you're showing on another screen will stop.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Update and restart</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Downloading update…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Couldn't install the update</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Couldn't check for updates</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Open download page</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Click to update.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Update to {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
 </root>

@@ -363,4 +363,58 @@
   <data name="PipClose" xml:space="preserve">
     <value>Закрыть маленькое окно</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Проверить сейчас</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Проверка обновлений…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>У вас последняя версия</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} — последняя версия.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Доступна WindowRelay {0}</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>У вас версия {0}. WindowRelay закроется и перезапустится; показ на другом экране будет остановлен.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Обновить и перезапустить</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Загрузка обновления…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Не удалось установить обновление</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Открыть страницу загрузки</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Нажмите, чтобы обновить.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Обновить до {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Автоматически проверять обновления</value>
+  </data>
 </root>

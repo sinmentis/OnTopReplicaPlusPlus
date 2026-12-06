@@ -364,4 +364,58 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="PipClose" xml:space="preserve">
     <value>Fechar janela pequena</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Procurar agora</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>A procurar atualizações…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Tem a versão mais recente</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} é a versão mais recente.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>O WindowRelay {0} está disponível</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Tem a {0}. O WindowRelay vai fechar e reiniciar; o que está a mostrar noutro ecrã vai parar.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Atualizar e reiniciar</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Mais tarde</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>A transferir a atualização…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Não foi possível instalar a atualização</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Não foi possível procurar atualizações</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Abrir página de transferência</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Clique para atualizar.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Atualizar para {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Atualizações</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Procurar atualizações automaticamente</value>
+  </data>
 </root>

@@ -18,6 +18,8 @@ It can also keep a small always-on-top copy of any window on your screen (pictur
 Get it from [Releases](https://github.com/sinmentis/WindowRelay/releases): the installer, or the
 portable zip (just unzip and run). Needs Windows 10/11 and the
 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+After that, the app checks for new versions itself and updates with one click
+(tray menu → Check for updates).
 
 ## How to use
 1. Connect the TV and choose *Extend* (Win + P).

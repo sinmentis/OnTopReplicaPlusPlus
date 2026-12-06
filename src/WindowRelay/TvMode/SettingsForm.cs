@@ -8,8 +8,8 @@ using OnTopReplica.Theming;
 namespace OnTopReplica.TvMode {
 
     /// <summary>
-    /// Settings: interface language, theme and the two global shortcuts. Language and theme
-    /// apply immediately; shortcuts are saved and re-registered when the form closes.
+    /// Settings: interface language, theme, the two global shortcuts and updates. Language, theme
+    /// and the update toggle apply immediately; shortcuts are saved and re-registered when the form closes.
     /// </summary>
     sealed class SettingsForm : Form {
 
@@ -49,6 +49,9 @@ namespace OnTopReplica.TvMode {
         readonly Label _pipKeyLabel;
         readonly HotKeyTextBox _pipKey;
         readonly Label _hotkeyHint;
+        readonly Label _updatesLabel;
+        readonly CheckBox _autoUpdate;
+        readonly Button _checkNow;
         readonly Button _close;
         bool _loading;
 
@@ -110,6 +113,19 @@ namespace OnTopReplica.TvMode {
             layout.Controls.Add(_pipKey, 1, row++);
             layout.Controls.Add(_hotkeyHint, 0, row);
             layout.SetColumnSpan(_hotkeyHint, 2);
+            row++;
+            _updatesLabel = new Label { AutoSize = true, Font = _hotkeysLabel.Font, Margin = new Padding(0, 6, 0, 4) };
+            layout.Controls.Add(_updatesLabel, 0, row);
+            layout.SetColumnSpan(_updatesLabel, 2);
+            row++;
+            _autoUpdate = new CheckBox { AutoSize = true, Checked = Settings.Default.AutoCheckUpdates, Margin = new Padding(0, 4, 12, 8), Anchor = AnchorStyles.Left };
+            _autoUpdate.CheckedChanged += (s, e) => Settings.Default.AutoCheckUpdates = _autoUpdate.Checked;
+            _checkNow = new Button { AutoSize = true, Margin = new Padding(0, 0, 0, 8), Anchor = AnchorStyles.Left };
+            _checkNow.Click += (s, e) => UpdateUi.Show(this);
+            var updateRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            updateRow.Controls.AddRange(new Control[] { _autoUpdate, _checkNow });
+            layout.Controls.Add(updateRow, 0, row);
+            layout.SetColumnSpan(updateRow, 2);
             row++;
             layout.Controls.Add(_close, 1, row);
             Controls.Add(layout);
@@ -182,6 +198,9 @@ namespace OnTopReplica.TvMode {
             _remoteKeyLabel.Text = Strings.SettingsHotKeyRemote;
             _pipKeyLabel.Text = Strings.SettingsHotKeyPip;
             _hotkeyHint.Text = Strings.SettingsHotKeyHint;
+            _updatesLabel.Text = Strings.SettingsUpdatesTitle;
+            _autoUpdate.Text = Strings.SettingsAutoUpdate;
+            _checkNow.Text = Strings.UpdateCheckNow;
             _close.Text = Strings.MenuClose;
 
             _loading = true;

@@ -258,4 +258,58 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="PipClose" xml:space="preserve">
     <value>Sulje pieni ikkuna</value>
   </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Tarkista päivitykset</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Tarkista nyt</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Tarkistetaan päivityksiä…</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Käytössäsi on uusin versio</value>
+  </data>
+  <data name="UpdateUpToDateDetail" xml:space="preserve">
+    <value>{0} on uusin versio.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>WindowRelay {0} on saatavilla</value>
+  </data>
+  <data name="UpdateAvailableDetail" xml:space="preserve">
+    <value>Käytössäsi on {0}. WindowRelay suljetaan ja käynnistetään uudelleen; toisella näytöllä näytettävä sisältö pysähtyy.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Päivitä ja käynnistä uudelleen</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Myöhemmin</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Ladataan päivitystä…</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Päivityksen asennus epäonnistui</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Päivitysten tarkistus epäonnistui</value>
+  </data>
+  <data name="UpdateOpenPage" xml:space="preserve">
+    <value>Avaa lataussivu</value>
+  </data>
+  <data name="UpdateReleaseNotes" xml:space="preserve">
+    <value>Uutta</value>
+  </data>
+  <data name="UpdateBalloon" xml:space="preserve">
+    <value>Päivitä napsauttamalla.</value>
+  </data>
+  <data name="UpdateTrayItem" xml:space="preserve">
+    <value>Päivitä versioon {0}</value>
+  </data>
+  <data name="SettingsUpdatesTitle" xml:space="preserve">
+    <value>Päivitykset</value>
+  </data>
+  <data name="SettingsAutoUpdate" xml:space="preserve">
+    <value>Tarkista päivitykset automaattisesti</value>
+  </data>
 </root>
