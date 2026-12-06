@@ -7,11 +7,11 @@ using System.Text;
 namespace OnTopReplica {
     public static class AppPaths {
 
-        const string AppDataFolder = "OnTopReplicaPlus";
+        const string AppDataFolder = "OnTopReplicaPlusPlus";
 
         public static void SetupPaths() {
             //Settings, logs and crash dumps all live together under
-            //%LOCALAPPDATA%\OnTopReplicaPlus (local, non-roaming, portable).
+            //%LOCALAPPDATA%\OnTopReplicaPlusPlus (local, non-roaming, portable).
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             var localAppDataApplicationPath = Path.Combine(localAppData, AppDataFolder);
 
@@ -26,7 +26,7 @@ namespace OnTopReplica {
         public static string GenerateCrashDumpPath() {
             var now = DateTime.Now;
 
-            string dump = string.Format("OnTopReplicaPlus-dump-{0}{1}{2}-{3}{4}.txt",
+            string dump = string.Format("OnTopReplicaPlusPlus-dump-{0}{1}{2}-{3}{4}.txt",
                 now.Year, now.Month, now.Day,
                 now.Hour, now.Minute);
 

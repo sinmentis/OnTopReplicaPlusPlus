@@ -148,9 +148,9 @@ namespace OnTopReplica {
 
             using (var s = new FileStream(path, FileMode.Create)) {
                 using (var sw = new StreamWriter(s)) {
-                    sw.WriteLine("OnTopReplicaPlus Dump file");
-                    sw.WriteLine("This file has been created because OnTopReplicaPlus crashed.");
-                    sw.WriteLine("Please report it at https://github.com/K1tsune12/OnTopReplicaPlus/issues to help fix the bug that caused the crash.");
+                    sw.WriteLine("OnTopReplicaPlusPlus Dump file");
+                    sw.WriteLine("This file has been created because OnTopReplicaPlusPlus crashed.");
+                    sw.WriteLine("Please report it at https://github.com/sinmentis/OnTopReplicaPlusPlus/issues to help fix the bug that caused the crash.");
                     sw.WriteLine();
 
                     sw.WriteLine("Last exception:");

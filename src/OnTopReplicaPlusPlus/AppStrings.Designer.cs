@@ -61,7 +61,7 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://github.com/K1tsune12/OnTopReplicaPlus.
+        ///   Looks up a localized string similar to https://github.com/sinmentis/OnTopReplicaPlusPlus.
         /// </summary>
         internal static string ApplicationWebsite {
             get {
@@ -79,7 +79,7 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://github.com/K1tsune12/OnTopReplicaPlus/commits.
+        ///   Looks up a localized string similar to https://github.com/sinmentis/OnTopReplicaPlusPlus/commits.
         /// </summary>
         internal static string LatestCommitsLink {
             get {
@@ -97,7 +97,7 @@ namespace OnTopReplica {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://github.com/K1tsune12/OnTopReplicaPlus/releases.
+        ///   Looks up a localized string similar to https://github.com/sinmentis/OnTopReplicaPlusPlus/releases.
         /// </summary>
         internal static string UpdateFeed {
             get {

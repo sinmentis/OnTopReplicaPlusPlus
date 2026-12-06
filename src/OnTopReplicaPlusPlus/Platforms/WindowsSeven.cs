@@ -11,7 +11,7 @@ namespace OnTopReplica.Platforms {
 
         public override void PreHandleFormInit() {
             //Set Application ID
-            WindowsSevenMethods.SetCurrentProcessExplicitAppUserModelID("OnTopReplicaPlus.MainForm");
+            WindowsSevenMethods.SetCurrentProcessExplicitAppUserModelID("OnTopReplicaPlusPlus.MainForm");
         }
 
         public override void PostHandleFormInit(MainForm form) {

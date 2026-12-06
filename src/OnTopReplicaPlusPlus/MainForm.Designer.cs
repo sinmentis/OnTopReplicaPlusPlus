@@ -600,7 +600,7 @@
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(44, 44);
             this.Name = "MainForm";
-            this.Text = "OnTopReplicaPlus";
+            this.Text = "OnTopReplicaPlusPlus";
             this.TopMost = true;
             this.menuContext.ResumeLayout(false);
             this.menuWindows.ResumeLayout(false);

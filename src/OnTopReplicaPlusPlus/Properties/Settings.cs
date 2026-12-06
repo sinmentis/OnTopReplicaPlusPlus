@@ -12,7 +12,7 @@ namespace OnTopReplica.Properties {
 
     /// <summary>
     /// Application settings, persisted as a human-readable JSON file under
-    /// <c>%LOCALAPPDATA%\OnTopReplicaPlus\settings.json</c>.
+    /// <c>%LOCALAPPDATA%\OnTopReplicaPlusPlus\settings.json</c>.
     /// </summary>
     /// <remarks>
     /// This is a drop-in replacement for the old auto-generated
@@ -24,7 +24,7 @@ namespace OnTopReplica.Properties {
     /// </remarks>
     sealed class Settings {
 
-        const string AppFolderName = "OnTopReplicaPlus";
+        const string AppFolderName = "OnTopReplicaPlusPlus";
         const string SettingsFileName = "settings.json";
 
         static readonly Settings _instance = new Settings();
@@ -216,7 +216,7 @@ namespace OnTopReplica.Properties {
         }
 
         /// <summary>
-        /// When true, OnTopReplicaPlus shows a notification-area (tray) icon and
+        /// When true, OnTopReplicaPlusPlus shows a notification-area (tray) icon and
         /// hides itself from the taskbar.
         /// </summary>
         public bool ShowTrayIcon {

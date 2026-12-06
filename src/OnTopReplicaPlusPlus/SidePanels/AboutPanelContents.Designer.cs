@@ -98,7 +98,7 @@
             this.lblUpdateDisclaimer.Name = "lblUpdateDisclaimer";
             this.lblUpdateDisclaimer.Size = new System.Drawing.Size(302, 44);
             this.lblUpdateDisclaimer.TabIndex = 27;
-            this.lblUpdateDisclaimer.Text = "OnTopReplicaPlus automatically checks for updates at every start up.";
+            this.lblUpdateDisclaimer.Text = "OnTopReplicaPlusPlus automatically checks for updates at every start up.";
             // 
             // labeledDivider2
             // 

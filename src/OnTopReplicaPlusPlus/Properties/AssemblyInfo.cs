@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("OnTopReplicaPlus")]
-[assembly: AssemblyDescription("Real-time, always on top thumbnail of a window of your choice. Fork of OnTopReplica by Lorenz Cuno Klopfenstein.")]
+[assembly: AssemblyTitle("OnTopReplicaPlusPlus")]
+[assembly: AssemblyDescription("Real-time, always on top thumbnail of a window of your choice. Derived from OnTopReplica by Lorenz Cuno Klopfenstein and OnTopReplicaPlus by K1tsune12.")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Lorenz Cuno Klopfenstein")]
-[assembly: AssemblyProduct("OnTopReplicaPlus")]
+[assembly: AssemblyProduct("OnTopReplicaPlusPlus")]
 [assembly: AssemblyCopyright("Copyright © Lorenz Cuno Klopfenstein 2010")]
 //[assembly: AssemblyCopyright("Copyright © Lorenz Cuno Klopfenstein 2007")]
 [assembly: AssemblyTrademark("")]

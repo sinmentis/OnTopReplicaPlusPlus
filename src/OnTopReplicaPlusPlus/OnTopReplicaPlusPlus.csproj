@@ -9,7 +9,7 @@
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>OnTopReplica</RootNamespace>
-    <AssemblyName>OnTopReplicaPlus</AssemblyName>
+    <AssemblyName>OnTopReplicaPlusPlus</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ApplicationIcon>new-flat-icon.ico</ApplicationIcon>
@@ -90,7 +90,7 @@
   <PropertyGroup />
   <PropertyGroup />
   <PropertyGroup>
-    <ApplicationManifest>OnTopReplicaPlus.exe.manifest</ApplicationManifest>
+    <ApplicationManifest>OnTopReplicaPlusPlus.exe.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -421,7 +421,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Strings.pt.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="OnTopReplicaPlus.exe.manifest" />
+    <None Include="OnTopReplicaPlusPlus.exe.manifest" />
     <None Include="packages.config" />
     <Compile Include="SidePanels\RegionPanel.cs">
       <SubType>UserControl</SubType>

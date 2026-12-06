@@ -4,7 +4,7 @@
 **/obj/*
 **/publish/*
 **/UpgradeLog*.htm
-Installer/OnTopReplicaPlus-Setup.exe
+Installer/OnTopReplicaPlusPlus-Setup.exe
 src/Installer/output/*
 *.user
 *.suo

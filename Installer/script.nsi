@@ -4,18 +4,18 @@
 !include "DotNet.nsh"
 
 # INIT
-Name "OnTopReplicaPlus"
-InstallDir "$LOCALAPPDATA\OnTopReplicaPlus"
-OutFile "OnTopReplicaPlus-Setup.exe"
+Name "OnTopReplicaPlusPlus"
+InstallDir "$LOCALAPPDATA\OnTopReplicaPlusPlus"
+OutFile "OnTopReplicaPlusPlus-Setup.exe"
 RequestExecutionLevel user
 
 # REFS
-!define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnTopReplicaPlus"
-!define START_LINK_DIR "$STARTMENU\Programs\OnTopReplicaPlus"
-!define START_LINK_RUN "$STARTMENU\Programs\OnTopReplicaPlus\OnTopReplicaPlus.lnk"
-!define START_LINK_UNINSTALLER "$STARTMENU\Programs\OnTopReplicaPlus\Uninstall OnTopReplicaPlus.lnk"
-!define UNINSTALLER_NAME "OnTopReplicaPlus-Uninstall.exe"
-!define WEBSITE_LINK "https://github.com/K1tsune12/OnTopReplicaPlus"
+!define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnTopReplicaPlusPlus"
+!define START_LINK_DIR "$STARTMENU\Programs\OnTopReplicaPlusPlus"
+!define START_LINK_RUN "$STARTMENU\Programs\OnTopReplicaPlusPlus\OnTopReplicaPlusPlus.lnk"
+!define START_LINK_UNINSTALLER "$STARTMENU\Programs\OnTopReplicaPlusPlus\Uninstall OnTopReplicaPlusPlus.lnk"
+!define UNINSTALLER_NAME "OnTopReplicaPlusPlus-Uninstall.exe"
+!define WEBSITE_LINK "https://github.com/sinmentis/OnTopReplicaPlusPlus"
 
 # GRAPHICS
 !define MUI_ICON "..\OriginalAssets\new-flat-icon.ico"
@@ -28,10 +28,10 @@ RequestExecutionLevel user
 #!define MUI_UNWELCOMEFINISHPAGE_BITMAP "banner.bmp"
 
 # TEXT AND SETTINGS
-!define MUI_PAGE_HEADER_TEXT "OnTopReplicaPlus"
+!define MUI_PAGE_HEADER_TEXT "OnTopReplicaPlusPlus"
 
-!define MUI_FINISHPAGE_RUN "$INSTDIR\OnTopReplicaPlus.exe"
-;!define MUI_FINISHPAGE_RUN_TEXT "Run OnTopReplicaPlus now."
+!define MUI_FINISHPAGE_RUN "$INSTDIR\OnTopReplicaPlusPlus.exe"
+;!define MUI_FINISHPAGE_RUN_TEXT "Run OnTopReplicaPlusPlus now."
 
 ;Do not skip to finish automatially
 !define MUI_FINISHPAGE_NOAUTOCLOSE
@@ -54,7 +54,7 @@ Function .onInit
   ${If} $R0 == 1
 	;noop
   ${Else}
-	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Microsoft .NET Framework 4.0 appears not to be installed.$\n$\nOnTopReplicaPlus requires .NET 4.0 to run: please install it before running the installer.$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
+	MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Microsoft .NET Framework 4.0 appears not to be installed.$\n$\nOnTopReplicaPlusPlus requires .NET 4.0 to run: please install it before running the installer.$\n$\nDo you wish to proceed anyway?" IDOK proceedAnyway
 		Abort ".NET 4.0 required to install"
 	proceedAnyway:
   ${EndIf}
@@ -63,8 +63,8 @@ FunctionEnd
 # CALLBACKS
 Function RegisterApplication
 	;Register uninstaller into Add/Remove panel (for local user only)
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "OnTopReplicaPlus"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\OnTopReplicaPlus.exe$\""
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayName" "OnTopReplicaPlusPlus"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$\"$INSTDIR\OnTopReplicaPlusPlus.exe$\""
 	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "Lorenz Cuno Klopfenstein"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "3.5"
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "EstimatedSize" 992 ;KB
@@ -75,16 +75,16 @@ Function RegisterApplication
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "NoModify" 1
 	WriteRegDWord HKCU "${REG_UNINSTALL}" "NoRepair" 1
 	WriteRegStr HKCU "${REG_UNINSTALL}" "UninstallString" "$\"$INSTDIR\${UNINSTALLER_NAME}$\""
-	WriteRegStr HKCU "${REG_UNINSTALL}" "Comments" "Uninstalls OnTopReplicaPlus."
+	WriteRegStr HKCU "${REG_UNINSTALL}" "Comments" "Uninstalls OnTopReplicaPlusPlus."
 
 	;Links
 	SetShellVarContext current
 	CreateDirectory "${START_LINK_DIR}"
-	CreateShortCut "${START_LINK_RUN}" "$INSTDIR\OnTopReplicaPlus.exe"
+	CreateShortCut "${START_LINK_RUN}" "$INSTDIR\OnTopReplicaPlusPlus.exe"
 	CreateShortCut "${START_LINK_UNINSTALLER}" "$INSTDIR\${UNINSTALLER_NAME}"
 
 	;Fix link with AppID
-	ExecWait '"$INSTDIR\PostInstaller.exe" "${START_LINK_RUN}" "OnTopReplicaPlus.MainForm"' $0
+	ExecWait '"$INSTDIR\PostInstaller.exe" "${START_LINK_RUN}" "OnTopReplicaPlusPlus.MainForm"' $0
 	DetailPrint "Post installation shortcut fix (returned $0)."
 FunctionEnd
 
@@ -98,7 +98,7 @@ Function un.DeregisterApplication
 FunctionEnd
 
 # INSTALL SECTIONS
-Section "!OnTopReplicaPlus" OnTopReplicaPlus
+Section "!OnTopReplicaPlusPlus" OnTopReplicaPlusPlus
 	SectionIn RO
 
 	SetOutPath $INSTDIR
@@ -108,13 +108,13 @@ Section "!OnTopReplicaPlus" OnTopReplicaPlus
 	Delete "$INSTDIR\VistaControls.dll"
 
 	;Main installation
-	File "..\src\OnTopReplicaPlus\bin\Release\OnTopReplicaPlus.exe"
-	File "..\src\OnTopReplicaPlus\bin\Release\OnTopReplicaPlus.exe.config"
-	File "..\src\OnTopReplicaPlus\bin\Release\WindowsFormsAero.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\OnTopReplicaPlusPlus.exe"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\OnTopReplicaPlusPlus.exe.config"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\WindowsFormsAero.dll"
 
 	;Text stuff
-	File "..\src\OnTopReplicaPlus\bin\Release\CREDITS.txt"
-	File "..\src\OnTopReplicaPlus\bin\Release\LICENSE.txt"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\CREDITS.txt"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\LICENSE.txt"
 
 	;Post installer
 	File "..\src\PostInstaller\bin\Release\PostInstaller.exe"
@@ -122,19 +122,19 @@ Section "!OnTopReplicaPlus" OnTopReplicaPlus
 
 	;Install localization files
 	SetOutPath "$INSTDIR\it"
-	File "..\src\OnTopReplicaPlus\bin\Release\it\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\it\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\cs"
-	File "..\src\OnTopReplicaPlus\bin\Release\cs\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\cs\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\da"
-	File "..\src\OnTopReplicaPlus\bin\Release\da\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\da\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\de"
-	File "..\src\OnTopReplicaPlus\bin\Release\de\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\de\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\es"
-	File "..\src\OnTopReplicaPlus\bin\Release\es\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\es\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\pl"
-	File "..\src\OnTopReplicaPlus\bin\Release\pl\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\pl\OnTopReplicaPlusPlus.resources.dll"
 	SetOutPath "$INSTDIR\pt-BR"
-	File "..\src\OnTopReplicaPlus\bin\Release\pt-BR\OnTopReplicaPlus.resources.dll"
+	File "..\src\OnTopReplicaPlusPlus\bin\Release\pt-BR\OnTopReplicaPlusPlus.resources.dll"
 
 	;Uninstaller
 	WriteUninstaller "$INSTDIR\${UNINSTALLER_NAME}"
@@ -146,7 +146,7 @@ Section "Uninstall"
 	RMDir /r "$INSTDIR"
 
 	;Remove local AppData folder (settings and logs), in case it differs from INSTDIR
-	RMDir /r "$LOCALAPPDATA\OnTopReplicaPlus"
+	RMDir /r "$LOCALAPPDATA\OnTopReplicaPlusPlus"
 
 	;Remove uninstaller
 	Call un.DeregisterApplication
