@@ -39,11 +39,19 @@ namespace OnTopReplica.WindowSeekers {
                 bool hasOwner = (long)WindowManagerMethods.GetWindow(handle.Handle, WindowManagerMethods.GetWindowMode.GW_OWNER) != 0;
                 WindowMethods.WindowExStyles exStyle = (WindowMethods.WindowExStyles)WindowMethods.GetWindowLong(handle.Handle, WindowMethods.WindowLong.ExStyle);
 
-                if (((exStyle & WindowMethods.WindowExStyles.ToolWindow) == 0 && !hasOwner) || //unowned non-tool window
-                    ((exStyle & WindowMethods.WindowExStyles.AppWindow) == WindowMethods.WindowExStyles.AppWindow && hasOwner)) { //owned application window
+                bool appWindow = (exStyle & WindowMethods.WindowExStyles.AppWindow) != 0;
+                bool candidate = ((exStyle & WindowMethods.WindowExStyles.ToolWindow) == 0 && !hasOwner) || //unowned non-tool window
+                    (appWindow && hasOwner); //owned application window
 
+                //Like modern Alt+Tab: skip windows that never take focus (input panels, overlays) unless they
+                //explicitly ask for a taskbar button, and cloaked ones (suspended UWP frames, other desktops)
+                if (candidate && (exStyle & WindowMethods.WindowExStyles.NoActivate) != 0 && !appWindow)
+                    candidate = false;
+                if (candidate && VirtualMouseMethods.IsCloaked(handle.Handle))
+                    candidate = false;
+
+                if (candidate)
                     _list.Add(handle);
-                }
             }
 
             return true;
