@@ -418,4 +418,13 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Buscar actualizaciones automáticamente</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Iniciar WindowRelay al iniciar sesión en Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>No se puede acceder a la configuración de inicio de Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows ha desactivado el inicio automático de WindowRelay. Actívalo en las aplicaciones de inicio de la configuración de Windows.</value>
+  </data>
 </root>

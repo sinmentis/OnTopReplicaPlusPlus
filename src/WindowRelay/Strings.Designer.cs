@@ -941,5 +941,23 @@ namespace OnTopReplica {
                 return ResourceManager.GetString("SettingsAutoUpdate", resourceCulture);
             }
         }
+
+        internal static string SettingsAutoStart {
+            get {
+                return ResourceManager.GetString("SettingsAutoStart", resourceCulture);
+            }
+        }
+
+        internal static string SettingsAutoStartError {
+            get {
+                return ResourceManager.GetString("SettingsAutoStartError", resourceCulture);
+            }
+        }
+
+        internal static string SettingsAutoStartBlocked {
+            get {
+                return ResourceManager.GetString("SettingsAutoStartBlocked", resourceCulture);
+            }
+        }
     }
 }

@@ -418,4 +418,13 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Procurar atualizações automaticamente</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>Iniciar o WindowRelay ao iniciar sessão no Windows</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Não foi possível aceder às definições de arranque do Windows: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>O Windows desativou o arranque do WindowRelay. Ative-o nas definições de aplicações de arranque do Windows.</value>
+  </data>
 </root>

@@ -11,6 +11,7 @@ RequestExecutionLevel user
 
 # REFS
 !define REG_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\WindowRelay"
+!define REG_AUTOSTART "Software\Microsoft\Windows\CurrentVersion\Run"
 !define START_LINK_DIR "$STARTMENU\Programs\WindowRelay"
 !define START_LINK_RUN "$STARTMENU\Programs\WindowRelay\WindowRelay.lnk"
 !define START_LINK_UNINSTALLER "$STARTMENU\Programs\WindowRelay\Uninstall WindowRelay.lnk"
@@ -91,6 +92,14 @@ FunctionEnd
 Function un.DeregisterApplication
 	;Deregister uninstaller from Add/Remove panel
 	DeleteRegKey HKCU "${REG_UNINSTALL}"
+
+	;Only remove the startup entry if it belongs to this installation.
+	SetRegView 64
+	ReadRegStr $R0 HKCU "${REG_AUTOSTART}" "WindowRelay"
+	${If} $R0 == '$\"$INSTDIR\WindowRelay.exe$\"'
+		DeleteRegValue HKCU "${REG_AUTOSTART}" "WindowRelay"
+	${EndIf}
+	SetRegView 32
 
 	;Start menu links
 	SetShellVarContext current

@@ -418,4 +418,13 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Automatisch nach Updates suchen</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>WindowRelay bei der Windows-Anmeldung starten</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>Auf die Windows-Autostarteinstellungen kann nicht zugegriffen werden: {0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows hat den Autostart von WindowRelay deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen unter Autostart.</value>
+  </data>
 </root>

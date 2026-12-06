@@ -418,4 +418,13 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>自动检查更新</value>
   </data>
+  <data name="SettingsAutoStart" xml:space="preserve">
+    <value>登录 Windows 时启动 WindowRelay</value>
+  </data>
+  <data name="SettingsAutoStartError" xml:space="preserve">
+    <value>无法访问 Windows 启动设置：{0}</value>
+  </data>
+  <data name="SettingsAutoStartBlocked" xml:space="preserve">
+    <value>Windows 已在“启动应用”中禁用 WindowRelay。请在 Windows 设置中启用它。</value>
+  </data>
 </root>

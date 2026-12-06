@@ -31,6 +31,8 @@ After that, the app checks for new versions itself and updates with one click
 For picture-in-picture, choose **Small window** instead. Hover it for the toolbar; you can crop it,
 change opacity, or Ctrl+click several windows to rotate between them.
 
+To start WindowRelay when you sign in, turn on the option in Settings.
+
 ## Good to know
 - Sound is switched per app, not per window. Using a separate browser just for the TV works best.
 - Sound switching uses an undocumented Windows feature and could break after a Windows update.
