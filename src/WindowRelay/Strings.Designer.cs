@@ -479,6 +479,30 @@ namespace OnTopReplica {
         /// <summary>
         ///   Looks up a localized string similar to Move the mouse into the picture to control the TV: click, scroll and type as usu.
         /// </summary>
+        internal static string TabAudioAvailable {
+            get {
+                return ResourceManager.GetString("TabAudioAvailable", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioActive {
+            get {
+                return ResourceManager.GetString("TabAudioActive", resourceCulture);
+            }
+        }
+        
+        internal static string TrayTabAudio {
+            get {
+                return ResourceManager.GetString("TrayTabAudio", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioSetup {
+            get {
+                return ResourceManager.GetString("TabAudioSetup", resourceCulture);
+            }
+        }
+        
         internal static string TvModeMirrorHint {
             get {
                 return ResourceManager.GetString("TvModeMirrorHint", resourceCulture);

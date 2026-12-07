@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.Win32;
 using System.Drawing;
 using System.Linq;
@@ -36,6 +37,8 @@ namespace OnTopReplica.TvMode {
             _mouse.Exited += (s, e) => ClipCursorOffTv();
             _timer.Tick += Timer_Tick;
             SystemEvents.DisplaySettingsChanged += SystemEvents_DisplaySettingsChanged;
+            if (TabAudioBridge.Instance != null)
+                TabAudioBridge.Instance.Changed += TabAudio_Changed;
         }
 
         /// <summary>Raised when the session ends by itself (window closed, TV disconnected, error).</summary>
@@ -96,6 +99,30 @@ namespace OnTopReplica.TvMode {
                 _audio = new AudioRouter(deviceId);
                 SyncAudio();
             }
+            PublishTabAudioSession();
+        }
+
+        /// <summary>Tells the browser extensions the TV's audio output, so a captured tab plays there.</summary>
+        private void PublishTabAudioSession() {
+            var bridge = TabAudioBridge.Instance;
+            if (bridge == null)
+                return;
+
+            string deviceName = null;
+            if (_active && !string.IsNullOrEmpty(AudioDeviceId)) {
+                try {
+                    deviceName = AudioInterop.GetRenderEndpoints().FirstOrDefault(d => d.Id == AudioDeviceId)?.Name;
+                }
+                catch (Exception ex) {
+                    Log.WriteException("Unable to resolve the TV audio device name", ex);
+                }
+            }
+            bridge.PublishSession(_active, deviceName);
+        }
+
+        private void TabAudio_Changed(object sender, EventArgs e) {
+            if (_active)
+                SyncAudio();
         }
 
         public void Stop() {
@@ -117,6 +144,8 @@ namespace OnTopReplica.TvMode {
                 }
                 _audio = null;
             }
+
+            PublishTabAudioSession();
 
             try {
                 _source.RestorePlacement();
@@ -163,7 +192,7 @@ namespace OnTopReplica.TvMode {
                 return;
 
             try {
-                _audio.Sync(_source.GetAudioProcessIds());
+                _audio.Sync(ExcludeTabAudioBrowsers(_source.GetAudioProcessIds()));
             }
             catch (Exception ex) {
                 Log.WriteException("TV audio routing failed", ex);
@@ -172,6 +201,22 @@ namespace OnTopReplica.TvMode {
                 _audio = null;
                 AudioFailed?.Invoke(this, EventArgs.Empty);
             }
+        }
+
+        /// <summary>
+        /// Leaves out browsers whose extension sends a single tab's audio to the TV: the rest of
+        /// that browser keeps playing locally (the router restores it).
+        /// </summary>
+        private static IEnumerable<int> ExcludeTabAudioBrowsers(IEnumerable<int> pids) {
+            var browsers = TabAudioBridge.Instance?.CapturingBrowsers;
+            if (browsers == null || browsers.Count == 0)
+                return pids;
+
+            var excluded = new HashSet<string>(browsers, StringComparer.OrdinalIgnoreCase);
+            return pids.Where(pid => {
+                var path = TvModeMethods.GetProcessImagePath(pid);
+                return path == null || !excluded.Contains(path);
+            }).ToList();
         }
 
         /// <summary>Moves the remote to a non-TV screen if it is on the TV.</summary>
@@ -227,6 +272,8 @@ namespace OnTopReplica.TvMode {
 
         public void Dispose() {
             SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
+            if (TabAudioBridge.Instance != null)
+                TabAudioBridge.Instance.Changed -= TabAudio_Changed;
             Stop();
             _timer.Dispose();
             _mouse.Dispose();

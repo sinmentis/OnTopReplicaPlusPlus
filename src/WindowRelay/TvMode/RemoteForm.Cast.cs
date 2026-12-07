@@ -37,6 +37,8 @@ namespace OnTopReplica.TvMode {
             _session = session;
             _session.Ended += Session_Ended;
             _session.AudioFailed += (s, e) => ShowCastAudioError();
+            if (TabAudioBridge.Instance != null)
+                TabAudioBridge.Instance.Changed += TabAudio_Changed;
 
             SelectAudio(_castAudio, audioId);
             ShowCastAudioError();
@@ -54,6 +56,8 @@ namespace OnTopReplica.TvMode {
             _session = null;
             _castWindowTitle = null;
             session.Ended -= Session_Ended;
+            if (TabAudioBridge.Instance != null)
+                TabAudioBridge.Instance.Changed -= TabAudio_Changed;
             session.Dispose();
 
             ShowSetupView();
@@ -73,9 +77,28 @@ namespace OnTopReplica.TvMode {
 
             _castHint.Text = _session.AudioError != null
                 ? Strings.TvModeErrorAudio + " " + _session.AudioError
-                : Strings.TvModeMirrorHint;
+                : TabAudioHint() ?? Strings.TvModeMirrorHint;
             if (_session.AudioError != null)
                 SelectAudio(_castAudio, null);
+        }
+
+        /// <summary>Hint about the browser extension's tab audio, when relevant to the cast window.</summary>
+        private string TabAudioHint() {
+            var bridge = TabAudioBridge.Instance;
+            if (bridge == null)
+                return null;
+
+            if (bridge.CapturingBrowsers.Count > 0)
+                return string.Format(Strings.TabAudioActive, bridge.CaptureTitle ?? "");
+
+            if (string.IsNullOrEmpty(_session.AudioDeviceId))
+                return null;
+            var browser = TvModeMethods.GetProcessImagePath(TvModeMethods.GetWindowProcessId(_session.Window.Handle));
+            return bridge.IsConnected(browser) ? Strings.TabAudioAvailable : null;
+        }
+
+        private void TabAudio_Changed(object sender, EventArgs e) {
+            ShowCastAudioError();
         }
 
         private void ShowCastingView(WindowHandle window, Screen tv) {

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>WindowRelay</title>
+  <style>
+    :root { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color-scheme: light dark; }
+    body { max-width: 640px; margin: 32px auto; padding: 0 20px; }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+    h1 img { width: 32px; height: 32px; }
+    h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; }
+    p { margin: 6px 0; }
+    .muted { opacity: .75; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+    dt { opacity: .75; }
+    dd { margin: 0; }
+    .ok { color: #1a7f37; }
+    .bad { color: #cf222e; }
+    @media (prefers-color-scheme: dark) { .ok { color: #3fb950; } .bad { color: #f85149; } }
+    #error { padding: 10px 12px; border-radius: 6px; border: 1px solid #cf222e; margin: 16px 0 0; }
+    button { font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    li.match { font-weight: 600; }
+    kbd { font: 12px ui-monospace, Consolas, monospace; padding: 1px 5px; border: 1px solid #8c959f; border-radius: 4px; }
+  </style>
+  <script src="options.js" type="module"></script>
+</head>
+<body>
+  <h1><img src="icons/icon48.png" alt=""><span data-i18n="extName"></span></h1>
+  <p class="muted" data-i18n="optionsIntro"></p>
+  <p id="error" hidden></p>
+
+  <h2 data-i18n="optionsStatus"></h2>
+  <dl>
+    <dt data-i18n="optionsApp"></dt><dd id="app"></dd>
+    <dt data-i18n="optionsSession"></dt><dd id="session"></dd>
+    <dt data-i18n="optionsCapture"></dt><dd id="capture"></dd>
+  </dl>
+
+  <h2 data-i18n="optionsDevicesTitle"></h2>
+  <p data-i18n="optionsDevicesText"></p>
+  <p><button id="grant" data-i18n="optionsGrant"></button></p>
+  <ul id="devices"></ul>
+
+  <h2 data-i18n="optionsHowTitle"></h2>
+  <p data-i18n="optionsHow1"></p>
+  <p id="how2"></p>
+  <p data-i18n="optionsHow3"></p>
+</body>
+</html>

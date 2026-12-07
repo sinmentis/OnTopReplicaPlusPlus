@@ -80,6 +80,12 @@
     <None Update="CREDITS.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <!-- Unpacked browser extension (tab audio), loaded by the user from the install folder -->
+    <None Include="..\BrowserExtension\**\*" LinkBase="BrowserExtension">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
   </ItemGroup>
 
 </Project>

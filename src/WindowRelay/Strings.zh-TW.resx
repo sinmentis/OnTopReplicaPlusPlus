@@ -416,4 +416,25 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>自動檢查更新</value>
   </data>
+  <data name="TabAudioAvailable" xml:space="preserve">
+    <value>只想讓電視播放某一個分頁的聲音？在那個分頁上按一下 WindowRelay 擴充功能（Alt+Shift+T）。</value>
+  </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>電視上只播放分頁「{0}」的聲音，瀏覽器的其他聲音仍在這台電腦上播放。</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>瀏覽器分頁聲音...</value>
+  </data>
+  <data name="TabAudioSetup" xml:space="preserve">
+    <value>投放 Chrome 或 Edge 視窗時，這個瀏覽器的所有聲音都會到電視上。安裝 WindowRelay 瀏覽器擴充功能後，可以只把你選的那個分頁的聲音送到電視。
+
+安裝方式（每個瀏覽器一次）：
+1. 開啟 chrome://extensions（或 edge://extensions），開啟「開發人員模式」。
+2. 按一下「載入未封裝項目」，選擇這個資料夾：
+{0}
+
+之後在投放時，在分頁上按一下擴充功能圖示（或按 Alt+Shift+T）。
+
+現在開啟這個資料夾嗎？</value>
+  </data>
 </root>

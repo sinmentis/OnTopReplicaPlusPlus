@@ -31,8 +31,18 @@ After that, the app checks for new versions itself and updates with one click
 For picture-in-picture, choose **Small window** instead. Hover it for the toolbar; you can crop it,
 change opacity, or Ctrl+click several windows to rotate between them.
 
+### Sound from just one browser tab (Chrome / Edge)
+Windows switches sound per app, so casting one Chrome window would normally send *every* Chrome
+window's sound to the TV. The bundled browser extension fixes that:
+1. Tray menu → **Browser tab audio...** opens the `BrowserExtension` folder.
+2. In `chrome://extensions` (or `edge://extensions`) turn on *Developer mode*, click
+   *Load unpacked* and pick that folder. In the extension's options click **Allow** once so it can
+   see your audio devices.
+3. While casting, click the extension icon (or press Alt+Shift+T) on the tab you want on the TV.
+   Only that tab plays on the TV; the rest of the browser stays on your PC. Click again to stop.
+
 ## Good to know
-- Sound is switched per app, not per window. Using a separate browser just for the TV works best.
+- Sound is switched per app, not per window. Use the browser extension above, or a separate browser just for the TV.
 - Sound switching uses an undocumented Windows feature and could break after a Windows update.
 - DRM video (Netflix etc.) may show black in the preview. The TV itself is fine.
 - Admin windows can't be controlled unless WindowRelay also runs as admin.
@@ -45,7 +55,9 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 ## 中文
 在电视上放视频，同时在电脑上干自己的事。选一个窗口投到电视（无边框铺满），只有这个程序的声音走电视；
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。
-声音按程序切换，建议电视专用一个浏览器。
+声音按程序切换；如果只想让 Chrome/Edge 的某一个标签页的声音走电视，用自带的浏览器扩展：
+托盘菜单 →“浏览器标签页声音...”打开扩展文件夹，在 `chrome://extensions` 开启开发者模式并
+“加载已解压的扩展程序”，在扩展选项里点一次“允许”。投屏时在目标标签页点扩展图标（或 Alt+Shift+T）即可。
 
 ## Credits & license
 Based on [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein and

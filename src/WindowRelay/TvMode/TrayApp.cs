@@ -15,6 +15,7 @@ namespace OnTopReplica.TvMode {
         readonly ToolStripMenuItem _stopItem;
         readonly ToolStripMenuItem _openItem;
         readonly ToolStripMenuItem _updateItem;
+        readonly ToolStripMenuItem _tabAudioItem;
         readonly ToolStripMenuItem _exitItem;
         readonly RemoteForm _remote;
         readonly Timer _updateTimer;
@@ -25,6 +26,8 @@ namespace OnTopReplica.TvMode {
 
         public TrayApp() {
             _remote = new RemoteForm();
+            //After the first control: the UI synchronization context exists
+            TabAudioBridge.Start();
             _remote.ExitRequested += (s, e) => Exit();
             _remote.CastingChanged += (s, e) => UpdateMenu();
 
@@ -33,9 +36,10 @@ namespace OnTopReplica.TvMode {
             };
             _stopItem = new ToolStripMenuItem(null, null, (s, e) => _remote.Stop());
             _updateItem = new ToolStripMenuItem(null, null, (s, e) => ShowUpdate());
+            _tabAudioItem = new ToolStripMenuItem(null, null, (s, e) => ShowTabAudioSetup());
             _exitItem = new ToolStripMenuItem(null, null, (s, e) => Exit());
             _menu = new ContextMenuStrip();
-            _menu.Items.AddRange(new ToolStripItem[] { _openItem, _stopItem, new ToolStripSeparator(), _updateItem, _exitItem });
+            _menu.Items.AddRange(new ToolStripItem[] { _openItem, _stopItem, new ToolStripSeparator(), _tabAudioItem, _updateItem, _exitItem });
             ThemeManager.ApplyMenuRenderer(_menu);
             ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
 
@@ -79,7 +83,23 @@ namespace OnTopReplica.TvMode {
                 ? string.Format(Strings.UpdateTrayItem, "v" + _pendingUpdate.Version.ToString(3))
                 : Strings.UpdateCheck;
             _updateItem.Font = _pendingUpdate != null ? _openItem.Font : null;
+            _tabAudioItem.Text = Strings.TrayTabAudio;
             _exitItem.Text = Strings.TrayExit;
+        }
+
+        private void ShowTabAudioSetup() {
+            var folder = TabAudioRegistration.ExtensionFolder;
+            var owner = _remote.Visible ? _remote : null;
+            if (MessageBox.Show(owner, string.Format(Strings.TabAudioSetup, folder), Strings.TrayTabAudio.TrimEnd('.'),
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
+                return;
+
+            try {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "\"" + folder + "\"") { UseShellExecute = true });
+            }
+            catch (Exception ex) {
+                Log.WriteException("Unable to open the browser extension folder", ex);
+            }
         }
 
         private void UpdateMenu() {

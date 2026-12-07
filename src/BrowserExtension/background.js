@@ -1,0 +1,309 @@
+// Sends the audio of one browser tab to the TV chosen in WindowRelay.
+// The tab is captured with chrome.tabCapture (its local playback is muted by the browser) and
+// played again from an offscreen document on the TV's audio output (AudioContext.setSinkId).
+// WindowRelay is reached through the native messaging host it registers.
+
+const HOST_NAME = 'com.sinmentis.windowrelay';
+const RECONNECT_MS = 10000;
+const SESSION_WAIT_MS = 1500;
+
+const state = {
+  hostConnected: false,
+  appConnected: false,
+  session: { active: false, deviceName: null },
+  capturingTabId: null,
+  capturingTitle: null,
+  lastError: null,
+};
+
+let port = null;
+let reconnectTimer = null;
+let creatingOffscreen = null;
+let stateWaiters = [];
+const restored = restoreCapture();
+
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
+
+// --- Native host ---------------------------------------------------------------------------
+
+function connect() {
+  if (port)
+    return;
+  clearTimeout(reconnectTimer);
+  reconnectTimer = null;
+
+  try {
+    port = chrome.runtime.connectNative(HOST_NAME);
+  }
+  catch (e) {
+    onHostGone(e.message);
+    return;
+  }
+  state.hostConnected = true;
+  port.onMessage.addListener(onHostMessage);
+  port.onDisconnect.addListener(() => onHostGone(chrome.runtime.lastError?.message));
+}
+
+function onHostGone(reason) {
+  port = null;
+  state.hostConnected = false;
+  state.appConnected = false;
+  state.session = { active: false, deviceName: null };
+  if (reason)
+    console.warn('WindowRelay host disconnected:', reason);
+  notifyWaiters();
+  stopCapture('host');
+  reconnectTimer = setTimeout(connect, RECONNECT_MS);
+}
+
+function send(message) {
+  try {
+    port?.postMessage(message);
+  }
+  catch (e) {
+    console.warn('Unable to reach WindowRelay:', e.message);
+  }
+}
+
+async function onHostMessage(message) {
+  switch (message?.type) {
+    case 'bridge':
+      state.appConnected = !!message.connected;
+      if (!state.appConnected)
+        state.session = { active: false, deviceName: null };
+      else
+        reportCapture();
+      break;
+
+    case 'session': {
+      const previous = state.session;
+      state.session = { active: !!message.active, deviceName: message.deviceName || null };
+      if (state.capturingTabId !== null) {
+        if (!state.session.active || !state.session.deviceName)
+          await stopCapture('session');
+        else if (state.session.deviceName !== previous.deviceName)
+          await switchSink(state.session.deviceName);
+      }
+      break;
+    }
+  }
+  notifyWaiters();
+}
+
+/** Waits until WindowRelay has told us about its session (or the timeout elapses). */
+function waitForSession() {
+  if (state.appConnected && state.session.active)
+    return Promise.resolve();
+  return new Promise(resolve => {
+    const timer = setTimeout(done, SESSION_WAIT_MS);
+    function done() {
+      clearTimeout(timer);
+      stateWaiters = stateWaiters.filter(w => w !== check);
+      resolve();
+    }
+    function check() {
+      if (state.appConnected && state.session.active)
+        done();
+    }
+    stateWaiters.push(check);
+  });
+}
+
+function notifyWaiters() {
+  for (const waiter of [...stateWaiters])
+    waiter();
+}
+
+function reportCapture() {
+  send({ type: 'capture', active: state.capturingTabId !== null, title: state.capturingTitle });
+}
+
+// --- Offscreen document ----------------------------------------------------------------------
+
+async function hasOffscreen() {
+  const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
+  return contexts.length > 0;
+}
+
+async function ensureOffscreen() {
+  if (await hasOffscreen())
+    return;
+  if (!creatingOffscreen) {
+    creatingOffscreen = chrome.offscreen.createDocument({
+      url: 'offscreen.html',
+      reasons: ['USER_MEDIA'],
+      justification: 'Plays the captured tab audio on the TV audio output chosen in WindowRelay.',
+    }).finally(() => { creatingOffscreen = null; });
+  }
+  await creatingOffscreen;
+}
+
+function toOffscreen(message) {
+  return chrome.runtime.sendMessage({ target: 'offscreen', ...message });
+}
+
+// --- Capture ---------------------------------------------------------------------------------
+
+async function toggleCapture(tab) {
+  await restored;
+  if (state.capturingTabId === tab.id) {
+    await stopCapture('user');
+    return;
+  }
+
+  // Ask for the stream before any other await: the grant comes from this user gesture
+  let streamId;
+  try {
+    streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
+  }
+  catch (e) {
+    return fail(tab, t('errCapture', e.message));
+  }
+
+  connect();
+  await waitForSession();
+  if (!state.hostConnected)
+    return fail(tab, t('errNoHost'));
+  if (!state.appConnected)
+    return fail(tab, t('errNoApp'));
+  if (!state.session.active)
+    return fail(tab, t('errNoSession'));
+  if (!state.session.deviceName)
+    return fail(tab, t('errNoDevice'));
+
+  if (state.capturingTabId !== null)
+    await stopCapture('switch');
+
+  await ensureOffscreen();
+  const result = await toOffscreen({ type: 'start', streamId, deviceName: state.session.deviceName });
+  if (!result?.ok) {
+    await closeOffscreenIfIdle();
+    if (result?.code === 'permission')
+      return fail(tab, t('errPermission'), true);
+    if (result?.code === 'device')
+      return fail(tab, t('errDevice', state.session.deviceName), true);
+    return fail(tab, t('errCapture', result?.error || 'unknown'));
+  }
+
+  state.capturingTabId = tab.id;
+  state.capturingTitle = tab.title || null;
+  state.lastError = null;
+  await chrome.storage.session.set({ capturingTabId: tab.id, capturingTitle: state.capturingTitle });
+  await showActive(tab.id, true);
+  reportCapture();
+}
+
+async function stopCapture(reason) {
+  const tabId = state.capturingTabId;
+  if (tabId === null)
+    return;
+
+  state.capturingTabId = null;
+  state.capturingTitle = null;
+  await chrome.storage.session.remove(['capturingTabId', 'capturingTitle']);
+  try {
+    if (await hasOffscreen())
+      await toOffscreen({ type: 'stop' });
+  }
+  catch (e) {
+    console.warn('Unable to stop the capture:', e.message);
+  }
+  await closeOffscreenIfIdle();
+  await showActive(tabId, false);
+  reportCapture();
+  console.info('Tab audio capture stopped:', reason);
+}
+
+async function switchSink(deviceName) {
+  const result = await toOffscreen({ type: 'setSink', deviceName });
+  if (!result?.ok) {
+    state.lastError = t('errDevice', deviceName);
+    await stopCapture('device');
+  }
+}
+
+async function closeOffscreenIfIdle() {
+  if (state.capturingTabId === null && await hasOffscreen())
+    await chrome.offscreen.closeDocument().catch(() => { });
+}
+
+/** Recovers the capture state after the service worker was restarted. */
+async function restoreCapture() {
+  const saved = await chrome.storage.session.get(['capturingTabId', 'capturingTitle']);
+  if (saved.capturingTabId === undefined)
+    return;
+
+  let capturing = false;
+  if (await hasOffscreen()) {
+    const status = await toOffscreen({ type: 'status' }).catch(() => null);
+    capturing = !!status?.capturing;
+  }
+  if (capturing) {
+    state.capturingTabId = saved.capturingTabId;
+    state.capturingTitle = saved.capturingTitle || null;
+  }
+  else {
+    await chrome.storage.session.remove(['capturingTabId', 'capturingTitle']);
+    await showActive(saved.capturingTabId, false);
+  }
+}
+
+// --- Feedback --------------------------------------------------------------------------------
+
+async function showActive(tabId, active) {
+  try {
+    await chrome.action.setBadgeBackgroundColor({ tabId, color: '#2ea44f' });
+    await chrome.action.setBadgeText({ tabId, text: active ? 'TV' : '' });
+    await chrome.action.setTitle({ tabId, title: active ? t('actionActive') : t('actionIdle') });
+  }
+  catch {
+    // The tab is gone
+  }
+}
+
+async function fail(tab, message, openOptions) {
+  state.lastError = message;
+  console.warn(message);
+  try {
+    await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#d1242f' });
+    await chrome.action.setBadgeText({ tabId: tab.id, text: '!' });
+    await chrome.action.setTitle({ tabId: tab.id, title: message });
+    setTimeout(() => {
+      if (state.capturingTabId !== tab.id)
+        showActive(tab.id, false);
+    }, 8000);
+  }
+  catch {
+  }
+  if (openOptions)
+    chrome.runtime.openOptionsPage();
+}
+
+// --- Events ----------------------------------------------------------------------------------
+
+chrome.action.onClicked.addListener(tab => {
+  toggleCapture(tab).catch(e => fail(tab, t('errCapture', e.message)));
+});
+
+chrome.tabs.onRemoved.addListener(tabId => {
+  if (tabId === state.capturingTabId)
+    stopCapture('tab closed');
+});
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.target !== 'background')
+    return;
+
+  if (message.type === 'ended') {
+    stopCapture('track ended');
+  }
+  else if (message.type === 'getState') {
+    connect();
+    restored.then(() => sendResponse({ ...state, session: { ...state.session } }));
+    return true;
+  }
+});
+
+chrome.runtime.onStartup.addListener(connect);
+chrome.runtime.onInstalled.addListener(connect);
+connect();

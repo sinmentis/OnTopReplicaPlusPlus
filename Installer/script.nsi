@@ -92,6 +92,11 @@ Function un.DeregisterApplication
 	;Deregister uninstaller from Add/Remove panel
 	DeleteRegKey HKCU "${REG_UNINSTALL}"
 
+	;Tab audio native messaging host
+	DeleteRegKey HKCU "Software\Google\Chrome\NativeMessagingHosts\com.sinmentis.windowrelay"
+	DeleteRegKey HKCU "Software\Microsoft\Edge\NativeMessagingHosts\com.sinmentis.windowrelay"
+	Delete "$LOCALAPPDATA\OnTopReplicaPlusPlus\com.sinmentis.windowrelay.json"
+
 	;Start menu links
 	SetShellVarContext current
 	RMDir /r "${START_LINK_DIR}"

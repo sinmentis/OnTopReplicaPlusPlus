@@ -418,4 +418,25 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Check for updates automatically</value>
   </data>
+  <data name="TabAudioAvailable" xml:space="preserve">
+    <value>Want only one tab's sound on the TV? Click the WindowRelay extension on that tab (Alt+Shift+T).</value>
+  </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Only the sound of the tab "{0}" plays on the TV. The rest of the browser plays on this PC.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Browser tab audio...</value>
+  </data>
+  <data name="TabAudioSetup" xml:space="preserve">
+    <value>When you cast a Chrome or Edge window, all of that browser's sound goes to the TV. The WindowRelay browser extension sends only the sound of the tab you choose.
+
+To install it (once per browser):
+1. Open chrome://extensions (or edge://extensions) and turn on Developer mode.
+2. Click "Load unpacked" and choose this folder:
+{0}
+
+Then, while casting, click the extension's icon on a tab (or press Alt+Shift+T).
+
+Open the folder now?</value>
+  </data>
 </root>

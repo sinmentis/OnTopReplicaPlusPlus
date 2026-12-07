@@ -15,7 +15,16 @@ namespace OnTopReplica {
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main(string[] args) {
+        static int Main(string[] args) {
+            //Started by Chrome/Edge as the browser extension's native messaging host: no UI at all
+            if (TvMode.TabAudioHost.IsHostLaunch(args))
+                return TvMode.TabAudioHost.Run();
+
+            Run(args);
+            return 0;
+        }
+
+        static void Run(string[] args) {
             try {
                 AppPaths.SetupPaths();
             }
@@ -62,12 +71,14 @@ namespace OnTopReplica {
             //Undo TV mode state left behind by a session that did not exit cleanly
             TvMode.CursorHider.RestoreIfLeftHidden();
             TvMode.AudioRouter.RestorePending();
+            TvMode.TabAudioRegistration.Register();
             Application.ApplicationExit += (s, e) => TvMode.CursorHider.Show();
 
             using (var app = new TvMode.TrayApp()) {
                 Log.Write("Entering application loop");
                 Application.Run(app);
             }
+            TvMode.TabAudioBridge.Shutdown();
             TvMode.SingleInstance.Release();
 
             Log.Write("Persisting settings");
