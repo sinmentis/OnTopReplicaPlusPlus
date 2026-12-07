@@ -418,4 +418,85 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Procurar atualizações automaticamente</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Só o som do separador “{0}” toca na TV. O resto do navegador toca neste PC.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Som dos separadores do navegador...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>A TV reproduz todo o som deste navegador. Clique em “Só o som deste separador” para enviar apenas o separador mostrado na janela.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>A TV reproduz todo o som deste navegador. Para enviar só um separador, configure uma vez a extensão do navegador: clique em “Configurar som do separador”.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>O navegador não começou a enviar o som do separador. Clique no ícone da extensão WindowRelay no separador ou verifique o atalho no guia de configuração.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Só o som deste separador</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Parar som do separador</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Configurar som do separador...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Som dos separadores do navegador</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Quando envia uma janela do Chrome ou do Edge, todo o som desse navegador vai para a TV. Com a extensão WindowRelay para o navegador, só é enviado o separador que escolher. Configure-a uma vez por navegador; depois, faz tudo a partir do WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Navegador:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Nem o Google Chrome nem o Microsoft Edge estão instalados.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Instale a extensão</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Clique no botão para abrir a extensão na Chrome Web Store (o Edge também a pode instalar a partir daí) e clique em “Adicionar ao Chrome”. Sem a loja, instale-a manualmente: ative o “Modo de programador”, clique em “Carregar expandida” e cole o caminho da pasta, que já foi copiado para a área de transferência.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Obter na Chrome Web Store</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Instalar manualmente</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Deixe a extensão ver as saídas de áudio</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Na página que abre, defina “Microfone” como “Permitir”. Só assim o navegador indica à extensão os nomes das saídas de áudio. Nada é gravado e funciona sem microfone.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Abrir página de autorizações</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Atalho de teclado</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>O WindowRelay prime o atalho da extensão por si. Se o navegador o deixou vazio (outra extensão já o utiliza), defina qualquer atalho na página que abre.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Abrir página de atalhos</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Concluído: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Ainda não</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Instale primeiro a extensão</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Tudo pronto. Enquanto este navegador estiver na TV, use o botão “Só o som deste separador” no WindowRelay.</value>
+  </data>
 </root>

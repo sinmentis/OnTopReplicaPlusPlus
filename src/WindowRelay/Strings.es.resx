@@ -418,4 +418,85 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Buscar actualizaciones automáticamente</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Solo el sonido de la pestaña «{0}» suena en la TV. El resto del navegador suena en este PC.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Sonido de pestañas del navegador...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>La TV reproduce todo el sonido de este navegador. Haz clic en «Solo el sonido de esta pestaña» para enviar solo la pestaña que se ve en la ventana.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>La TV reproduce todo el sonido de este navegador. Para enviar solo una pestaña, configura una vez la extensión del navegador: haz clic en «Configurar sonido de pestaña».</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>El navegador no empezó a enviar el sonido de la pestaña. Haz clic en el icono de la extensión WindowRelay en la pestaña o revisa el atajo en la guía de configuración.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Solo el sonido de esta pestaña</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Detener sonido de pestaña</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Configurar sonido de pestaña...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Sonido de pestañas del navegador</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Al enviar una ventana de Chrome o Edge, todo el sonido de ese navegador va a la TV. Con la extensión WindowRelay para el navegador, solo se envía la pestaña que elijas. Configúrala una vez por navegador; después, todo se hace desde WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Navegador:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>No está instalado ni Google Chrome ni Microsoft Edge.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Instala la extensión</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Haz clic en el botón para abrir la extensión en Chrome Web Store (Edge también puede instalarla desde ahí) y haz clic en «Añadir a Chrome». Sin la tienda, instálala a mano: activa el «Modo de desarrollador», haz clic en «Cargar descomprimida» y pega la ruta de la carpeta, que ya está copiada en el portapapeles.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Obtener en Chrome Web Store</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Instalar a mano</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Deja que la extensión vea las salidas de audio</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>En la página que se abre, pon «Micrófono» en «Permitir». Solo así el navegador le indica a la extensión los nombres de las salidas de audio. No se graba nada y funciona sin micrófono.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Abrir página de permisos</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Atajo de teclado</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay pulsa el atajo de la extensión por ti. Si el navegador lo dejó vacío (otra extensión ya lo usa), configura cualquier atajo en la página que se abre.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Abrir página de atajos</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Hecho: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Aún no</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Instala primero la extensión</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Todo listo. Mientras este navegador esté en la TV, usa el botón «Solo el sonido de esta pestaña» de WindowRelay.</value>
+  </data>
 </root>

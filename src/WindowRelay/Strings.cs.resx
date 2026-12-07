@@ -417,4 +417,85 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Automaticky kontrolovat aktualizace</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>V televizi hraje jen zvuk karty „{0}“. Zbytek prohlížeče hraje na tomto počítači.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Zvuk karty prohlížeče...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Televize přehrává veškerý zvuk tohoto prohlížeče. Klikněte na „Jen zvuk této karty“ a pošlete jen kartu zobrazenou v okně.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Televize přehrává veškerý zvuk tohoto prohlížeče. Chcete-li posílat jen jednu kartu, jednou nastavte rozšíření prohlížeče: klikněte na „Nastavit zvuk karty“.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Prohlížeč nezačal posílat zvuk karty. Klikněte na kartě na ikonu rozšíření WindowRelay nebo zkontrolujte zkratku v průvodci nastavením.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Jen zvuk této karty</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Zastavit zvuk karty</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Nastavit zvuk karty...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Zvuk karty prohlížeče</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Když zobrazíte okno Chrome nebo Edge na televizi, jde tam veškerý zvuk prohlížeče. S rozšířením WindowRelay se pošle jen karta, kterou vyberete. Nastavte ho jednou pro každý prohlížeč – pak už vše děláte ve WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Prohlížeč:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Není nainstalovaný Google Chrome ani Microsoft Edge.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Nainstalujte rozšíření</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Tlačítkem otevřete rozšíření v Internetovém obchodě Chrome (Edge ho odtud také nainstaluje) a klikněte na „Přidat do Chromu“. Bez obchodu ho nainstalujte ručně: zapněte „Režim pro vývojáře“, klikněte na „Načíst rozbalené“ a vložte cestu ke složce – už je ve schránce.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Získat v Internetovém obchodě Chrome</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Nainstalovat ručně</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Zpřístupněte zvukové výstupy</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Na stránce, která se otevře, nastavte „Mikrofon“ na „Povolit“. Teprve pak prohlížeč rozšíření sdělí názvy zvukových výstupů. Nic se nenahrává a mikrofon nepotřebujete.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Otevřít stránku oprávnění</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Klávesová zkratka</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay za vás stiskne zkratku rozšíření. Pokud ji prohlížeč nechal prázdnou (už ji používá jiné rozšíření), nastavte na otevřené stránce libovolnou zkratku.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Otevřít stránku zkratek</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Hotovo: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Zatím ne</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Nejprve nainstalujte rozšíření</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Vše je připraveno. Když zobrazujete tento prohlížeč na televizi, použijte ve WindowRelay tlačítko „Jen zvuk této karty“.</value>
+  </data>
 </root>

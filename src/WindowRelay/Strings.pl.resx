@@ -417,4 +417,85 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Automatycznie sprawdzaj aktualizacje</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Na telewizorze gra tylko karta „{0}”. Reszta przeglądarki gra na tym komputerze.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Dźwięk karty przeglądarki...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Telewizor odtwarza cały dźwięk tej przeglądarki. Kliknij „Tylko dźwięk tej karty”, aby wysłać tylko kartę widoczną w oknie.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Telewizor odtwarza cały dźwięk tej przeglądarki. Aby wysyłać tylko jedną kartę, raz skonfiguruj rozszerzenie przeglądarki: kliknij „Skonfiguruj dźwięk karty”.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Przeglądarka nie zaczęła wysyłać dźwięku karty. Kliknij ikonę rozszerzenia WindowRelay na karcie lub sprawdź skrót w kreatorze konfiguracji.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Tylko dźwięk tej karty</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Zatrzymaj dźwięk karty</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Skonfiguruj dźwięk karty...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Dźwięk karty przeglądarki</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Gdy wyświetlasz okno Chrome lub Edge na telewizorze, trafia tam cały dźwięk przeglądarki. Z rozszerzeniem WindowRelay wysyłana jest tylko wybrana karta. Skonfiguruj je raz w każdej przeglądarce – potem wszystko robisz w WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Przeglądarka:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Nie zainstalowano ani Google Chrome, ani Microsoft Edge.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Zainstaluj rozszerzenie</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Kliknij przycisk, aby otworzyć rozszerzenie w Chrome Web Store (Edge też może je stamtąd zainstalować), i kliknij „Dodaj do Chrome”. Bez sklepu zainstaluj je ręcznie: włącz „Tryb dewelopera”, kliknij „Załaduj rozpakowane” i wklej ścieżkę folderu – jest już w schowku.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Pobierz z Chrome Web Store</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Zainstaluj ręcznie</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Pokaż rozszerzeniu wyjścia audio</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Na stronie, która się otworzy, ustaw „Mikrofon” na „Zezwalaj”. Dopiero wtedy przeglądarka podaje rozszerzeniu nazwy wyjść audio. Nic nie jest nagrywane, a mikrofon nie jest potrzebny.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Otwórz stronę uprawnień</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Skrót klawiszowy</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay sam naciska skrót rozszerzenia. Jeśli przeglądarka zostawiła go pustym (używa go już inne rozszerzenie), ustaw dowolny skrót na stronie, która się otworzy.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Otwórz stronę skrótów</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Gotowe: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Jeszcze nie</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Najpierw zainstaluj rozszerzenie</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Wszystko gotowe. Gdy wyświetlasz tę przeglądarkę, używaj w WindowRelay przycisku „Tylko dźwięk tej karty”.</value>
+  </data>
 </root>

@@ -417,4 +417,85 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Автоматически проверять обновления</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>На телевизоре звучит только вкладка «{0}». Остальной звук браузера играет на этом компьютере.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Звук вкладки браузера...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Телевизор воспроизводит весь звук этого браузера. Нажмите «Звук только этой вкладки», чтобы передавать только вкладку, открытую в окне.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Телевизор воспроизводит весь звук этого браузера. Чтобы передавать только одну вкладку, один раз настройте расширение для браузера: нажмите «Настроить звук вкладки».</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Браузер не начал передавать звук вкладки. Нажмите значок расширения WindowRelay на вкладке или проверьте сочетание клавиш в мастере настройки.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Звук только этой вкладки</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Остановить звук вкладки</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Настроить звук вкладки...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Звук вкладки браузера</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Когда вы показываете окно Chrome или Edge на телевизоре, туда уходит весь звук браузера. С расширением WindowRelay передаётся только выбранная вкладка. Настройте его один раз для каждого браузера — дальше всё делается в WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Браузер:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Не установлен ни Google Chrome, ни Microsoft Edge.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Установите расширение</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Нажмите кнопку, чтобы открыть расширение в Интернет-магазине Chrome (Edge тоже может установить его оттуда), и нажмите «Установить». Без магазина установите вручную: включите «Режим разработчика», нажмите «Загрузить распакованное расширение» и вставьте путь к папке — он уже скопирован в буфер обмена.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Открыть в Интернет-магазине Chrome</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Установить вручную</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Откройте доступ к аудиовыходам</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>На открывшейся странице выберите «Разрешить» для пункта «Микрофон». Только после этого браузер сообщает расширению названия аудиовыходов. Ничего не записывается, и микрофон не нужен.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Открыть страницу разрешений</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Сочетание клавиш</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay сам нажимает сочетание клавиш расширения. Если браузер оставил его пустым (его уже занимает другое расширение), задайте любое сочетание на открывшейся странице.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Открыть страницу сочетаний</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Готово: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Ещё не сделано</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Сначала установите расширение</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Всё готово. Когда этот браузер показывается на телевизоре, нажимайте в WindowRelay кнопку «Звук только этой вкладки».</value>
+  </data>
 </root>

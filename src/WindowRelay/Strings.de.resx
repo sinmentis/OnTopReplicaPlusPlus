@@ -418,4 +418,85 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Automatisch nach Updates suchen</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Nur der Ton des Tabs „{0}“ läuft auf dem Fernseher. Der Rest des Browsers läuft auf diesem PC.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Ton von Browser-Tabs...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Der Fernseher gibt den gesamten Ton dieses Browsers wieder. Klicke auf „Nur Ton dieses Tabs“, um nur den Tab zu senden, der im Fenster zu sehen ist.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Der Fernseher gibt den gesamten Ton dieses Browsers wieder. Um nur einen Tab zu senden, richte einmalig die Browsererweiterung ein: Klicke auf „Tab-Ton einrichten“.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Der Browser hat nicht begonnen, den Ton des Tabs zu senden. Klicke im Tab auf das Symbol der WindowRelay-Erweiterung oder prüfe die Tastenkombination in der Einrichtung.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Nur Ton dieses Tabs</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Tab-Ton beenden</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Tab-Ton einrichten...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Ton von Browser-Tabs</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Wenn du ein Chrome- oder Edge-Fenster sendest, geht der gesamte Ton des Browsers an den Fernseher. Mit der WindowRelay-Browsererweiterung wird nur der Tab gesendet, den du wählst. Einmal pro Browser einrichten – danach erledigst du alles in WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Browser:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Weder Google Chrome noch Microsoft Edge ist installiert.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Erweiterung installieren</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Klicke auf die Schaltfläche, um die Erweiterung im Chrome Web Store zu öffnen (auch Edge kann sie dort installieren), und klicke auf „Zu Chrome hinzufügen“. Ohne Store installierst du sie manuell: Aktiviere den Entwicklermodus, klicke auf „Entpackte Erweiterung laden“ und füge den Ordnerpfad ein – er ist bereits in der Zwischenablage.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Im Chrome Web Store holen</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Manuell installieren</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Audioausgänge freigeben</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Stelle auf der geöffneten Seite „Mikrofon“ auf „Zulassen“. Erst dann nennt der Browser der Erweiterung die Namen der Audioausgänge. Es wird nichts aufgenommen, und es klappt auch ohne Mikrofon.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Berechtigungsseite öffnen</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Tastenkombination</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay drückt die Tastenkombination der Erweiterung für dich. Falls der Browser sie leer gelassen hat (eine andere Erweiterung nutzt sie schon), lege auf der geöffneten Seite eine beliebige fest.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Tastenkombinationen öffnen</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Erledigt: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Noch nicht erledigt</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Zuerst Erweiterung installieren</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Alles bereit. Wenn du diesen Browser sendest, nutze in WindowRelay die Schaltfläche „Nur Ton dieses Tabs“.</value>
+  </data>
 </root>

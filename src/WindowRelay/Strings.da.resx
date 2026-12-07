@@ -417,4 +417,85 @@ Programmet kræver Windows Vista Home Premium eller nyere.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Søg automatisk efter opdateringer</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Kun lyden fra fanen „{0}“ spiller på tv'et. Resten af browseren spiller på denne pc.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Lyd fra browserfaner...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Tv'et afspiller al lyd fra denne browser. Klik på „Kun lyd fra denne fane“ for kun at sende den fane, der vises i vinduet.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Tv'et afspiller al lyd fra denne browser. Vil du kun sende én fane, skal du konfigurere browserudvidelsen én gang: Klik på „Konfigurer fanelyd“.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Browseren begyndte ikke at sende lyden fra fanen. Klik på WindowRelay-udvidelsens ikon på fanen, eller tjek genvejen i opsætningsguiden.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Kun lyd fra denne fane</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Stop fanelyd</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Konfigurer fanelyd...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Lyd fra browserfaner</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Når du sender et Chrome- eller Edge-vindue, går al lyd fra browseren til tv'et. Med WindowRelay-browserudvidelsen sendes kun den fane, du vælger. Konfigurer den én gang pr. browser – derefter klarer du alt fra WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Browser:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Hverken Google Chrome eller Microsoft Edge er installeret.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Installer udvidelsen</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Klik på knappen for at åbne udvidelsen i Chrome Webshop (Edge kan også installere den derfra), og klik på „Føj til Chrome“. Uden webshoppen kan du installere den manuelt: Slå Udviklertilstand til, klik på „Indlæs upakket“, og indsæt mappestien, som er kopieret til udklipsholderen.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Hent i Chrome Webshop</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Installer manuelt</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Giv adgang til lydudgange</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Sæt „Mikrofon“ til „Tillad“ på den side, der åbnes. Først derefter fortæller browseren udvidelsen navnene på lydudgangene. Intet optages, og det virker også uden mikrofon.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Åbn tilladelsessiden</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Tastaturgenvej</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay trykker på udvidelsens genvej for dig. Hvis browseren lod den være tom (en anden udvidelse bruger den allerede), kan du angive en vilkårlig genvej på den side, der åbnes.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Åbn genvejssiden</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Udført</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Udført: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Ikke udført endnu</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Installer udvidelsen først</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Alt er klar. Når du sender denne browser, skal du bruge knappen „Kun lyd fra denne fane“ i WindowRelay.</value>
+  </data>
 </root>

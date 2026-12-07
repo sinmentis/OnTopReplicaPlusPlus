@@ -417,4 +417,85 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Güncellemeleri otomatik denetle</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>TV'de yalnızca “{0}” sekmesinin sesi çalıyor. Tarayıcının geri kalanı bu bilgisayarda çalar.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Tarayıcı sekmesi sesi...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>TV bu tarayıcının tüm sesini çalıyor. Yalnızca pencerede gösterilen sekmeyi göndermek için “Yalnızca bu sekmenin sesi” düğmesini tıklayın.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>TV bu tarayıcının tüm sesini çalıyor. Tek bir sekme göndermek için tarayıcı uzantısını bir kez kurun: “Sekme sesini ayarla...” düğmesini tıklayın.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Tarayıcı sekmenin sesini göndermeye başlamadı. Sekmede WindowRelay uzantısının simgesini tıklayın veya kurulum kılavuzundaki kısayolu kontrol edin.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Yalnızca bu sekmenin sesi</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Sekme sesini durdur</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Sekme sesini ayarla...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Tarayıcı sekmesi sesi</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Bir Chrome veya Edge penceresini yansıttığınızda, o tarayıcının tüm sesi TV'ye gider. WindowRelay tarayıcı uzantısıyla yalnızca seçtiğiniz sekme gönderilir. Her tarayıcı için bir kez kurun; sonrasında her şeyi WindowRelay'dan yaparsınız.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Tarayıcı:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Ne Google Chrome ne de Microsoft Edge yüklü.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Uzantıyı yükleyin</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Uzantıyı Chrome Web Mağazası'nda açmak için düğmeyi tıklayın ve “Chrome'a ekle”yi tıklayın (Edge de oradan yükleyebilir). Mağaza olmadan elle yüklemek için: “Geliştirici modu”nu açın, “Paketlenmemiş öğe yükle”yi tıklayın ve panoya kopyalanan klasör yolunu yapıştırın.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Chrome Web Mağazası'ndan al</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Elle yükle</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Ses çıkışlarını göster</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Açılan sayfada “Mikrofon”u “İzin ver” yapın. Tarayıcı, ses çıkışlarının adlarını uzantıya ancak bundan sonra bildirir. Hiçbir şey kaydedilmez ve mikrofon olmadan da çalışır.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>İzin sayfasını aç</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Klavye kısayolu</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay uzantının kısayoluna sizin yerinize basar. Tarayıcı kısayolu boş bıraktıysa (başka bir uzantı kullanıyorsa), açılan sayfada herhangi bir kısayol ayarlayın.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Kısayollar sayfasını aç</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Tamam: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Henüz yapılmadı</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Önce uzantıyı yükleyin</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Her şey hazır. Bu tarayıcıyı yansıtırken WindowRelay'daki “Yalnızca bu sekmenin sesi” düğmesini kullanın.</value>
+  </data>
 </root>

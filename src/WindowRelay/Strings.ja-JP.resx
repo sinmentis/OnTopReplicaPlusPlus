@@ -417,4 +417,85 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>更新を自動的に確認</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>タブ「{0}」の音声だけがテレビで再生されています。ブラウザーのほかの音声はこの PC で再生されます。</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>ブラウザーのタブ音声...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>テレビではこのブラウザーのすべての音声が再生されています。ウィンドウに表示中のタブだけを送るには、「このタブの音声のみ」をクリックしてください。</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>テレビではこのブラウザーのすべての音声が再生されています。1 つのタブだけを送るには、ブラウザーの拡張機能を一度設定してください: 「タブ音声を設定...」をクリックします。</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>ブラウザーがタブの音声を送り始めませんでした。タブで WindowRelay 拡張機能のアイコンをクリックするか、セットアップ ガイドでショートカットを確認してください。</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>このタブの音声のみ</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>タブ音声を停止</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>タブ音声を設定...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>ブラウザーのタブ音声</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Chrome や Edge のウィンドウをテレビに表示すると、そのブラウザーの音声はすべてテレビに送られます。WindowRelay のブラウザー拡張機能を使うと、選んだタブの音声だけを送れます。設定はブラウザーごとに一度だけで、あとは WindowRelay ですべて操作できます。</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>ブラウザー:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Google Chrome も Microsoft Edge もインストールされていません。</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. 拡張機能をインストール</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>ボタンをクリックして Chrome ウェブストアで拡張機能を開き、「Chrome に追加」をクリックします (Edge もここからインストールできます)。ストアを使わない場合は手動でインストールします: 「デベロッパー モード」をオンにし、「パッケージ化されていない拡張機能を読み込む」をクリックして、クリップボードにコピーされたフォルダーのパスを貼り付けます。</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Chrome ウェブストアで入手</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>手動でインストール</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. 音声出力の表示を許可</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>開いたページで「マイク」を「許可」にします。こうすると、ブラウザーが音声出力の名前を拡張機能に知らせます。何も録音されず、マイクがなくても動作します。</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>許可ページを開く</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. キーボード ショートカット</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay が拡張機能のショートカットを自動で押します。ブラウザーが空欄にした場合 (別の拡張機能が使用中) は、開いたページで任意のショートカットを設定してください。</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>ショートカット ページを開く</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>完了: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>未完了</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>先に拡張機能をインストール</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>準備ができました。このブラウザーを表示中は、WindowRelay の「このタブの音声のみ」ボタンを使ってください。</value>
+  </data>
 </root>

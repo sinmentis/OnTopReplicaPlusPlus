@@ -312,4 +312,85 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Tarkista päivitykset automaattisesti</value>
   </data>
+  <data name="TabAudioActive" xml:space="preserve">
+    <value>Vain välilehden ”{0}” ääni kuuluu televisiosta. Muu selaimen ääni kuuluu tältä tietokoneelta.</value>
+  </data>
+  <data name="TrayTabAudio" xml:space="preserve">
+    <value>Selaimen välilehden ääni...</value>
+  </data>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>Televisiosta kuuluu kaikki tämän selaimen ääni. Valitse ”Vain tämän välilehden ääni”, niin vain ikkunassa näkyvän välilehden ääni lähetetään.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>Televisiosta kuuluu kaikki tämän selaimen ääni. Jos haluat lähettää vain yhden välilehden, ota selainlaajennus käyttöön kerran: valitse ”Ota välilehden ääni käyttöön”.</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>Selain ei alkanut lähettää välilehden ääntä. Napsauta välilehdellä WindowRelay-laajennuksen kuvaketta tai tarkista pikanäppäin käyttöönotto-ohjeesta.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Vain tämän välilehden ääni</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Lopeta välilehden ääni</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Ota välilehden ääni käyttöön...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Selaimen välilehden ääni</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>Kun lähetät Chrome- tai Edge-ikkunan, kaikki selaimen ääni menee televisioon. WindowRelay-selainlaajennuksella lähetetään vain valitsemasi välilehti. Ota se käyttöön kerran kussakin selaimessa – sen jälkeen hoidat kaiken WindowRelaysta.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Selain:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Google Chromea tai Microsoft Edgeä ei ole asennettu.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Asenna laajennus</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>Avaa laajennus Chrome Web Storessa painikkeella (myös Edge voi asentaa sen sieltä) ja valitse ”Lisää Chromeen”. Ilman kauppaa voit asentaa sen käsin: ota Kehittäjätila käyttöön, valitse ”Lataa pakkaamaton laajennus” ja liitä kansion polku, joka on kopioitu leikepöydälle.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Hae Chrome Web Storesta</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Asenna käsin</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Näytä äänen ulostulot laajennukselle</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>Aseta avautuvalla sivulla ”Mikrofoni”-asetukseksi ”Salli”. Vasta sen jälkeen selain kertoo laajennukselle äänen ulostulojen nimet. Mitään ei tallenneta, ja se toimii myös ilman mikrofonia.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Avaa lupasivu</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Pikanäppäin</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay painaa laajennuksen pikanäppäintä puolestasi. Jos selain jätti sen tyhjäksi (toinen laajennus käyttää sitä jo), aseta mikä tahansa pikanäppäin avautuvalla sivulla.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Avaa pikanäppäinsivu</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Valmis: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Ei vielä valmis</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Asenna ensin laajennus</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>Kaikki valmista. Kun lähetät tätä selainta, käytä WindowRelayn ”Vain tämän välilehden ääni” -painiketta.</value>
+  </data>
 </root>
