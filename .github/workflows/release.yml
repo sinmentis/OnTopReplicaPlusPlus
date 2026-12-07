@@ -54,6 +54,7 @@ jobs:
           New-Item -ItemType Directory -Force "dist" | Out-Null
           Compress-Archive -Path "publish\*" -DestinationPath "dist\WindowRelay_${ver}_portable.zip" -Force
           Compress-Archive -Path "Installer\WindowRelay-Setup.exe" -DestinationPath "dist\WindowRelay_${ver}_Setup.zip" -Force
+          Installer\pack-extension.ps1 -Output "dist\WindowRelay_${ver}_browser_extension.zip"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -71,3 +72,4 @@ jobs:
           files: |
             dist/WindowRelay_${{ github.ref_name }}_portable.zip
             dist/WindowRelay_${{ github.ref_name }}_Setup.zip
+            dist/WindowRelay_${{ github.ref_name }}_browser_extension.zip
