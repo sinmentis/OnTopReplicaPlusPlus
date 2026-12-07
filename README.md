@@ -96,6 +96,8 @@ WindowRelay 免费开源。觉得好用的话，欢迎在 [Ko-fi](https://ko-fi.
 WindowRelay is free and open source. If it's useful to you, you can
 [buy me a coffee on Ko-fi](https://ko-fi.com/sinmentis).
 
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sinmentis)
+
 ## Credits & license
 Based on [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein and
 [OnTopReplicaPlus](https://github.com/K1tsune12/OnTopReplicaPlus) by K1tsune12. Not affiliated with or
