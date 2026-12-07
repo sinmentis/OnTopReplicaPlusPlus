@@ -9,7 +9,7 @@
   "errNoApp": { "message": "WindowRelay 沒有在執行。" },
   "errNoSession": { "message": "WindowRelay 沒有在投放到電視。" },
   "errNoDevice": { "message": "WindowRelay 裡沒有選擇電視的聲音輸出。" },
-  "errPermission": { "message": "瀏覽器還沒有把音訊裝置名稱提供給擴充功能。請在本頁按一次「允許」。" },
+  "errPermission": { "message": "瀏覽器還沒有把音訊裝置名稱提供給擴充功能。請在本頁按一次「允許」（或在擴充功能的網站設定裡把「麥克風」改為「允許」）。" },
   "errDevice": { "message": "瀏覽器裡找不到名為「$1」的音訊輸出。" },
   "errGrant": { "message": "沒有取得權限：$1" },
   "optionsIntro": { "message": "WindowRelay 把瀏覽器視窗投放到電視時，在某個分頁上按一下這個擴充功能，就只把這個分頁的聲音送到電視，其他聲音仍在電腦上播放。" },
@@ -27,7 +27,11 @@
   "optionsGrant": { "message": "允許" },
   "optionsHowTitle": { "message": "使用方式" },
   "optionsHow1": { "message": "1. 在 WindowRelay 裡把這個瀏覽器的視窗投放到電視，並選擇電視的聲音輸出。" },
-  "optionsHow2": { "message": "2. 在想在電視上聽的分頁上按一下 WindowRelay 圖示，或按 $1。開啟時圖示上顯示「TV」。" },
+  "optionsHow2": { "message": "2. 在 WindowRelay 的投放工具列按一下「只送此分頁聲音」，就會送出投放視窗裡目前顯示的分頁。也可以在分頁上按一下 WindowRelay 圖示，或按 $1。開啟時圖示上顯示「TV」。" },
   "optionsHow3": { "message": "3. 再按一次即停止。在 WindowRelay 裡停止投放也會一起停止。" },
-  "optionsNoShortcut": { "message": "在 chrome://extensions/shortcuts 裡設定的快速鍵" }
+  "optionsNoShortcut": { "message": "在 chrome://extensions/shortcuts 裡設定的快速鍵" },
+  "errNoMicrophone": { "message": "這台電腦沒有麥克風，瀏覽器無法跳出授權。已為你開啟擴充功能的網站設定：請把「麥克風」改為「允許」，然後回到本頁。" },
+  "errGrantBlocked": { "message": "這個擴充功能的麥克風權限被封鎖了。已為你開啟擴充功能的網站設定：請把「麥克風」改為「允許」，然後回到本頁。" },
+  "optionsGrantHint": { "message": "沒有麥克風，或沒有跳出授權？" },
+  "optionsGrantSettings": { "message": "在網站設定裡把「麥克風」改為「允許」" }
 }

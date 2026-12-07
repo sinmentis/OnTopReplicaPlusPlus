@@ -418,25 +418,85 @@
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>自动检查更新</value>
   </data>
-  <data name="TabAudioAvailable" xml:space="preserve">
-    <value>只想让电视播放某一个标签页的声音？在那个标签页上点击 WindowRelay 扩展（Alt+Shift+T）。</value>
-  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>电视上只播放标签页“{0}”的声音，浏览器的其他声音仍在这台电脑上播放。</value>
   </data>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>浏览器标签页声音...</value>
   </data>
-  <data name="TabAudioSetup" xml:space="preserve">
-    <value>投屏 Chrome 或 Edge 窗口时，这个浏览器的所有声音都会到电视上。安装 WindowRelay 浏览器扩展后，可以只把你选的那个标签页的声音送到电视。
-
-安装方法（每个浏览器一次）：
-1. 打开 chrome://extensions（或 edge://extensions），开启“开发者模式”。
-2. 点击“加载已解压的扩展程序”，选择这个文件夹：
-{0}
-
-之后在投屏时，在标签页上点击扩展图标（或按 Alt+Shift+T）。
-
-现在打开这个文件夹吗？</value>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>电视正在播放整个浏览器的声音。点击“只送此标签页声音”，就只把窗口里当前显示的标签页声音送到电视。</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>电视正在播放整个浏览器的声音。想只送一个标签页，请先完成一次浏览器扩展设置：点击“设置标签页声音”。</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>浏览器没有开始发送标签页声音。请在标签页上点击 WindowRelay 扩展图标，或在设置向导里检查快捷键。</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>只送此标签页声音</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>停止标签页声音</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>设置标签页声音...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>浏览器标签页声音</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>投屏 Chrome 或 Edge 窗口时，这个浏览器的所有声音都会到电视上。装上 WindowRelay 浏览器扩展后，可以只送你选的那个标签页。每个浏览器只需设置一次，之后都在 WindowRelay 里操作。</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>浏览器：</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>没有找到 Google Chrome 或 Microsoft Edge。</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. 安装扩展</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>在扩展程序页面开启“开发者模式”，点击“加载已解压的扩展程序”，选择扩展文件夹。文件夹路径已复制到剪贴板，在选择框里粘贴即可。</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>打开扩展程序页面</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. 允许扩展看到声音输出</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>在打开的页面里把“麦克风”设为“允许”。浏览器只有这样才会把声音输出的名称告诉扩展。不会录音，没有麦克风也可以。</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>打开权限页面</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. 快捷键</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay 会替你按扩展的快捷键。如果浏览器把它留空了（被其他扩展占用），在打开的页面里随便设一个。</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>打开快捷键页面</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>已完成：{0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>尚未完成</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>请先安装扩展</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>全部完成。投屏这个浏览器时，在 WindowRelay 里点击“只送此标签页声音”即可。</value>
   </data>
 </root>

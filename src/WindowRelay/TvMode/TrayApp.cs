@@ -88,18 +88,7 @@ namespace OnTopReplica.TvMode {
         }
 
         private void ShowTabAudioSetup() {
-            var folder = TabAudioRegistration.ExtensionFolder;
-            var owner = _remote.Visible ? _remote : null;
-            if (MessageBox.Show(owner, string.Format(Strings.TabAudioSetup, folder), Strings.TrayTabAudio.TrimEnd('.'),
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
-                return;
-
-            try {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "\"" + folder + "\"") { UseShellExecute = true });
-            }
-            catch (Exception ex) {
-                Log.WriteException("Unable to open the browser extension folder", ex);
-            }
+            TabAudioSetupForm.ShowGuide(_remote.Visible ? _remote : null, null);
         }
 
         private void UpdateMenu() {

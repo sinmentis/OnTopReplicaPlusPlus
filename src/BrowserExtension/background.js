@@ -69,10 +69,21 @@ async function onHostMessage(message) {
   switch (message?.type) {
     case 'bridge':
       state.appConnected = !!message.connected;
-      if (!state.appConnected)
+      if (!state.appConnected) {
         state.session = { active: false, deviceName: null };
-      else
+      }
+      else {
         reportCapture();
+        reportStatus();
+      }
+      break;
+
+    case 'query':
+      reportStatus();
+      break;
+
+    case 'stop':
+      await stopCapture('app');
       break;
 
     case 'session': {
@@ -116,6 +127,28 @@ function notifyWaiters() {
 
 function reportCapture() {
   send({ type: 'capture', active: state.capturingTabId !== null, title: state.capturingTitle });
+}
+
+// Lets WindowRelay's setup guide show what is still missing, and press the shortcut for the user.
+async function reportStatus() {
+  const commands = await chrome.commands.getAll().catch(() => []);
+  const shortcut = commands.find(c => c.name === '_execute_action')?.shortcut || '';
+  send({ type: 'status', shortcut, devices: await devicePermission() });
+}
+
+/** The microphone permission is what makes the browser reveal audio output names. */
+let permissionStatus = null;
+async function devicePermission() {
+  try {
+    if (!permissionStatus) {
+      permissionStatus = await navigator.permissions.query({ name: 'microphone' });
+      permissionStatus.onchange = () => reportStatus();
+    }
+    return permissionStatus.state;
+  }
+  catch {
+    return 'unknown';
+  }
 }
 
 // --- Offscreen document ----------------------------------------------------------------------
@@ -210,8 +243,51 @@ async function stopCapture(reason) {
   }
   await closeOffscreenIfIdle();
   await showActive(tabId, false);
+  await leaveWindowFullscreen();
   reportCapture();
   console.info('Tab audio capture stopped:', reason);
+}
+
+// --- Fullscreen ------------------------------------------------------------------------------
+// While a tab is captured, Chrome keeps the page's fullscreen inside the tab instead of covering
+// the screen. Since WindowRelay mirrors the whole window to the TV, the browser window itself is
+// made fullscreen while the page is, and restored afterwards.
+
+chrome.tabCapture.onStatusChanged.addListener(async info => {
+  await restored;
+  if (info.tabId !== state.capturingTabId)
+    return;
+  if (info.status === 'active' && info.fullscreen)
+    await enterWindowFullscreen(info.tabId);
+  else
+    await leaveWindowFullscreen();
+});
+
+async function enterWindowFullscreen(tabId) {
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    const win = await chrome.windows.get(tab.windowId);
+    if (win.state === 'fullscreen')
+      return;
+    await chrome.storage.session.set({ fullscreenWindow: { id: win.id, state: win.state } });
+    await chrome.windows.update(win.id, { state: 'fullscreen' });
+  }
+  catch (e) {
+    console.warn('Unable to make the window fullscreen:', e.message);
+  }
+}
+
+async function leaveWindowFullscreen() {
+  const { fullscreenWindow } = await chrome.storage.session.get('fullscreenWindow');
+  if (!fullscreenWindow)
+    return;
+  await chrome.storage.session.remove('fullscreenWindow');
+  try {
+    await chrome.windows.update(fullscreenWindow.id, { state: fullscreenWindow.state });
+  }
+  catch (e) {
+    console.warn('Unable to restore the window:', e.message);
+  }
 }
 
 async function switchSink(deviceName) {
@@ -296,6 +372,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.type === 'ended') {
     stopCapture('track ended');
+  }
+  else if (message.type === 'clearError') {
+    state.lastError = null;
   }
   else if (message.type === 'getState') {
     connect();

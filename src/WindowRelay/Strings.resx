@@ -418,25 +418,85 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="SettingsAutoUpdate" xml:space="preserve">
     <value>Check for updates automatically</value>
   </data>
-  <data name="TabAudioAvailable" xml:space="preserve">
-    <value>Want only one tab's sound on the TV? Click the WindowRelay extension on that tab (Alt+Shift+T).</value>
-  </data>
   <data name="TabAudioActive" xml:space="preserve">
     <value>Only the sound of the tab "{0}" plays on the TV. The rest of the browser plays on this PC.</value>
   </data>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Browser tab audio...</value>
   </data>
-  <data name="TabAudioSetup" xml:space="preserve">
-    <value>When you cast a Chrome or Edge window, all of that browser's sound goes to the TV. The WindowRelay browser extension sends only the sound of the tab you choose.
-
-To install it (once per browser):
-1. Open chrome://extensions (or edge://extensions) and turn on Developer mode.
-2. Click "Load unpacked" and choose this folder:
-{0}
-
-Then, while casting, click the extension's icon on a tab (or press Alt+Shift+T).
-
-Open the folder now?</value>
+  <data name="TabAudioReady" xml:space="preserve">
+    <value>The TV plays all of this browser's sound. Click "Only this tab's sound" to send just the tab shown in the window.</value>
+  </data>
+  <data name="TabAudioNeedsSetup" xml:space="preserve">
+    <value>The TV plays all of this browser's sound. To send just one tab, set up the browser extension once: click "Set up tab sound".</value>
+  </data>
+  <data name="TabAudioNoResponse" xml:space="preserve">
+    <value>The browser did not start sending the tab's sound. Click the WindowRelay extension icon on the tab, or check the shortcut in the setup guide.</value>
+  </data>
+  <data name="TabAudioSendTab" xml:space="preserve">
+    <value>Only this tab's sound</value>
+  </data>
+  <data name="TabAudioStopTab" xml:space="preserve">
+    <value>Stop tab sound</value>
+  </data>
+  <data name="TabAudioSetUp" xml:space="preserve">
+    <value>Set up tab sound...</value>
+  </data>
+  <data name="TabAudioWizardTitle" xml:space="preserve">
+    <value>Browser tab sound</value>
+  </data>
+  <data name="TabAudioWizardIntro" xml:space="preserve">
+    <value>When you cast a Chrome or Edge window, all of that browser's sound goes to the TV. With the WindowRelay browser extension, only the tab you choose is sent. Set it up once per browser; afterwards everything is done from WindowRelay.</value>
+  </data>
+  <data name="TabAudioWizardBrowser" xml:space="preserve">
+    <value>Browser:</value>
+  </data>
+  <data name="TabAudioWizardNoBrowser" xml:space="preserve">
+    <value>Neither Google Chrome nor Microsoft Edge is installed.</value>
+  </data>
+  <data name="TabAudioStep1Title" xml:space="preserve">
+    <value>1. Install the extension</value>
+  </data>
+  <data name="TabAudioStep1Text" xml:space="preserve">
+    <value>On the extensions page, turn on Developer mode, click "Load unpacked" and choose the extension folder. Its path is copied to the clipboard: paste it in the folder box.</value>
+  </data>
+  <data name="TabAudioStep1Button" xml:space="preserve">
+    <value>Open extensions page</value>
+  </data>
+  <data name="TabAudioStep1Folder" xml:space="preserve">
+    <value>Show folder</value>
+  </data>
+  <data name="TabAudioStep2Title" xml:space="preserve">
+    <value>2. Let the extension see audio outputs</value>
+  </data>
+  <data name="TabAudioStep2Text" xml:space="preserve">
+    <value>On the page that opens, set Microphone to Allow. The browser only tells the extension the names of the audio outputs after this. Nothing is recorded, and it works without a microphone.</value>
+  </data>
+  <data name="TabAudioStep2Button" xml:space="preserve">
+    <value>Open permission page</value>
+  </data>
+  <data name="TabAudioStep3Title" xml:space="preserve">
+    <value>3. Keyboard shortcut</value>
+  </data>
+  <data name="TabAudioStep3Text" xml:space="preserve">
+    <value>WindowRelay presses the extension's shortcut for you. If the browser left it empty (another extension already uses it), set any shortcut on the page that opens.</value>
+  </data>
+  <data name="TabAudioStep3Button" xml:space="preserve">
+    <value>Open shortcuts page</value>
+  </data>
+  <data name="TabAudioStepDone" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="TabAudioStepShortcut" xml:space="preserve">
+    <value>Done: {0}</value>
+  </data>
+  <data name="TabAudioStepWaiting" xml:space="preserve">
+    <value>Not done yet</value>
+  </data>
+  <data name="TabAudioStepUnknown" xml:space="preserve">
+    <value>Install the extension first</value>
+  </data>
+  <data name="TabAudioWizardReady" xml:space="preserve">
+    <value>All set. While casting this browser, use the "Only this tab's sound" button in WindowRelay.</value>
   </data>
 </root>

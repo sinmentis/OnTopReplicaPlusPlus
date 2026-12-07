@@ -33,13 +33,25 @@ change opacity, or Ctrl+click several windows to rotate between them.
 
 ### Sound from just one browser tab (Chrome / Edge)
 Windows switches sound per app, so casting one Chrome window would normally send *every* Chrome
-window's sound to the TV. The bundled browser extension fixes that:
-1. Tray menu → **Browser tab audio...** opens the `BrowserExtension` folder.
-2. In `chrome://extensions` (or `edge://extensions`) turn on *Developer mode*, click
-   *Load unpacked* and pick that folder. In the extension's options click **Allow** once so it can
-   see your audio devices.
-3. While casting, click the extension icon (or press Alt+Shift+T) on the tab you want on the TV.
-   Only that tab plays on the TV; the rest of the browser stays on your PC. Click again to stop.
+window's sound to the TV. The bundled browser extension sends only the tab you choose; the rest of
+the browser keeps playing on your PC.
+
+**One-time setup (per browser).** Tray menu → **Browser tab audio...** (or the **Set up tab
+sound...** button while casting a browser) opens a guide that checks each step live:
+1. *Install the extension*: the guide opens `chrome://extensions` (or `edge://extensions`) and copies
+   the extension folder path. Turn on *Developer mode*, click *Load unpacked* and paste the path.
+2. *Let it see audio outputs*: the guide opens the extension's site settings; set *Microphone* to
+   *Allow*. Browsers only reveal audio output names after this. Nothing is recorded, and it works
+   without a microphone.
+3. *Keyboard shortcut*: the extension's shortcut (default Alt+Shift+Y) is how WindowRelay starts a
+   tab capture, since browsers require a user action. If the browser left it empty because another
+   extension uses it, set any shortcut in `chrome://extensions/shortcuts`.
+
+**Every day, only WindowRelay.** While casting a Chrome/Edge window with TV sound, click
+**Only this tab's sound** in the casting toolbar: the tab shown in that window goes to the TV.
+Click **Stop tab sound** (or stop casting) to undo. Clicking the extension icon on a tab still works too.
+
+Fullscreen video on a captured tab makes the whole browser window fullscreen, so the TV shows just the video.
 
 ## Good to know
 - Sound is switched per app, not per window. Use the browser extension above, or a separate browser just for the TV.
@@ -55,9 +67,20 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 ## 中文
 在电视上放视频，同时在电脑上干自己的事。选一个窗口投到电视（无边框铺满），只有这个程序的声音走电视；
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。
-声音按程序切换；如果只想让 Chrome/Edge 的某一个标签页的声音走电视，用自带的浏览器扩展：
-托盘菜单 →“浏览器标签页声音...”打开扩展文件夹，在 `chrome://extensions` 开启开发者模式并
-“加载已解压的扩展程序”，在扩展选项里点一次“允许”。投屏时在目标标签页点扩展图标（或 Alt+Shift+T）即可。
+声音按程序切换，所以投一个 Chrome 窗口时，所有 Chrome 窗口的声音都会到电视上。
+用自带的浏览器扩展可以只送一个标签页，浏览器其他声音仍在电脑上播放：
+
+- **首次设置（每个浏览器一次）**：托盘菜单 →“浏览器标签页声音...”（或投屏浏览器时工具栏上的“设置标签页声音...”）
+  打开设置向导，每一步完成后会自动打勾：
+  1. 安装扩展：向导打开 `chrome://extensions`（或 `edge://extensions`），并把扩展文件夹路径复制到剪贴板。
+     开启“开发者模式”→“加载已解压的扩展程序”→ 粘贴路径。
+  2. 允许看到声音输出：向导打开扩展的网站设置，把“麦克风”设为“允许”。浏览器只有这样才会告诉扩展声音输出的名称；
+     不会录音，没有麦克风也可以。
+  3. 快捷键：WindowRelay 通过扩展快捷键（默认 Alt+Shift+Y）启动标签页声音，因为浏览器要求由用户操作触发。
+     如果被其他扩展占用而留空，在 `chrome://extensions/shortcuts` 随便设一个。
+- **日常只用 WindowRelay**：投屏 Chrome/Edge 窗口并选择电视声音后，点工具栏上的“只送此标签页声音”，
+  窗口里当前显示的标签页声音就会送到电视；点“停止标签页声音”或停止投屏即可恢复。
+- 正在送声音的标签页里视频全屏时，整个浏览器窗口会一起全屏，电视上只显示视频。
 
 ## Credits & license
 Based on [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein and

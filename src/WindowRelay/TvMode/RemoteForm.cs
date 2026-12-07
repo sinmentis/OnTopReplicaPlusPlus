@@ -68,6 +68,7 @@ namespace OnTopReplica.TvMode {
         readonly TableLayoutPanel _toolbar;
         readonly Label _castTitle;
         readonly ComboBox _castAudio;
+        readonly FluentButton _tabAudio;
         readonly CheckBox _onTop;
         readonly FluentButton _more;
         readonly FluentButton _stop;
@@ -266,13 +267,13 @@ namespace OnTopReplica.TvMode {
 
             _toolbar = new TableLayoutPanel {
                 Dock = DockStyle.Top,
-                ColumnCount = 5,
+                ColumnCount = 6,
                 RowCount = 1,
                 AutoSize = true,
                 Padding = new Padding(10, 6, 8, 6)
             };
             _toolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 5; i++)
                 _toolbar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
             _castTitle = new Label {
@@ -285,6 +286,8 @@ namespace OnTopReplica.TvMode {
             };
             _castAudio = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 210, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) };
             _castAudio.SelectedIndexChanged += CastAudio_Changed;
+            _tabAudio = new FluentButton { Kind = FluentButtonKind.Standard, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0), Visible = false };
+            _tabAudio.Click += TabAudio_Click;
             _onTop = new CheckBox { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) };
             _onTop.CheckedChanged += (s, e) => {
                 TopMost = _onTop.Checked && IsActive;
@@ -296,9 +299,10 @@ namespace OnTopReplica.TvMode {
 
             _toolbar.Controls.Add(_castTitle, 0, 0);
             _toolbar.Controls.Add(_castAudio, 1, 0);
-            _toolbar.Controls.Add(_onTop, 2, 0);
-            _toolbar.Controls.Add(_more, 3, 0);
-            _toolbar.Controls.Add(_stop, 4, 0);
+            _toolbar.Controls.Add(_tabAudio, 2, 0);
+            _toolbar.Controls.Add(_onTop, 3, 0);
+            _toolbar.Controls.Add(_more, 4, 0);
+            _toolbar.Controls.Add(_stop, 5, 0);
 
             _mirror = new TvMirror { Dock = DockStyle.Fill };
 
@@ -516,6 +520,8 @@ namespace OnTopReplica.TvMode {
             base.OnActivated(e);
             //Coming back to the app: the open windows may have changed meanwhile
             ScheduleWindowListRefresh();
+            if (_session != null)
+                TabAudioBridge.Instance?.RequestStatus();
         }
 
         protected override void OnKeyDown(KeyEventArgs e) {

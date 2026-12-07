@@ -479,12 +479,6 @@ namespace OnTopReplica {
         /// <summary>
         ///   Looks up a localized string similar to Move the mouse into the picture to control the TV: click, scroll and type as usu.
         /// </summary>
-        internal static string TabAudioAvailable {
-            get {
-                return ResourceManager.GetString("TabAudioAvailable", resourceCulture);
-            }
-        }
-        
         internal static string TabAudioActive {
             get {
                 return ResourceManager.GetString("TabAudioActive", resourceCulture);
@@ -497,9 +491,153 @@ namespace OnTopReplica {
             }
         }
         
-        internal static string TabAudioSetup {
+        internal static string TabAudioReady {
             get {
-                return ResourceManager.GetString("TabAudioSetup", resourceCulture);
+                return ResourceManager.GetString("TabAudioReady", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioNeedsSetup {
+            get {
+                return ResourceManager.GetString("TabAudioNeedsSetup", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioNoResponse {
+            get {
+                return ResourceManager.GetString("TabAudioNoResponse", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioSendTab {
+            get {
+                return ResourceManager.GetString("TabAudioSendTab", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStopTab {
+            get {
+                return ResourceManager.GetString("TabAudioStopTab", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioSetUp {
+            get {
+                return ResourceManager.GetString("TabAudioSetUp", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioWizardTitle {
+            get {
+                return ResourceManager.GetString("TabAudioWizardTitle", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioWizardIntro {
+            get {
+                return ResourceManager.GetString("TabAudioWizardIntro", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioWizardBrowser {
+            get {
+                return ResourceManager.GetString("TabAudioWizardBrowser", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioWizardNoBrowser {
+            get {
+                return ResourceManager.GetString("TabAudioWizardNoBrowser", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep1Title {
+            get {
+                return ResourceManager.GetString("TabAudioStep1Title", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep1Text {
+            get {
+                return ResourceManager.GetString("TabAudioStep1Text", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep1Button {
+            get {
+                return ResourceManager.GetString("TabAudioStep1Button", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep1Folder {
+            get {
+                return ResourceManager.GetString("TabAudioStep1Folder", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep2Title {
+            get {
+                return ResourceManager.GetString("TabAudioStep2Title", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep2Text {
+            get {
+                return ResourceManager.GetString("TabAudioStep2Text", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep2Button {
+            get {
+                return ResourceManager.GetString("TabAudioStep2Button", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep3Title {
+            get {
+                return ResourceManager.GetString("TabAudioStep3Title", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep3Text {
+            get {
+                return ResourceManager.GetString("TabAudioStep3Text", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStep3Button {
+            get {
+                return ResourceManager.GetString("TabAudioStep3Button", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStepDone {
+            get {
+                return ResourceManager.GetString("TabAudioStepDone", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStepShortcut {
+            get {
+                return ResourceManager.GetString("TabAudioStepShortcut", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStepWaiting {
+            get {
+                return ResourceManager.GetString("TabAudioStepWaiting", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioStepUnknown {
+            get {
+                return ResourceManager.GetString("TabAudioStepUnknown", resourceCulture);
+            }
+        }
+        
+        internal static string TabAudioWizardReady {
+            get {
+                return ResourceManager.GetString("TabAudioWizardReady", resourceCulture);
             }
         }
         

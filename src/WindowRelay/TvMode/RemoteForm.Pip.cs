@@ -27,6 +27,7 @@ namespace OnTopReplica.TvMode {
             SuspendLayout();
             _castWindowTitle = null;
             _castAudio.Visible = false;
+            _tabAudio.Visible = false;
             _mirror.Visible = false;
             _thumb.Visible = true;
             _onTop.Checked = true;

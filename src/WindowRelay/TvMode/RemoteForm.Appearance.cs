@@ -162,6 +162,7 @@ namespace OnTopReplica.TvMode {
                 _castHint.Text = Strings.TvModeMirrorHint;
                 if (_castWindowTitle != null)
                     _castTitle.Text = string.Format(Strings.TvModeCasting, _castWindowTitle);
+                ShowCastAudioError();
             }
         }
 

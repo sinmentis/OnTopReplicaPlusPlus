@@ -24,6 +24,19 @@ namespace OnTopReplica.TvMode {
             public string Browser;
             public bool Capturing;
             public string Title;
+            public string Shortcut;
+            public string Devices;
+        }
+
+        /// <summary>What the extension of one browser reported.</summary>
+        public sealed class BrowserStatus {
+            /// <summary>Keyboard shortcut that toggles the capture of the active tab, or empty when none is set.</summary>
+            public string Shortcut { get; init; }
+            /// <summary>Whether the browser shows audio output names to the extension.</summary>
+            public bool DevicesVisible { get; init; }
+            /// <summary>Whether the extension reported its status yet.</summary>
+            public bool Known { get; init; }
+            public bool Capturing { get; init; }
         }
 
         static TabAudioBridge _instance;
@@ -83,6 +96,38 @@ namespace OnTopReplica.TvMode {
         /// <summary>Title of the captured tab, if any browser is capturing.</summary>
         public string CaptureTitle {
             get { return _clients.FirstOrDefault(c => c.Capturing)?.Title; }
+        }
+
+        /// <summary>Status of the extension in the browser with this executable, or null when it is not connected.</summary>
+        public BrowserStatus StatusOf(string browserPath) {
+            var clients = _clients.Where(c => browserPath != null && SamePath(c.Browser, browserPath)).ToList();
+            if (clients.Count == 0)
+                return null;
+            //Several profiles may be connected: prefer the most complete one
+            var best = clients.OrderByDescending(c => c.Capturing)
+                .ThenByDescending(c => c.Devices == "granted")
+                .ThenByDescending(c => !string.IsNullOrEmpty(c.Shortcut))
+                .First();
+            return new BrowserStatus {
+                Shortcut = best.Shortcut ?? "",
+                DevicesVisible = best.Devices == "granted",
+                Known = best.Devices != null,
+                Capturing = clients.Any(c => c.Capturing),
+            };
+        }
+
+        /// <summary>Asks every extension to report its status again (e.g. after the user changed a setting).</summary>
+        public void RequestStatus() {
+            var message = new JsonObject { ["type"] = "query" }.ToJsonString();
+            foreach (var client in _clients.ToList())
+                _ = SendAsync(client, message);
+        }
+
+        /// <summary>Stops every tab capture (the browser needs no user gesture for that).</summary>
+        public void StopCapture() {
+            var message = new JsonObject { ["type"] = "stop" }.ToJsonString();
+            foreach (var client in _clients.Where(c => c.Capturing).ToList())
+                _ = SendAsync(client, message);
         }
 
         /// <summary>Tells every extension whether WindowRelay is casting and which audio output the TV uses.</summary>
@@ -172,6 +217,18 @@ namespace OnTopReplica.TvMode {
                     client.Capturing = (bool?)message["active"] ?? false;
                     client.Title = client.Capturing ? (string)message["title"] : null;
                     Log.Write("Tab audio capture {0} in {1}", client.Capturing ? "started" : "stopped", client.Browser);
+                    break;
+
+                case "status":
+                    if (!_clients.Contains(client))
+                        return;
+                    var shortcut = (string)message["shortcut"];
+                    var devices = (string)message["devices"];
+                    if (shortcut == client.Shortcut && devices == client.Devices)
+                        return;
+                    client.Shortcut = shortcut;
+                    client.Devices = devices;
+                    Log.Write("Browser extension status in {0}: shortcut '{1}', audio output names {2}", client.Browser, shortcut, devices);
                     break;
 
                 default:

@@ -37,8 +37,11 @@ namespace OnTopReplica.TvMode {
             _session = session;
             _session.Ended += Session_Ended;
             _session.AudioFailed += (s, e) => ShowCastAudioError();
-            if (TabAudioBridge.Instance != null)
+            if (TabAudioBridge.Instance != null) {
                 TabAudioBridge.Instance.Changed += TabAudio_Changed;
+                TabAudioBridge.Instance.RequestStatus();
+            }
+            _tabAudioPending = false;
 
             SelectAudio(_castAudio, audioId);
             ShowCastAudioError();
@@ -59,6 +62,7 @@ namespace OnTopReplica.TvMode {
             if (TabAudioBridge.Instance != null)
                 TabAudioBridge.Instance.Changed -= TabAudio_Changed;
             session.Dispose();
+            _tabAudio.Visible = false;
 
             ShowSetupView();
             PinError(reason);
@@ -75,6 +79,7 @@ namespace OnTopReplica.TvMode {
             if (_session == null)
                 return;
 
+            UpdateTabAudioButton();
             _castHint.Text = _session.AudioError != null
                 ? Strings.TvModeErrorAudio + " " + _session.AudioError
                 : TabAudioHint() ?? Strings.TvModeMirrorHint;
@@ -90,14 +95,76 @@ namespace OnTopReplica.TvMode {
 
             if (bridge.CapturingBrowsers.Count > 0)
                 return string.Format(Strings.TabAudioActive, bridge.CaptureTitle ?? "");
-
-            if (string.IsNullOrEmpty(_session.AudioDeviceId))
+            if (!_tabAudio.Visible)
                 return null;
-            var browser = TvModeMethods.GetProcessImagePath(TvModeMethods.GetWindowProcessId(_session.Window.Handle));
-            return bridge.IsConnected(browser) ? Strings.TabAudioAvailable : null;
+            if (_tabAudioPending)
+                return Strings.TabAudioNoResponse;
+            return TabAudioReady() ? Strings.TabAudioReady : Strings.TabAudioNeedsSetup;
+        }
+
+        /// <summary>Path of the cast window's executable when it is a browser the extension supports.</summary>
+        private string CastBrowserPath() {
+            if (_session == null)
+                return null;
+            var path = TvModeMethods.GetProcessImagePath(TvModeMethods.GetWindowProcessId(_session.Window.Handle));
+            return TabAudioBrowsers.FromPath(path) != null ? path : null;
+        }
+
+        /// <summary>Whether WindowRelay can start the tab capture itself, by pressing the extension shortcut.</summary>
+        private bool TabAudioReady() {
+            var status = TabAudioBridge.Instance?.StatusOf(CastBrowserPath());
+            return status != null && status.DevicesVisible && TabAudioBrowsers.ParseShortcut(status.Shortcut) != null;
+        }
+
+        private void UpdateTabAudioButton() {
+            var bridge = TabAudioBridge.Instance;
+            bool capturing = bridge != null && bridge.CapturingBrowsers.Count > 0;
+            //Only useful when the browser's sound goes to the TV (or a tab already does)
+            bool relevant = bridge != null && CastBrowserPath() != null && !string.IsNullOrEmpty(_session?.AudioDeviceId);
+            _tabAudio.Visible = !_pipActive && (capturing || relevant);
+            _tabAudio.Text = capturing ? Strings.TabAudioStopTab
+                : TabAudioReady() ? Strings.TabAudioSendTab
+                : Strings.TabAudioSetUp;
+        }
+
+        bool _tabAudioPending;
+
+        private async void TabAudio_Click(object sender, EventArgs e) {
+            var bridge = TabAudioBridge.Instance;
+            if (bridge == null || _session == null)
+                return;
+
+            if (bridge.CapturingBrowsers.Count > 0) {
+                bridge.StopCapture();
+                return;
+            }
+            if (!TabAudioReady()) {
+                TabAudioSetupForm.ShowGuide(this, CastBrowserPath());
+                return;
+            }
+
+            //The browser only lets the extension capture a tab after a user gesture: its shortcut is one
+            var shortcut = bridge.StatusOf(CastBrowserPath()).Shortcut;
+            var window = _session.Window.Handle;
+            _tabAudio.Enabled = false;
+            try {
+                bool pressed = await TabAudioBrowsers.PressShortcut(window, shortcut);
+                for (int i = 0; pressed && i < 30 && bridge.CapturingBrowsers.Count == 0 && _session != null; i++)
+                    await System.Threading.Tasks.Task.Delay(100);
+                if (_session == null)
+                    return;
+                Activate();
+                _tabAudioPending = bridge.CapturingBrowsers.Count == 0;
+                ShowCastAudioError();
+            }
+            finally {
+                _tabAudio.Enabled = true;
+            }
         }
 
         private void TabAudio_Changed(object sender, EventArgs e) {
+            if (TabAudioBridge.Instance?.CapturingBrowsers.Count > 0)
+                _tabAudioPending = false;
             ShowCastAudioError();
         }
 

@@ -9,7 +9,7 @@
   "errNoApp": { "message": "WindowRelay is not running." },
   "errNoSession": { "message": "WindowRelay is not casting to a TV." },
   "errNoDevice": { "message": "No TV sound output is chosen in WindowRelay." },
-  "errPermission": { "message": "The browser does not show audio device names to the extension yet. Click \"Allow\" on this page once." },
+  "errPermission": { "message": "The browser does not show audio device names to the extension yet. Click \"Allow\" on this page once (or set \"Microphone\" to \"Allow\" in the extension's site settings)." },
   "errDevice": { "message": "The browser has no audio output named \"$1\"." },
   "errGrant": { "message": "Permission was not granted: $1" },
   "optionsIntro": { "message": "While WindowRelay casts a browser window to the TV, click this extension on a tab to send only that tab's sound to the TV. Everything else keeps playing on this PC." },
@@ -27,7 +27,11 @@
   "optionsGrant": { "message": "Allow" },
   "optionsHowTitle": { "message": "How to use" },
   "optionsHow1": { "message": "1. In WindowRelay, cast this browser's window to the TV and choose the TV's sound output." },
-  "optionsHow2": { "message": "2. On the tab to hear on the TV, click the WindowRelay icon or press $1. The icon shows \"TV\" while it is on." },
+  "optionsHow2": { "message": "2. In WindowRelay's casting toolbar click \"Only this tab's sound\" to send the tab shown in the cast window. You can also click the WindowRelay icon on a tab, or press $1. The icon shows \"TV\" while it is on." },
   "optionsHow3": { "message": "3. Click again to stop. Stopping the cast in WindowRelay also stops it." },
-  "optionsNoShortcut": { "message": "a shortcut you set in chrome://extensions/shortcuts" }
+  "optionsNoShortcut": { "message": "a shortcut you set in chrome://extensions/shortcuts" },
+  "errNoMicrophone": { "message": "This PC has no microphone, so the browser cannot ask for permission. The extension's site settings have been opened: set \"Microphone\" to \"Allow\", then come back to this page." },
+  "errGrantBlocked": { "message": "Microphone access is blocked for this extension. The extension's site settings have been opened: set \"Microphone\" to \"Allow\", then come back to this page." },
+  "optionsGrantHint": { "message": "No microphone, or no prompt appears?" },
+  "optionsGrantSettings": { "message": "Set \"Microphone\" to \"Allow\" in site settings" }
 }

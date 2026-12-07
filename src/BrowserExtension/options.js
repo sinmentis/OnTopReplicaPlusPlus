@@ -8,6 +8,7 @@ for (const el of document.querySelectorAll('[data-i18n]'))
 document.documentElement.lang = chrome.i18n.getUILanguage();
 
 let state = null;
+let grantMessage = null;
 
 async function shortcut() {
   const commands = await chrome.commands.getAll();
@@ -37,9 +38,17 @@ async function refresh() {
   show($('capture'), state.capturingTabId !== null ? t('optionsCaptureOn', state.capturingTitle || '') : t('optionsCaptureOff'),
     state.capturingTabId !== null ? true : undefined);
 
-  $('error').hidden = !state.lastError;
-  $('error').textContent = state.lastError || '';
-  await listDevices();
+  const named = await listDevices();
+  if (named) {
+    grantMessage = null;
+    if (state.lastError === t('errPermission')) {
+      state.lastError = null;
+      chrome.runtime.sendMessage({ target: 'background', type: 'clearError' }).catch(() => {});
+    }
+  }
+  const message = grantMessage || state.lastError;
+  $('error').hidden = !message;
+  $('error').textContent = message || '';
 }
 
 async function listDevices() {
@@ -47,6 +56,7 @@ async function listDevices() {
   const list = $('devices');
   list.replaceChildren();
   $('grant').hidden = outputs.length > 0;
+  $('grantHint').hidden = outputs.length > 0;
   for (const output of outputs) {
     const li = document.createElement('li');
     li.textContent = output.label;
@@ -54,6 +64,14 @@ async function listDevices() {
       li.className = 'match';
     list.append(li);
   }
+  return outputs.length > 0;
+}
+
+// The microphone permission is what makes the browser reveal output names. On a PC without any
+// microphone getUserMedia fails before prompting, so the permission has to be set in site settings.
+function openSiteSettings() {
+  const scheme = navigator.userAgent.includes(' Edg/') ? 'edge' : 'chrome';
+  chrome.tabs.create({ url: `${scheme}://settings/content/siteDetails?site=${encodeURIComponent(location.origin)}` });
 }
 
 $('grant').addEventListener('click', async () => {
@@ -62,11 +80,17 @@ $('grant').addEventListener('click', async () => {
     stream.getTracks().forEach(track => track.stop());
   }
   catch (e) {
-    $('error').hidden = false;
-    $('error').textContent = t('errGrant', e.message);
+    if (e.name === 'NotFoundError' || e.name === 'NotReadableError' || e.name === 'NotAllowedError') {
+      grantMessage = t(e.name === 'NotAllowedError' ? 'errGrantBlocked' : 'errNoMicrophone');
+      openSiteSettings();
+    }
+    else {
+      grantMessage = t('errGrant', e.message);
+    }
   }
   await refresh();
 });
+$('grantSettings').addEventListener('click', e => { e.preventDefault(); openSiteSettings(); });
 
 $('how2').textContent = t('optionsHow2', await shortcut());
 await refresh();
