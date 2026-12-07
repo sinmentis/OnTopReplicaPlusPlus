@@ -5,6 +5,7 @@
 [![License: MS-RL](https://img.shields.io/badge/license-MS--RL-blue)](LICENSE)
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows)
 [![Download](https://img.shields.io/badge/download-releases-2ea44f)](https://github.com/sinmentis/WindowRelay/releases)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/sinmentis)
 
 Watch something on your TV while you keep working on your PC.
 
@@ -88,6 +89,12 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 - **日常只用 WindowRelay**：投屏 Chrome/Edge 窗口并选择电视声音后，点工具栏上的“只送此标签页声音”，
   窗口里当前显示的标签页声音就会送到电视；点“停止标签页声音”或停止投屏即可恢复。
 - 正在送声音的标签页里视频全屏时，整个浏览器窗口会一起全屏，电视上只显示视频。
+
+WindowRelay 免费开源。觉得好用的话，欢迎在 [Ko-fi](https://ko-fi.com/sinmentis) 请我喝杯咖啡。
+
+## Support
+WindowRelay is free and open source. If it's useful to you, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/sinmentis).
 
 ## Credits & license
 Based on [OnTopReplica](https://github.com/LorenzCK/OnTopReplica) by Lorenz Cuno Klopfenstein and

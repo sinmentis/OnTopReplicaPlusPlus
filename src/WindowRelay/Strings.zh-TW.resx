@@ -417,19 +417,19 @@
     <value>自動檢查更新</value>
   </data>
   <data name="TabAudioActive" xml:space="preserve">
-    <value>電視上只播放分頁「{0}」的聲音，瀏覽器的其他聲音仍在這台電腦上播放。</value>
+    <value>電視只播放「{0}」，瀏覽器其他聲音留在電腦上。</value>
   </data>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>瀏覽器分頁聲音...</value>
   </data>
   <data name="TabAudioReady" xml:space="preserve">
-    <value>電視正在播放整個瀏覽器的聲音。按一下「只送此分頁聲音」，就只把視窗裡目前顯示的分頁聲音送到電視。</value>
+    <value>電視正在播放整個瀏覽器的聲音。按「只送此分頁聲音」，只讓目前分頁上電視。</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>電視正在播放整個瀏覽器的聲音。想只送一個分頁，請先完成一次瀏覽器擴充功能設定：按一下「設定分頁聲音」。</value>
+    <value>電視正在播放整個瀏覽器的聲音。想只送一個分頁？按「設定分頁聲音」，設定一次即可。</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
-    <value>瀏覽器沒有開始傳送分頁聲音。請在分頁上按一下 WindowRelay 擴充功能圖示，或在設定精靈裡檢查快速鍵。</value>
+    <value>瀏覽器沒有回應。請在分頁上按 WindowRelay 擴充功能圖示，或到設定精靈檢查快速鍵。</value>
   </data>
   <data name="TabAudioSendTab" xml:space="preserve">
     <value>只送此分頁聲音</value>
@@ -444,7 +444,7 @@
     <value>瀏覽器分頁聲音</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>投放 Chrome 或 Edge 視窗時，這個瀏覽器的所有聲音都會到電視上。裝上 WindowRelay 瀏覽器擴充功能後，可以只送你選的那個分頁。每個瀏覽器只需設定一次，之後都在 WindowRelay 裡操作。</value>
+    <value>投放 Chrome 或 Edge 時，整個瀏覽器的聲音都會上電視。裝上 WindowRelay 擴充功能，就能只送你選的分頁。每個瀏覽器只需設定一次。</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>瀏覽器：</value>
@@ -456,7 +456,7 @@
     <value>1. 安裝擴充功能</value>
   </data>
   <data name="TabAudioStep1Text" xml:space="preserve">
-    <value>按一下按鈕在 Chrome 線上應用程式商店開啟擴充功能（Edge 也能從這裡安裝），再按「加到 Chrome」。無法使用商店時可手動安裝：開啟「開發人員模式」，按一下「載入未封裝項目」，貼上已複製到剪貼簿的資料夾路徑。</value>
+    <value>在 Chrome 線上應用程式商店按「加到 Chrome」（Edge 同樣適用）。打不開商店？按「手動安裝」：開啟「開發人員模式」→「載入未封裝項目」→貼上已複製的路徑。</value>
   </data>
   <data name="TabAudioStep1Button" xml:space="preserve">
     <value>從 Chrome 線上應用程式商店安裝</value>
@@ -465,10 +465,10 @@
     <value>手動安裝</value>
   </data>
   <data name="TabAudioStep2Title" xml:space="preserve">
-    <value>2. 允許擴充功能看到聲音輸出</value>
+    <value>2. 授權讀取聲音輸出</value>
   </data>
   <data name="TabAudioStep2Text" xml:space="preserve">
-    <value>在開啟的頁面裡把「麥克風」設為「允許」。瀏覽器只有這樣才會把聲音輸出的名稱告訴擴充功能。不會錄音，沒有麥克風也可以。</value>
+    <value>把「麥克風」設為「允許」，擴充功能才能辨識電視的聲音輸出。不會錄音，沒有麥克風也可以。</value>
   </data>
   <data name="TabAudioStep2Button" xml:space="preserve">
     <value>開啟權限頁面</value>
@@ -477,7 +477,7 @@
     <value>3. 快速鍵</value>
   </data>
   <data name="TabAudioStep3Text" xml:space="preserve">
-    <value>WindowRelay 會替你按擴充功能的快速鍵。如果瀏覽器把它留空了（被其他擴充功能佔用），在開啟的頁面裡隨意設一個。</value>
+    <value>WindowRelay 透過快速鍵控制擴充功能。如果顯示為空（被其他擴充功能佔用），隨意設一個即可。</value>
   </data>
   <data name="TabAudioStep3Button" xml:space="preserve">
     <value>開啟快速鍵頁面</value>
@@ -495,6 +495,6 @@
     <value>請先安裝擴充功能</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>全部完成。投放這個瀏覽器時，在 WindowRelay 裡按一下「只送此分頁聲音」即可。</value>
+    <value>設定完成。投放瀏覽器時，在 WindowRelay 裡按「只送此分頁聲音」即可。</value>
   </data>
 </root>
