@@ -92,6 +92,7 @@ $('grant').addEventListener('click', async () => {
 });
 $('grantSettings').addEventListener('click', e => { e.preventDefault(); openSiteSettings(); });
 
+$('version').textContent = 'v' + chrome.runtime.getManifest().version;
 $('how2').textContent = t('optionsHow2', await shortcut());
 await refresh();
 setInterval(refresh, 2000);

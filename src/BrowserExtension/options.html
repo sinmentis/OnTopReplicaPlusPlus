@@ -8,6 +8,7 @@
     :root { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color-scheme: light dark; }
     body { max-width: 640px; margin: 32px auto; padding: 0 20px; }
     h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+    h1 #version { font-size: 13px; font-weight: 400; }
     h1 img { width: 32px; height: 32px; }
     h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; }
     p { margin: 6px 0; }
@@ -27,7 +28,7 @@
   <script src="options.js" type="module"></script>
 </head>
 <body>
-  <h1><img src="icons/icon48.png" alt=""><span data-i18n="extName"></span></h1>
+  <h1><img src="icons/icon48.png" alt=""><span data-i18n="extName"></span><span id="version" class="muted"></span></h1>
   <p class="muted" data-i18n="optionsIntro"></p>
   <p id="error" hidden></p>
 

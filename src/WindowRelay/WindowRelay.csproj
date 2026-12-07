@@ -88,4 +88,12 @@
     </None>
   </ItemGroup>
 
+  <!-- The browser extension shares the app's version (shown on its options page) -->
+  <Target Name="CheckExtensionVersion" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_AppVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\Properties\AssemblyInfo.cs')), 'AssemblyVersion\("(\d+\.\d+\.\d+)').Groups[1].Value)</_AppVersion>
+      <_ExtVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\BrowserExtension\manifest.json')), '"version":\s*"([^"]+)"').Groups[1].Value)</_ExtVersion>
+    </PropertyGroup>
+    <Error Condition="'$(_AppVersion)' != '$(_ExtVersion)'" Text="BrowserExtension\manifest.json version $(_ExtVersion) must match the app version $(_AppVersion)." />
+  </Target>
 </Project>
