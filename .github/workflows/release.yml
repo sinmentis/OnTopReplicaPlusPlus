@@ -54,6 +54,8 @@ jobs:
           New-Item -ItemType Directory -Force "dist" | Out-Null
           Compress-Archive -Path "publish\*" -DestinationPath "dist\WindowRelay_${ver}_portable.zip" -Force
           Compress-Archive -Path "Installer\WindowRelay-Setup.exe" -DestinationPath "dist\WindowRelay_${ver}_Setup.zip" -Force
+          # Stable name so releases/latest/download/WindowRelay-Setup.exe always points at the newest installer
+          Copy-Item "Installer\WindowRelay-Setup.exe" "dist\WindowRelay-Setup.exe"
           Installer\pack-extension.ps1 -Output "dist\WindowRelay_${ver}_browser_extension.zip"
 
       - name: Publish GitHub Release
@@ -64,12 +66,14 @@ jobs:
             WindowRelay (formerly OnTopReplicaPlusPlus) lets you control a window on another screen
             with separate per-app audio, or keep a live picture-in-picture window on your desktop.
 
-            - **Setup.zip**: installer with Start menu shortcuts.
+            - **WindowRelay-Setup.exe**: installer with Start menu shortcuts.
+            - **Setup.zip**: the same installer, zipped.
             - **portable.zip**: extract and run without installation.
 
             Requires Windows 10/11 and the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
           generate_release_notes: true
           files: |
+            dist/WindowRelay-Setup.exe
             dist/WindowRelay_${{ github.ref_name }}_portable.zip
             dist/WindowRelay_${{ github.ref_name }}_Setup.zip
             dist/WindowRelay_${{ github.ref_name }}_browser_extension.zip

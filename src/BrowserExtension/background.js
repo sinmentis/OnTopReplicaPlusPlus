@@ -3,6 +3,8 @@
 // played again from an offscreen document on the TV's audio output (AudioContext.setSinkId).
 // WindowRelay is reached through the native messaging host it registers.
 
+import { UNINSTALL_URL } from './links.js';
+
 const HOST_NAME = 'com.sinmentis.windowrelay';
 const RECONNECT_MS = 10000;
 const SESSION_WAIT_MS = 1500;
@@ -17,6 +19,8 @@ const state = {
 };
 
 let port = null;
+let portSettled = Promise.resolve();
+let settlePort = () => { };
 let reconnectTimer = null;
 let creatingOffscreen = null;
 let stateWaiters = [];
@@ -32,6 +36,8 @@ function connect() {
   clearTimeout(reconnectTimer);
   reconnectTimer = null;
 
+  // Settles on the host's first message, or when it turns out not to be installed
+  portSettled = new Promise(resolve => { settlePort = resolve; });
   try {
     port = chrome.runtime.connectNative(HOST_NAME);
   }
@@ -40,11 +46,15 @@ function connect() {
     return;
   }
   state.hostConnected = true;
-  port.onMessage.addListener(onHostMessage);
+  port.onMessage.addListener(message => {
+    settlePort();
+    onHostMessage(message);
+  });
   port.onDisconnect.addListener(() => onHostGone(chrome.runtime.lastError?.message));
 }
 
 function onHostGone(reason) {
+  settlePort();
   port = null;
   state.hostConnected = false;
   state.appConnected = false;
@@ -133,7 +143,7 @@ function reportCapture() {
 async function reportStatus() {
   const commands = await chrome.commands.getAll().catch(() => []);
   const shortcut = commands.find(c => c.name === '_execute_action')?.shortcut || '';
-  send({ type: 'status', shortcut, devices: await devicePermission() });
+  send({ type: 'status', shortcut, devices: await devicePermission(), id: chrome.runtime.id, version: chrome.runtime.getManifest().version });
 }
 
 /** The microphone permission is what makes the browser reveal audio output names. */
@@ -196,9 +206,9 @@ async function toggleCapture(tab) {
   connect();
   await waitForSession();
   if (!state.hostConnected)
-    return fail(tab, t('errNoHost'));
+    return fail(tab, t('errNoHost'), true);
   if (!state.appConnected)
-    return fail(tab, t('errNoApp'));
+    return fail(tab, t('errNoApp'), true);
   if (!state.session.active)
     return fail(tab, t('errNoSession'));
   if (!state.session.deviceName)
@@ -378,11 +388,18 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
   else if (message.type === 'getState') {
     connect();
-    restored.then(() => sendResponse({ ...state, session: { ...state.session } }));
+    const settled = Promise.race([portSettled, new Promise(resolve => setTimeout(resolve, 1500))]);
+    Promise.all([restored, settled]).then(() => sendResponse({ ...state, session: { ...state.session } }));
     return true;
   }
 });
 
+// First install: the extension does nothing without the desktop app, so walk the user through setup
+chrome.runtime.onInstalled.addListener(details => {
+  connect();
+  if (details.reason === 'install')
+    chrome.tabs.create({ url: chrome.runtime.getURL('options.html?welcome=1') });
+});
+chrome.runtime.setUninstallURL(UNINSTALL_URL).catch(() => { });
 chrome.runtime.onStartup.addListener(connect);
-chrome.runtime.onInstalled.addListener(connect);
 connect();

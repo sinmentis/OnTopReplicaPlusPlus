@@ -38,8 +38,12 @@ the browser keeps playing on your PC.
 
 **One-time setup (per browser).** Tray menu → **Browser tab audio...** (or the **Set up tab
 sound...** button while casting a browser) opens a guide that checks each step live:
-1. *Install the extension*: the guide opens `chrome://extensions` (or `edge://extensions`) and copies
-   the extension folder path. Turn on *Developer mode*, click *Load unpacked* and paste the path.
+1. *Install the extension*: **Get from Chrome Web Store** opens the
+   [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
+   page in that browser (Edge can install from there too); click *Add to Chrome*. Without the store,
+   **Install manually** opens `chrome://extensions` and copies the bundled extension folder path:
+   turn on *Developer mode*, click *Load unpacked* and paste the path.
+   If you install the extension first, its setup page links to the WindowRelay download and detects the app once it runs.
 2. *Let it see audio outputs*: the guide opens the extension's site settings; set *Microphone* to
    *Allow*. Browsers only reveal audio output names after this. Nothing is recorded, and it works
    without a microphone.
@@ -72,8 +76,11 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 
 - **首次设置（每个浏览器一次）**：托盘菜单 →“浏览器标签页声音...”（或投屏浏览器时工具栏上的“设置标签页声音...”）
   打开设置向导，每一步完成后会自动打勾：
-  1. 安装扩展：向导打开 `chrome://extensions`（或 `edge://extensions`），并把扩展文件夹路径复制到剪贴板。
-     开启“开发者模式”→“加载已解压的扩展程序”→ 粘贴路径。
+  1. 安装扩展：点“从 Chrome 应用商店安装”，在该浏览器里打开
+     [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
+     商店页（Edge 也能从这里装），点“添加至 Chrome”。无法访问商店时点“手动安装”：向导打开 `chrome://extensions`
+     并把扩展文件夹路径复制到剪贴板，开启“开发者模式”→“加载已解压的扩展程序”→ 粘贴路径。
+     如果先装了扩展，扩展的设置页会给出 WindowRelay 下载链接，App 启动后自动检测到。
   2. 允许看到声音输出：向导打开扩展的网站设置，把“麦克风”设为“允许”。浏览器只有这样才会告诉扩展声音输出的名称；
      不会录音，没有麦克风也可以。
   3. 快捷键：WindowRelay 通过扩展快捷键（默认 Alt+Shift+Y）启动标签页声音，因为浏览器要求由用户操作触发。

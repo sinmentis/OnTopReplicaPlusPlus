@@ -85,8 +85,22 @@ namespace OnTopReplica.TvMode {
 
         public static string ExtensionsPage => "extensions";
         public static string ShortcutsPage => "extensions/shortcuts";
-        public static string PermissionsPage =>
-            "settings/content/siteDetails?site=" + Uri.EscapeDataString("chrome-extension://" + TabAudioRegistration.ExtensionId);
+
+        /// <summary>Site settings of the extension, where the microphone permission is set.</summary>
+        public static string PermissionsPage(string extensionId) =>
+            "settings/content/siteDetails?site=" + Uri.EscapeDataString("chrome-extension://" + (extensionId ?? TabAudioRegistration.StoreExtensionId));
+
+        public static string StoreUrl => "https://chromewebstore.google.com/detail/" + TabAudioRegistration.StoreExtensionId;
+
+        /// <summary>Opens a web page in the browser (so that a store install lands in that browser).</summary>
+        public static void OpenUrl(Browser browser, string url) {
+            try {
+                Process.Start(new ProcessStartInfo(browser.Path, url) { UseShellExecute = false });
+            }
+            catch (Exception ex) {
+                Log.WriteException("Unable to open " + url + " in " + browser.Path, ex);
+            }
+        }
 
         #region Shortcut
 

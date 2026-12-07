@@ -456,13 +456,13 @@
     <value>1. 安裝擴充功能</value>
   </data>
   <data name="TabAudioStep1Text" xml:space="preserve">
-    <value>在擴充功能頁面開啟「開發人員模式」，按一下「載入未封裝項目」，選擇擴充功能資料夾。資料夾路徑已複製到剪貼簿，在選擇框裡貼上即可。</value>
+    <value>按一下按鈕在 Chrome 線上應用程式商店開啟擴充功能（Edge 也能從這裡安裝），再按「加到 Chrome」。無法使用商店時可手動安裝：開啟「開發人員模式」，按一下「載入未封裝項目」，貼上已複製到剪貼簿的資料夾路徑。</value>
   </data>
   <data name="TabAudioStep1Button" xml:space="preserve">
-    <value>開啟擴充功能頁面</value>
+    <value>從 Chrome 線上應用程式商店安裝</value>
   </data>
   <data name="TabAudioStep1Folder" xml:space="preserve">
-    <value>開啟資料夾</value>
+    <value>手動安裝</value>
   </data>
   <data name="TabAudioStep2Title" xml:space="preserve">
     <value>2. 允許擴充功能看到聲音輸出</value>

@@ -5,49 +5,85 @@
   <meta name="color-scheme" content="light dark">
   <title>WindowRelay</title>
   <style>
-    :root { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color-scheme: light dark; }
+    :root { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color-scheme: light dark; --line: #d0d7de; --accent: #0969da; }
+    @media (prefers-color-scheme: dark) { :root { --line: #3d444d; --accent: #4493f8; } }
     body { max-width: 640px; margin: 32px auto; padding: 0 20px; }
     h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
     h1 #version { font-size: 13px; font-weight: 400; }
     h1 img { width: 32px; height: 32px; }
-    h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; }
+    h2 { font-size: 15px; font-weight: 600; margin: 0; }
     p { margin: 6px 0; }
+    a { color: var(--accent); }
     .muted { opacity: .75; }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
-    dt { opacity: .75; }
-    dd { margin: 0; }
     .ok { color: #1a7f37; }
     .bad { color: #cf222e; }
     @media (prefers-color-scheme: dark) { .ok { color: #3fb950; } .bad { color: #f85149; } }
+    #welcome { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--accent); margin: 16px 0 0; }
+    #welcome h2 { margin-bottom: 4px; }
     #error { padding: 10px 12px; border-radius: 6px; border: 1px solid #cf222e; margin: 16px 0 0; }
-    button { font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    .step { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; }
+    .step header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .step header .state { margin-left: auto; font-size: 13px; white-space: nowrap; }
+    .step.done { opacity: .8; }
+    .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; font-size: 12px; flex: none; }
+    .step.done .num { background: #1a7f37; border-color: #1a7f37; color: #fff; }
+    button, .button { font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: inline-block; text-decoration: none; }
+    .button.primary { background: #1f883d; color: #fff; border: 1px solid #1a7f37; font-weight: 600; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; }
+    dt { opacity: .75; }
+    dd { margin: 0; }
     ul { margin: 6px 0; padding-left: 20px; }
     li.match { font-weight: 600; }
-    kbd { font: 12px ui-monospace, Consolas, monospace; padding: 1px 5px; border: 1px solid #8c959f; border-radius: 4px; }
+    footer { margin: 28px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+    footer a { margin-right: 14px; }
   </style>
   <script src="options.js" type="module"></script>
 </head>
 <body>
   <h1><img src="icons/icon48.png" alt=""><span data-i18n="extName"></span><span id="version" class="muted"></span></h1>
   <p class="muted" data-i18n="optionsIntro"></p>
+
+  <section id="welcome" hidden>
+    <h2 data-i18n="welcomeTitle"></h2>
+    <p data-i18n="welcomeText"></p>
+  </section>
   <p id="error" hidden></p>
 
-  <h2 data-i18n="optionsStatus"></h2>
-  <dl>
-    <dt data-i18n="optionsApp"></dt><dd id="app"></dd>
-    <dt data-i18n="optionsSession"></dt><dd id="session"></dd>
-    <dt data-i18n="optionsCapture"></dt><dd id="capture"></dd>
-  </dl>
+  <section class="step" id="stepApp">
+    <header><span class="num">1</span><h2 data-i18n="stepAppTitle"></h2><span class="state" id="app"></span></header>
+    <p data-i18n="stepAppText"></p>
+    <div id="appMissing" hidden>
+      <p><a class="button primary" id="download" target="_blank" rel="noopener" data-i18n="stepAppDownload"></a></p>
+      <p class="muted" data-i18n="stepAppAfter"></p>
+      <p class="muted"><a id="learnMore" target="_blank" rel="noopener" data-i18n="stepAppLearnMore"></a></p>
+    </div>
+    <p id="appNotRunning" class="muted" data-i18n="stepAppNotRunning" hidden></p>
+  </section>
 
-  <h2 data-i18n="optionsDevicesTitle"></h2>
-  <p data-i18n="optionsDevicesText"></p>
-  <p><button id="grant" data-i18n="optionsGrant"></button></p>
-  <p id="grantHint" class="muted"><span data-i18n="optionsGrantHint"></span> <a href="#" id="grantSettings" data-i18n="optionsGrantSettings"></a></p>
-  <ul id="devices"></ul>
+  <section class="step" id="stepDevices">
+    <header><span class="num">2</span><h2 data-i18n="optionsDevicesTitle"></h2><span class="state" id="devicesState"></span></header>
+    <p data-i18n="optionsDevicesText"></p>
+    <p><button id="grant" data-i18n="optionsGrant"></button></p>
+    <p id="grantHint" class="muted"><span data-i18n="optionsGrantHint"></span> <a href="#" id="grantSettings" data-i18n="optionsGrantSettings"></a></p>
+    <ul id="devices"></ul>
+  </section>
 
-  <h2 data-i18n="optionsHowTitle"></h2>
-  <p data-i18n="optionsHow1"></p>
-  <p id="how2"></p>
-  <p data-i18n="optionsHow3"></p>
+  <section class="step" id="stepUse">
+    <header><span class="num">3</span><h2 data-i18n="optionsHowTitle"></h2></header>
+    <p data-i18n="optionsHow1"></p>
+    <p id="how2"></p>
+    <p data-i18n="optionsHow3"></p>
+    <dl>
+      <dt data-i18n="optionsSession"></dt><dd id="session"></dd>
+      <dt data-i18n="optionsCapture"></dt><dd id="capture"></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <a id="donate" target="_blank" rel="noopener" data-i18n="footerDonate" hidden></a>
+    <a id="home" target="_blank" rel="noopener" data-i18n="footerHome"></a>
+    <a id="issues" target="_blank" rel="noopener" data-i18n="footerIssues"></a>
+    <a id="privacy" target="_blank" rel="noopener" data-i18n="footerPrivacy"></a>
+  </footer>
 </body>
 </html>

@@ -458,13 +458,13 @@
     <value>1. 安装扩展</value>
   </data>
   <data name="TabAudioStep1Text" xml:space="preserve">
-    <value>在扩展程序页面开启“开发者模式”，点击“加载已解压的扩展程序”，选择扩展文件夹。文件夹路径已复制到剪贴板，在选择框里粘贴即可。</value>
+    <value>点击按钮在 Chrome 应用商店打开扩展（Edge 也能从这里安装），再点“添加至 Chrome”。无法访问商店时可手动安装：开启“开发者模式”，点击“加载已解压的扩展程序”，粘贴已复制到剪贴板的文件夹路径。</value>
   </data>
   <data name="TabAudioStep1Button" xml:space="preserve">
-    <value>打开扩展程序页面</value>
+    <value>从 Chrome 应用商店安装</value>
   </data>
   <data name="TabAudioStep1Folder" xml:space="preserve">
-    <value>打开文件夹</value>
+    <value>手动安装</value>
   </data>
   <data name="TabAudioStep2Title" xml:space="preserve">
     <value>2. 允许扩展看到声音输出</value>

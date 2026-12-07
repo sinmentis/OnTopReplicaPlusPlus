@@ -26,6 +26,7 @@ namespace OnTopReplica.TvMode {
             public string Title;
             public string Shortcut;
             public string Devices;
+            public string ExtensionId;
         }
 
         /// <summary>What the extension of one browser reported.</summary>
@@ -37,6 +38,8 @@ namespace OnTopReplica.TvMode {
             /// <summary>Whether the extension reported its status yet.</summary>
             public bool Known { get; init; }
             public bool Capturing { get; init; }
+            /// <summary>ID of the connected extension (store or manually loaded), or null if not reported yet.</summary>
+            public string ExtensionId { get; init; }
         }
 
         static TabAudioBridge _instance;
@@ -113,6 +116,7 @@ namespace OnTopReplica.TvMode {
                 DevicesVisible = best.Devices == "granted",
                 Known = best.Devices != null,
                 Capturing = clients.Any(c => c.Capturing),
+                ExtensionId = best.ExtensionId,
             };
         }
 
@@ -224,6 +228,7 @@ namespace OnTopReplica.TvMode {
                         return;
                     var shortcut = (string)message["shortcut"];
                     var devices = (string)message["devices"];
+                    client.ExtensionId = (string)message["id"] ?? client.ExtensionId;
                     if (shortcut == client.Shortcut && devices == client.Devices)
                         return;
                     client.Shortcut = shortcut;

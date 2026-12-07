@@ -12,7 +12,10 @@ namespace OnTopReplica.TvMode {
     static class TabAudioRegistration {
 
         public const string HostName = "com.sinmentis.windowrelay";
+        /// <summary>ID of the unpacked extension shipped next to the exe (fixed by the manifest key).</summary>
         public const string ExtensionId = "nelifjjmllfdocllpkgfjjpegmhdphei";
+        /// <summary>ID assigned by the Chrome Web Store.</summary>
+        public const string StoreExtensionId = "pincbjilcflkjbklinjlleemmddhojhb";
 
         static readonly string[] BrowserKeys = {
             @"Software\Google\Chrome\NativeMessagingHosts\" + HostName,
@@ -36,7 +39,9 @@ namespace OnTopReplica.TvMode {
                     ["description"] = "WindowRelay tab audio",
                     ["path"] = exe,
                     ["type"] = "stdio",
-                    ["allowed_origins"] = new JsonArray("chrome-extension://" + ExtensionId + "/"),
+                    ["allowed_origins"] = new JsonArray(
+                        "chrome-extension://" + ExtensionId + "/",
+                        "chrome-extension://" + StoreExtensionId + "/"),
                 };
                 var json = manifest.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
                 if (!File.Exists(manifestPath) || File.ReadAllText(manifestPath) != json)

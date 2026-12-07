@@ -1,4 +1,5 @@
 import { listOutputs } from './sinks.js';
+import { DONATE_URL, DOWNLOAD_URL, HOME_URL, ISSUES_URL, PRIVACY_URL } from './links.js';
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = id => document.getElementById(id);
@@ -25,10 +26,16 @@ async function refresh() {
   if (!state)
     return;
 
+  // Without the native host the app is not installed (or was never started to register itself)
   if (!state.hostConnected)
-    show($('app'), t('optionsAppNoHost'), false);
+    show($('app'), '○ ' + t('stepAppMissing'), false);
+  else if (!state.appConnected)
+    show($('app'), '○ ' + t('stepAppStopped'), false);
   else
-    show($('app'), state.appConnected ? t('optionsAppOk') : t('errNoApp'), state.appConnected);
+    show($('app'), '✔ ' + t('optionsAppOk'), true);
+  $('appMissing').hidden = state.hostConnected;
+  $('appNotRunning').hidden = !state.hostConnected || state.appConnected;
+  $('stepApp').classList.toggle('done', state.appConnected);
 
   if (state.session.active)
     show($('session'), state.session.deviceName ? t('optionsSessionOn', state.session.deviceName) : t('errNoDevice'), !!state.session.deviceName);
@@ -39,6 +46,8 @@ async function refresh() {
     state.capturingTabId !== null ? true : undefined);
 
   const named = await listDevices();
+  show($('devicesState'), named ? '✔ ' + t('stepDone') : '○ ' + t('stepTodo'), named || undefined);
+  $('stepDevices').classList.toggle('done', named);
   if (named) {
     grantMessage = null;
     if (state.lastError === t('errPermission')) {
@@ -93,6 +102,16 @@ $('grant').addEventListener('click', async () => {
 $('grantSettings').addEventListener('click', e => { e.preventDefault(); openSiteSettings(); });
 
 $('version').textContent = 'v' + chrome.runtime.getManifest().version;
+$('welcome').hidden = new URLSearchParams(location.search).get('welcome') !== '1';
+$('download').href = DOWNLOAD_URL;
+$('learnMore').href = HOME_URL;
+$('home').href = HOME_URL;
+$('issues').href = ISSUES_URL;
+$('privacy').href = PRIVACY_URL;
+if (DONATE_URL) {
+  $('donate').href = DONATE_URL;
+  $('donate').hidden = false;
+}
 $('how2').textContent = t('optionsHow2', await shortcut());
 await refresh();
 setInterval(refresh, 2000);

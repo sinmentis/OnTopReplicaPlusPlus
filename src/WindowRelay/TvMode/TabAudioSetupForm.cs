@@ -78,15 +78,14 @@ namespace OnTopReplica.TvMode {
             _noBrowser = Wrapped(new Padding(0, 0, 0, 6));
             _noBrowser.Visible = _browser.Items.Count == 0;
 
-            _openExtensions = NewButton(() => {
-                CopyFolderPath();
-                TabAudioBrowsers.OpenPage(Selected, TabAudioBrowsers.ExtensionsPage);
-            });
+            _openExtensions = NewButton(() => TabAudioBrowsers.OpenUrl(Selected, TabAudioBrowsers.StoreUrl));
             _openFolder = NewButton(() => {
                 CopyFolderPath();
+                TabAudioBrowsers.OpenPage(Selected, TabAudioBrowsers.ExtensionsPage);
                 Shell.Execute(TabAudioRegistration.ExtensionFolder);
             });
-            _openPermissions = NewButton(() => TabAudioBrowsers.OpenPage(Selected, TabAudioBrowsers.PermissionsPage));
+            _openPermissions = NewButton(() => TabAudioBrowsers.OpenPage(Selected,
+                TabAudioBrowsers.PermissionsPage(TabAudioBridge.Instance?.StatusOf(Selected.Path)?.ExtensionId)));
             _openShortcuts = NewButton(() => TabAudioBrowsers.OpenPage(Selected, TabAudioBrowsers.ShortcutsPage));
 
             _install = NewStep(_openExtensions, _openFolder);

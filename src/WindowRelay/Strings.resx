@@ -458,13 +458,13 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>1. Install the extension</value>
   </data>
   <data name="TabAudioStep1Text" xml:space="preserve">
-    <value>On the extensions page, turn on Developer mode, click "Load unpacked" and choose the extension folder. Its path is copied to the clipboard: paste it in the folder box.</value>
+    <value>Click the button to open the extension in the Chrome Web Store (Edge can install it from there too) and click "Add to Chrome". Without the store, install it manually: turn on Developer mode, click "Load unpacked" and paste the folder path, which is copied to the clipboard.</value>
   </data>
   <data name="TabAudioStep1Button" xml:space="preserve">
-    <value>Open extensions page</value>
+    <value>Get from Chrome Web Store</value>
   </data>
   <data name="TabAudioStep1Folder" xml:space="preserve">
-    <value>Show folder</value>
+    <value>Install manually</value>
   </data>
   <data name="TabAudioStep2Title" xml:space="preserve">
     <value>2. Let the extension see audio outputs</value>
