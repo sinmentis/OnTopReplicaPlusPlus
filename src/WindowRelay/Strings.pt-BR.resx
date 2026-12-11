@@ -427,29 +427,20 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Som das guias do navegador...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>A TV reproduz todo o som deste navegador. Clique em “Só o som desta guia” para enviar apenas a guia exibida na janela.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Iniciando o som da guia…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>A TV reproduz todo o som deste navegador. Para enviar só uma guia, configure a extensão do navegador uma vez: clique em “Configurar som da guia”.</value>
+    <value>O som do navegador fica neste PC. Configure o som das guias na área de notificação.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>O navegador não começou a enviar o som da guia. Clique no ícone da extensão WindowRelay na guia ou confira o atalho no assistente de configuração.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Só o som desta guia</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Parar som da guia</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Configurar som da guia...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Som das guias do navegador</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Quando você envia uma janela do Chrome ou do Edge, todo o som desse navegador vai para a TV. Com a extensão WindowRelay para o navegador, só a guia que você escolher é enviada. Configure uma vez por navegador; depois, faça tudo pelo WindowRelay.</value>
+    <value>Configure a extensão uma vez por navegador para enviar apenas o som da guia ativa ao transmitir uma janela do Chrome ou Edge.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Navegador:</value>
@@ -500,6 +491,6 @@ Para isso, clique com o botão direito na área de trabalho e escolha Personaliz
     <value>Instale a extensão primeiro</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Tudo pronto. Enquanto este navegador estiver na TV, use o botão “Só o som desta guia” no WindowRelay.</value>
+    <value>Tudo pronto. Escolha a saída de som da TV e inicie a transmissão deste navegador.</value>
   </data>
 </root>

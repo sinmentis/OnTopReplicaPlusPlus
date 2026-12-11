@@ -424,29 +424,20 @@ Necesitas Windows Vista Home Premium o posterior.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Sonido de pestañas del navegador...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>La TV reproduce todo el sonido de este navegador. Haz clic en «Solo el sonido de esta pestaña» para enviar solo la pestaña que se ve en la ventana.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Iniciando el sonido de la pestaña…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>La TV reproduce todo el sonido de este navegador. Para enviar solo una pestaña, configura una vez la extensión del navegador: haz clic en «Configurar sonido de pestaña».</value>
+    <value>El sonido del navegador sigue en este PC. Configura el sonido de pestañas desde la bandeja del sistema.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>El navegador no empezó a enviar el sonido de la pestaña. Haz clic en el icono de la extensión WindowRelay en la pestaña o revisa el atajo en la guía de configuración.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Solo el sonido de esta pestaña</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Detener sonido de pestaña</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Configurar sonido de pestaña...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Sonido de pestañas del navegador</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Al enviar una ventana de Chrome o Edge, todo el sonido de ese navegador va a la TV. Con la extensión WindowRelay para el navegador, solo se envía la pestaña que elijas. Configúrala una vez por navegador; después, todo se hace desde WindowRelay.</value>
+    <value>Configura la extensión una vez por navegador para enviar solo el sonido de la pestaña activa al transmitir una ventana de Chrome o Edge.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Navegador:</value>
@@ -497,6 +488,6 @@ Necesitas Windows Vista Home Premium o posterior.</value>
     <value>Instala primero la extensión</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Todo listo. Mientras este navegador esté en la TV, usa el botón «Solo el sonido de esta pestaña» de WindowRelay.</value>
+    <value>Todo listo. Elige la salida de sonido de la TV e inicia la transmisión de este navegador.</value>
   </data>
 </root>

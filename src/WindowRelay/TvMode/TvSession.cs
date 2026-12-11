@@ -30,6 +30,8 @@ namespace OnTopReplica.TvMode {
 
         public TvSession(WindowHandle window, Screen tvScreen, Form remote, TvMirror mirror) {
             _source = new WindowTvSource(window, tvScreen);
+            var path = TvModeMethods.GetProcessImagePath(TvModeMethods.GetWindowProcessId(window.Handle));
+            TabAudioBrowserPath = TabAudioBrowsers.FromPath(path)?.Path;
             _remote = remote ?? throw new ArgumentNullException(nameof(remote));
             _mirror = mirror ?? throw new ArgumentNullException(nameof(mirror));
             _mouse = new VirtualMouse(mirror);
@@ -56,6 +58,10 @@ namespace OnTopReplica.TvMode {
         }
 
         public string AudioDeviceId { get; private set; }
+
+        public string TabAudioBrowserPath { get; }
+
+        public bool UsesTabAudio => TabAudioBrowserPath != null && !string.IsNullOrEmpty(AudioDeviceId);
 
         public string AudioError { get; private set; }
 
@@ -95,7 +101,8 @@ namespace OnTopReplica.TvMode {
 
             AudioDeviceId = deviceId;
             AudioError = null;
-            if (!string.IsNullOrEmpty(deviceId) && _active) {
+            //Never move other tabs to the TV, even while the extension is unavailable.
+            if (!string.IsNullOrEmpty(deviceId) && _active && !UsesTabAudio) {
                 _audio = new AudioRouter(deviceId);
                 SyncAudio();
             }
@@ -117,7 +124,7 @@ namespace OnTopReplica.TvMode {
                     Log.WriteException("Unable to resolve the TV audio device name", ex);
                 }
             }
-            bridge.PublishSession(_active, deviceName);
+            bridge.PublishSession(_active, deviceName, TabAudioBrowserPath);
         }
 
         private void TabAudio_Changed(object sender, EventArgs e) {

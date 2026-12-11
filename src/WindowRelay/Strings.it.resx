@@ -424,29 +424,20 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Audio delle schede del browser...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>La TV riproduce tutto l'audio di questo browser. Fai clic su “Solo l'audio di questa scheda” per inviare solo la scheda mostrata nella finestra.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Avvio dell&apos;audio della scheda…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>La TV riproduce tutto l'audio di questo browser. Per inviare una sola scheda, configura una volta l'estensione del browser: fai clic su “Configura audio scheda”.</value>
+    <value>L&apos;audio del browser resta su questo PC. Configura l&apos;audio delle schede dall&apos;area di notifica.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Il browser non ha iniziato a inviare l'audio della scheda. Fai clic sull'icona dell'estensione WindowRelay nella scheda o controlla la scorciatoia nella guida alla configurazione.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Solo l'audio di questa scheda</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Interrompi audio scheda</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Configura audio scheda...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Audio delle schede del browser</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Quando invii una finestra di Chrome o Edge, tutto l'audio di quel browser va alla TV. Con l'estensione WindowRelay per il browser viene inviata solo la scheda che scegli. Configurala una volta per ogni browser; poi fai tutto da WindowRelay.</value>
+    <value>Configura l&apos;estensione una volta per browser per inviare solo l&apos;audio della scheda attiva quando trasmetti una finestra di Chrome o Edge.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Browser:</value>
@@ -497,6 +488,6 @@ Per avviare WindowRelay serve Windows Vista Home Premium o superiore.</value>
     <value>Prima installa l'estensione</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Tutto pronto. Mentre questo browser è sulla TV, usa il pulsante “Solo l'audio di questa scheda” in WindowRelay.</value>
+    <value>Tutto pronto. Scegli l&apos;uscita audio della TV e avvia la trasmissione di questo browser.</value>
   </data>
 </root>

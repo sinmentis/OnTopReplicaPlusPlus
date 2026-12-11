@@ -424,29 +424,20 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Ton von Browser-Tabs...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>Der Fernseher gibt den gesamten Ton dieses Browsers wieder. Klicke auf „Nur Ton dieses Tabs“, um nur den Tab zu senden, der im Fenster zu sehen ist.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Tab-Ton wird gestartet…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>Der Fernseher gibt den gesamten Ton dieses Browsers wieder. Um nur einen Tab zu senden, richte einmalig die Browsererweiterung ein: Klicke auf „Tab-Ton einrichten“.</value>
+    <value>Der Browser-Ton bleibt auf diesem PC. Richten Sie den Tab-Ton im Infobereich ein.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Der Browser hat nicht begonnen, den Ton des Tabs zu senden. Klicke im Tab auf das Symbol der WindowRelay-Erweiterung oder prüfe die Tastenkombination in der Einrichtung.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Nur Ton dieses Tabs</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Tab-Ton beenden</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Tab-Ton einrichten...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Ton von Browser-Tabs</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Wenn du ein Chrome- oder Edge-Fenster sendest, geht der gesamte Ton des Browsers an den Fernseher. Mit der WindowRelay-Browsererweiterung wird nur der Tab gesendet, den du wählst. Einmal pro Browser einrichten – danach erledigst du alles in WindowRelay.</value>
+    <value>Richten Sie die Erweiterung einmal pro Browser ein, damit beim Übertragen eines Chrome- oder Edge-Fensters nur der Ton des aktiven Tabs gesendet wird.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Browser:</value>
@@ -497,6 +488,6 @@ Diese App benötigt Windows Vista Home Premium oder höher.</value>
     <value>Zuerst Erweiterung installieren</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Alles bereit. Wenn du diesen Browser sendest, nutze in WindowRelay die Schaltfläche „Nur Ton dieses Tabs“.</value>
+    <value>Alles bereit. Wählen Sie die Tonausgabe des Fernsehers und starten Sie die Übertragung dieses Browsers.</value>
   </data>
 </root>

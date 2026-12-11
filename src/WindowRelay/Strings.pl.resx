@@ -423,29 +423,20 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Dźwięk karty przeglądarki...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>Telewizor odtwarza cały dźwięk tej przeglądarki. Kliknij „Tylko dźwięk tej karty”, aby wysłać tylko kartę widoczną w oknie.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Uruchamianie dźwięku karty…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>Telewizor odtwarza cały dźwięk tej przeglądarki. Aby wysyłać tylko jedną kartę, raz skonfiguruj rozszerzenie przeglądarki: kliknij „Skonfiguruj dźwięk karty”.</value>
+    <value>Dźwięk przeglądarki pozostaje na tym komputerze. Skonfiguruj dźwięk karty w obszarze powiadomień.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Przeglądarka nie zaczęła wysyłać dźwięku karty. Kliknij ikonę rozszerzenia WindowRelay na karcie lub sprawdź skrót w kreatorze konfiguracji.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Tylko dźwięk tej karty</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Zatrzymaj dźwięk karty</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Skonfiguruj dźwięk karty...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Dźwięk karty przeglądarki</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Gdy wyświetlasz okno Chrome lub Edge na telewizorze, trafia tam cały dźwięk przeglądarki. Z rozszerzeniem WindowRelay wysyłana jest tylko wybrana karta. Skonfiguruj je raz w każdej przeglądarce – potem wszystko robisz w WindowRelay.</value>
+    <value>Skonfiguruj rozszerzenie raz dla każdej przeglądarki, aby podczas przesyłania okna Chrome lub Edge wysyłać tylko dźwięk aktywnej karty.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Przeglądarka:</value>
@@ -496,6 +487,6 @@ Aplikacja wymaga systemu Windows Vista Home Premium lub nowszego.</value>
     <value>Najpierw zainstaluj rozszerzenie</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Wszystko gotowe. Gdy wyświetlasz tę przeglądarkę, używaj w WindowRelay przycisku „Tylko dźwięk tej karty”.</value>
+    <value>Gotowe. Wybierz wyjście dźwięku telewizora i rozpocznij przesyłanie z tej przeglądarki.</value>
   </data>
 </root>

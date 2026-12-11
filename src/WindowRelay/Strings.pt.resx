@@ -424,29 +424,20 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Som dos separadores do navegador...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>A TV reproduz todo o som deste navegador. Clique em “Só o som deste separador” para enviar apenas o separador mostrado na janela.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>A iniciar o som do separador…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>A TV reproduz todo o som deste navegador. Para enviar só um separador, configure uma vez a extensão do navegador: clique em “Configurar som do separador”.</value>
+    <value>O som do navegador fica neste PC. Configure o som dos separadores na área de notificação.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>O navegador não começou a enviar o som do separador. Clique no ícone da extensão WindowRelay no separador ou verifique o atalho no guia de configuração.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Só o som deste separador</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Parar som do separador</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Configurar som do separador...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Som dos separadores do navegador</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Quando envia uma janela do Chrome ou do Edge, todo o som desse navegador vai para a TV. Com a extensão WindowRelay para o navegador, só é enviado o separador que escolher. Configure-a uma vez por navegador; depois, faz tudo a partir do WindowRelay.</value>
+    <value>Configure a extensão uma vez por navegador para enviar apenas o som do separador ativo ao transmitir uma janela do Chrome ou Edge.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Navegador:</value>
@@ -497,6 +488,6 @@ Para isso, clique com o botão direito do rato no ambiente de trabalho e escolha
     <value>Instale primeiro a extensão</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Tudo pronto. Enquanto este navegador estiver na TV, use o botão “Só o som deste separador” no WindowRelay.</value>
+    <value>Tudo pronto. Escolha a saída de som da TV e inicie a transmissão deste navegador.</value>
   </data>
 </root>

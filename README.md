@@ -33,12 +33,12 @@ For picture-in-picture, choose **Small window** instead. Hover it for the toolba
 change opacity, or Ctrl+click several windows to rotate between them.
 
 ### Sound from just one browser tab (Chrome / Edge)
-Windows switches sound per app, so casting one Chrome window would normally send *every* Chrome
-window's sound to the TV. The bundled browser extension sends only the tab you choose; the rest of
-the browser keeps playing on your PC.
+Windows can switch sound per app, not per tab. For Chrome and Edge, WindowRelay uses its browser
+extension instead, so only the tab shown when the cast starts plays on the TV. The rest of the
+browser keeps playing on your PC.
 
-**One-time setup (per browser).** Tray menu → **Browser tab audio...** (or the **Set up tab
-sound...** button while casting a browser) opens a guide that checks each step live:
+**One-time setup (per browser).** Tray menu → **Browser tab audio...** opens a guide that checks
+each step live:
 1. *Install the extension*: **Get from Chrome Web Store** opens the
    [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
    page in that browser (Edge can install from there too); click *Add to Chrome*. Without the store,
@@ -52,14 +52,14 @@ sound...** button while casting a browser) opens a guide that checks each step l
    tab capture, since browsers require a user action. If the browser left it empty because another
    extension uses it, set any shortcut in `chrome://extensions/shortcuts`.
 
-**Every day, only WindowRelay.** While casting a Chrome/Edge window with TV sound, click
-**Only this tab's sound** in the casting toolbar: the tab shown in that window goes to the TV.
-Click **Stop tab sound** (or stop casting) to undo. Clicking the extension icon on a tab still works too.
+**Every day, only WindowRelay.** Select the TV's sound output and start casting. If the extension
+isn't ready, casting still shows the picture, but browser sound stays on your PC. If needed, click
+the extension icon on the tab to start its audio. Stopping the cast restores local audio.
 
 Fullscreen video on a captured tab makes the whole browser window fullscreen, so the TV shows just the video.
 
 ## Good to know
-- Sound is switched per app, not per window. Use the browser extension above, or a separate browser just for the TV.
+- Outside Chrome and Edge, sound is switched per app, not per window.
 - Sound switching uses an undocumented Windows feature and could break after a Windows update.
 - DRM video (Netflix etc.) may show black in the preview. The TV itself is fine.
 - Admin windows can't be controlled unless WindowRelay also runs as admin.
@@ -72,10 +72,10 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
 ## 中文
 在电视上放视频，同时在电脑上干自己的事。选一个窗口投到电视（无边框铺满），只有这个程序的声音走电视；
 在自己屏幕的预览画面里用鼠标操作电视，电视上看不到鼠标。也可以把任意窗口变成置顶小窗。
-声音按程序切换，所以投一个 Chrome 窗口时，所有 Chrome 窗口的声音都会到电视上。
-用自带的浏览器扩展可以只送一个标签页，浏览器其他声音仍在电脑上播放：
+Windows 按程序切换声音。投屏 Chrome 或 Edge 时，WindowRelay 改用浏览器扩展，只把开始投屏时
+显示的标签页声音送到电视，浏览器其他声音留在电脑上：
 
-- **首次设置（每个浏览器一次）**：托盘菜单 →“浏览器标签页声音...”（或投屏浏览器时工具栏上的“设置标签页声音...”）
+- **首次设置（每个浏览器一次）**：托盘菜单 →“浏览器标签页声音...”
   打开设置向导，每一步完成后会自动打勾：
   1. 安装扩展：点“从 Chrome 应用商店安装”，在该浏览器里打开
      [WindowRelay tab audio](https://chromewebstore.google.com/detail/pincbjilcflkjbklinjlleemmddhojhb)
@@ -86,8 +86,8 @@ dotnet build src\WindowRelay\WindowRelay.csproj -c Release
      不会录音，没有麦克风也可以。
   3. 快捷键：WindowRelay 通过扩展快捷键（默认 Alt+Shift+Y）启动标签页声音，因为浏览器要求由用户操作触发。
      如果被其他扩展占用而留空，在 `chrome://extensions/shortcuts` 随便设一个。
-- **日常只用 WindowRelay**：投屏 Chrome/Edge 窗口并选择电视声音后，点工具栏上的“只送此标签页声音”，
-  窗口里当前显示的标签页声音就会送到电视；点“停止标签页声音”或停止投屏即可恢复。
+- **日常只用 WindowRelay**：选好电视的声音输出后开始投屏即可。扩展未就绪时，画面照常投屏，
+  浏览器声音留在电脑上。如果声音没有自动开始，可以在该标签页点扩展图标；停止投屏后声音恢复到电脑。
 - 正在送声音的标签页里视频全屏时，整个浏览器窗口会一起全屏，电视上只显示视频。
 
 WindowRelay 免费开源。觉得好用的话，欢迎在 [Ko-fi](https://ko-fi.com/sinmentis) 请我喝杯咖啡。

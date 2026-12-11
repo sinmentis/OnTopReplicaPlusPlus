@@ -416,7 +416,12 @@ namespace OnTopReplica.TvMode {
             var id = AudioIdOf(_castAudio);
             Settings.Default.SetTvAudioDevice(_session.TvScreen.DeviceName, id ?? string.Empty);
             try {
+                bool wasUsingTabAudio = _session.UsesTabAudio;
                 _session.SetAudioDevice(id);
+                if (!_session.UsesTabAudio)
+                    CancelTabAudioStart();
+                else if (!wasUsingTabAudio)
+                    _ = StartTabAudioAsync();
                 ShowCastAudioError();
             }
             catch (Exception ex) {

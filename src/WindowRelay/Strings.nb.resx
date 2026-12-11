@@ -423,29 +423,20 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Lyd fra nettleserfaner...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>TV-en spiller all lyd fra denne nettleseren. Klikk på «Kun lyd fra denne fanen» for å sende bare fanen som vises i vinduet.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Starter fanelyd…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>TV-en spiller all lyd fra denne nettleseren. For å sende bare én fane må du konfigurere nettleserutvidelsen én gang: Klikk på «Konfigurer fanelyd».</value>
+    <value>Nettleserlyden blir på denne PC-en. Sett opp fanelyd fra systemstatusfeltet.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Nettleseren begynte ikke å sende lyden fra fanen. Klikk på ikonet til WindowRelay-utvidelsen i fanen, eller sjekk hurtigtasten i oppsettveiviseren.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Kun lyd fra denne fanen</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Stopp fanelyd</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Konfigurer fanelyd...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Lyd fra nettleserfaner</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Når du sender et Chrome- eller Edge-vindu, går all lyd fra nettleseren til TV-en. Med nettleserutvidelsen for WindowRelay sendes bare fanen du velger. Konfigurer den én gang per nettleser – deretter gjør du alt fra WindowRelay.</value>
+    <value>Sett opp utvidelsen én gang per nettleser, slik at bare lyden fra den aktive fanen sendes når du viser et Chrome- eller Edge-vindu på TV-en.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Nettleser:</value>
@@ -496,6 +487,6 @@ Programmet krever Windows Vista Home Premium eller nyere.</value>
     <value>Installer utvidelsen først</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Alt er klart. Når du sender denne nettleseren, bruker du knappen «Kun lyd fra denne fanen» i WindowRelay.</value>
+    <value>Alt er klart. Velg TV-ens lydutgang og start visningen av denne nettleseren.</value>
   </data>
 </root>

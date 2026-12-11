@@ -423,29 +423,20 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Zvuk karty prohlížeče...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>Televize přehrává veškerý zvuk tohoto prohlížeče. Klikněte na „Jen zvuk této karty“ a pošlete jen kartu zobrazenou v okně.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Spouští se zvuk karty…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>Televize přehrává veškerý zvuk tohoto prohlížeče. Chcete-li posílat jen jednu kartu, jednou nastavte rozšíření prohlížeče: klikněte na „Nastavit zvuk karty“.</value>
+    <value>Zvuk prohlížeče zůstává v počítači. Nastavte zvuk karty v nabídce v oznamovací oblasti.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Prohlížeč nezačal posílat zvuk karty. Klikněte na kartě na ikonu rozšíření WindowRelay nebo zkontrolujte zkratku v průvodci nastavením.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Jen zvuk této karty</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Zastavit zvuk karty</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Nastavit zvuk karty...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Zvuk karty prohlížeče</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Když zobrazíte okno Chrome nebo Edge na televizi, jde tam veškerý zvuk prohlížeče. S rozšířením WindowRelay se pošle jen karta, kterou vyberete. Nastavte ho jednou pro každý prohlížeč – pak už vše děláte ve WindowRelay.</value>
+    <value>Nastavte rozšíření jednou pro každý prohlížeč, aby se při přenosu okna Chrome nebo Edge odesílal pouze zvuk aktivní karty.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Prohlížeč:</value>
@@ -496,6 +487,6 @@ Tato aplikace vyžaduje Windows Vista Home Premium nebo novější.</value>
     <value>Nejprve nainstalujte rozšíření</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Vše je připraveno. Když zobrazujete tento prohlížeč na televizi, použijte ve WindowRelay tlačítko „Jen zvuk této karty“.</value>
+    <value>Hotovo. Vyberte zvukový výstup televize a spusťte přenos tohoto prohlížeče.</value>
   </data>
 </root>

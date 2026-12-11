@@ -423,29 +423,20 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Tarayıcı sekmesi sesi...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>TV bu tarayıcının tüm sesini çalıyor. Yalnızca pencerede gösterilen sekmeyi göndermek için “Yalnızca bu sekmenin sesi” düğmesini tıklayın.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Sekme sesi başlatılıyor…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>TV bu tarayıcının tüm sesini çalıyor. Tek bir sekme göndermek için tarayıcı uzantısını bir kez kurun: “Sekme sesini ayarla...” düğmesini tıklayın.</value>
+    <value>Tarayıcı sesi bu bilgisayarda kalır. Bildirim alanından sekme sesini ayarlayın.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Tarayıcı sekmenin sesini göndermeye başlamadı. Sekmede WindowRelay uzantısının simgesini tıklayın veya kurulum kılavuzundaki kısayolu kontrol edin.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Yalnızca bu sekmenin sesi</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Sekme sesini durdur</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Sekme sesini ayarla...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Tarayıcı sekmesi sesi</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Bir Chrome veya Edge penceresini yansıttığınızda, o tarayıcının tüm sesi TV'ye gider. WindowRelay tarayıcı uzantısıyla yalnızca seçtiğiniz sekme gönderilir. Her tarayıcı için bir kez kurun; sonrasında her şeyi WindowRelay'dan yaparsınız.</value>
+    <value>Chrome veya Edge penceresini yansıtırken yalnızca etkin sekmenin sesini göndermek için uzantıyı tarayıcı başına bir kez ayarlayın.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Tarayıcı:</value>
@@ -496,6 +487,6 @@ Bu uygulama için Windows Vista Home Premium veya üstü gerekir.</value>
     <value>Önce uzantıyı yükleyin</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Her şey hazır. Bu tarayıcıyı yansıtırken WindowRelay'daki “Yalnızca bu sekmenin sesi” düğmesini kullanın.</value>
+    <value>Hazır. TV&apos;nin ses çıkışını seçin ve bu tarayıcıyı yansıtmaya başlayın.</value>
   </data>
 </root>

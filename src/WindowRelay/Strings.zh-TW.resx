@@ -422,29 +422,20 @@
   <data name="TrayTabAudio" xml:space="preserve">
     <value>瀏覽器分頁聲音...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>電視正在播放整個瀏覽器的聲音。按「只送此分頁聲音」，只讓目前分頁上電視。</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>正在連接分頁聲音…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>電視正在播放整個瀏覽器的聲音。想只送一個分頁？按「設定分頁聲音」，設定一次即可。</value>
+    <value>瀏覽器聲音留在電腦上。請在系統匣選單開啟「瀏覽器分頁聲音」完成設定。</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>瀏覽器沒有回應。請在分頁上按 WindowRelay 擴充功能圖示，或到設定精靈檢查快速鍵。</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>只送此分頁聲音</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>停止分頁聲音</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>設定分頁聲音...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>瀏覽器分頁聲音</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>投放 Chrome 或 Edge 時，整個瀏覽器的聲音都會上電視。裝上 WindowRelay 擴充功能，就能只送你選的分頁。每個瀏覽器只需設定一次。</value>
+    <value>每個瀏覽器只需設定一次擴充功能。之後投放 Chrome 或 Edge 時，只會傳送開始投放時顯示的分頁聲音。</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>瀏覽器：</value>
@@ -495,6 +486,6 @@
     <value>請先安裝擴充功能</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>設定完成。投放瀏覽器時，在 WindowRelay 裡按「只送此分頁聲音」即可。</value>
+    <value>設定完成。選好電視的聲音輸出後，直接開始投放即可。</value>
   </data>
 </root>

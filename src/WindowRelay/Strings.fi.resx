@@ -318,29 +318,20 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Selaimen välilehden ääni...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>Televisiosta kuuluu kaikki tämän selaimen ääni. Valitse ”Vain tämän välilehden ääni”, niin vain ikkunassa näkyvän välilehden ääni lähetetään.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Välilehden ääni käynnistyy…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>Televisiosta kuuluu kaikki tämän selaimen ääni. Jos haluat lähettää vain yhden välilehden, ota selainlaajennus käyttöön kerran: valitse ”Ota välilehden ääni käyttöön”.</value>
+    <value>Selaimen ääni jää tähän tietokoneeseen. Määritä välilehden ääni ilmaisinalueen valikosta.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Selain ei alkanut lähettää välilehden ääntä. Napsauta välilehdellä WindowRelay-laajennuksen kuvaketta tai tarkista pikanäppäin käyttöönotto-ohjeesta.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Vain tämän välilehden ääni</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Lopeta välilehden ääni</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Ota välilehden ääni käyttöön...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Selaimen välilehden ääni</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Kun lähetät Chrome- tai Edge-ikkunan, kaikki selaimen ääni menee televisioon. WindowRelay-selainlaajennuksella lähetetään vain valitsemasi välilehti. Ota se käyttöön kerran kussakin selaimessa – sen jälkeen hoidat kaiken WindowRelaysta.</value>
+    <value>Määritä laajennus kerran selainta kohti, jotta Chrome- tai Edge-ikkunasta lähetetään vain aktiivisen välilehden ääni.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Selain:</value>
@@ -391,6 +382,6 @@ Tämä sovellus vaatii Windows Vista Home Premiumin tai uudemman.</value>
     <value>Asenna ensin laajennus</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Kaikki valmista. Kun lähetät tätä selainta, käytä WindowRelayn ”Vain tämän välilehden ääni” -painiketta.</value>
+    <value>Valmista. Valitse television äänilähtö ja aloita tämän selaimen lähetys.</value>
   </data>
 </root>

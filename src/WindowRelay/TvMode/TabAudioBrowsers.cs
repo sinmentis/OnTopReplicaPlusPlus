@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using OnTopReplica.Native;
 
@@ -109,13 +110,15 @@ namespace OnTopReplica.TvMode {
         /// way to start a tab capture without clicking in the browser (Chrome requires a user gesture).
         /// Returns false when the shortcut cannot be typed.
         /// </summary>
-        public static async Task<bool> PressShortcut(IntPtr window, string shortcut) {
+        public static async Task<bool> PressShortcut(IntPtr window, string shortcut, CancellationToken token) {
             var keys = ParseShortcut(shortcut);
             if (keys == null)
                 return false;
 
+            token.ThrowIfCancellationRequested();
             WindowManagerMethods.SetForegroundWindow(window);
-            await Task.Delay(150);
+            await Task.Delay(150, token);
+            token.ThrowIfCancellationRequested();
             if (WindowManagerMethods.GetForegroundWindow() != window) {
                 Log.Write("Tab audio: the browser window did not come to the front");
                 return false;
@@ -127,7 +130,10 @@ namespace OnTopReplica.TvMode {
             foreach (var key in Enumerable.Reverse(keys))
                 inputs.Add(KeyInput(key, true));
             var array = inputs.ToArray();
-            return SendInput((uint)array.Length, array, Marshal.SizeOf<INPUT>()) == array.Length;
+            if (SendInput((uint)array.Length, array, Marshal.SizeOf<INPUT>()) == array.Length)
+                return true;
+            Log.Write("Tab audio: unable to send the extension shortcut (Win32 error {0})", Marshal.GetLastPInvokeError());
+            return false;
         }
 
         /// <summary>Converts a Chrome shortcut ("Alt+Shift+Y", "Ctrl+Comma", "MediaPlayPause") into virtual keys.</summary>

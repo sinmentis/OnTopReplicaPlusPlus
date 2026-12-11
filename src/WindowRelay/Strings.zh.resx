@@ -424,29 +424,20 @@
   <data name="TrayTabAudio" xml:space="preserve">
     <value>浏览器标签页声音...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>电视正在播放整个浏览器的声音。点“只送此标签页声音”，只让当前标签页上电视。</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>正在连接标签页声音…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>电视正在播放整个浏览器的声音。想只送一个标签页？点“设置标签页声音”，一次设置即可。</value>
+    <value>浏览器声音留在电脑上。请在托盘菜单打开“浏览器标签页声音”完成设置。</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>浏览器没有响应。请在标签页上点 WindowRelay 扩展图标，或到设置向导检查快捷键。</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>只送此标签页声音</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>停止标签页声音</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>设置标签页声音...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>浏览器标签页声音</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>投屏 Chrome 或 Edge 时，整个浏览器的声音都会上电视。装上 WindowRelay 扩展，就能只送你选的标签页。每个浏览器只需设置一次。</value>
+    <value>每个浏览器只需设置一次扩展。之后投屏 Chrome 或 Edge 时，只会发送开始投屏时显示的标签页声音。</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>浏览器：</value>
@@ -497,6 +488,6 @@
     <value>请先安装扩展</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>设置完成。投屏浏览器时，在 WindowRelay 里点“只送此标签页声音”即可。</value>
+    <value>设置完成。选好电视的声音输出后，直接开始投屏即可。</value>
   </data>
 </root>

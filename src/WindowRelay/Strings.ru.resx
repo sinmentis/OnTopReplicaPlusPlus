@@ -423,29 +423,20 @@
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Звук вкладки браузера...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>Телевизор воспроизводит весь звук этого браузера. Нажмите «Звук только этой вкладки», чтобы передавать только вкладку, открытую в окне.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Включается звук вкладки…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>Телевизор воспроизводит весь звук этого браузера. Чтобы передавать только одну вкладку, один раз настройте расширение для браузера: нажмите «Настроить звук вкладки».</value>
+    <value>Звук браузера остаётся на этом компьютере. Настройте звук вкладок через меню в области уведомлений.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>Браузер не начал передавать звук вкладки. Нажмите значок расширения WindowRelay на вкладке или проверьте сочетание клавиш в мастере настройки.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Звук только этой вкладки</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Остановить звук вкладки</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Настроить звук вкладки...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Звук вкладки браузера</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Когда вы показываете окно Chrome или Edge на телевизоре, туда уходит весь звук браузера. С расширением WindowRelay передаётся только выбранная вкладка. Настройте его один раз для каждого браузера — дальше всё делается в WindowRelay.</value>
+    <value>Настройте расширение один раз для каждого браузера, чтобы при показе окна Chrome или Edge передавался только звук активной вкладки.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Браузер:</value>
@@ -496,6 +487,6 @@
     <value>Сначала установите расширение</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>Всё готово. Когда этот браузер показывается на телевизоре, нажимайте в WindowRelay кнопку «Звук только этой вкладки».</value>
+    <value>Готово. Выберите аудиовыход телевизора и запустите показ из этого браузера.</value>
   </data>
 </root>

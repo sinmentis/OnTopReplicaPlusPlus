@@ -491,9 +491,9 @@ namespace OnTopReplica {
             }
         }
         
-        internal static string TabAudioReady {
+        internal static string TabAudioStarting {
             get {
-                return ResourceManager.GetString("TabAudioReady", resourceCulture);
+                return ResourceManager.GetString("TabAudioStarting", resourceCulture);
             }
         }
         
@@ -506,24 +506,6 @@ namespace OnTopReplica {
         internal static string TabAudioNoResponse {
             get {
                 return ResourceManager.GetString("TabAudioNoResponse", resourceCulture);
-            }
-        }
-        
-        internal static string TabAudioSendTab {
-            get {
-                return ResourceManager.GetString("TabAudioSendTab", resourceCulture);
-            }
-        }
-        
-        internal static string TabAudioStopTab {
-            get {
-                return ResourceManager.GetString("TabAudioStopTab", resourceCulture);
-            }
-        }
-        
-        internal static string TabAudioSetUp {
-            get {
-                return ResourceManager.GetString("TabAudioSetUp", resourceCulture);
             }
         }
         

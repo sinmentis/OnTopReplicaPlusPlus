@@ -424,29 +424,20 @@ You must run this application on Windows Vista Home Premium or better.</value>
   <data name="TrayTabAudio" xml:space="preserve">
     <value>Browser tab audio...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>The TV plays all of this browser's sound. Click "Only this tab's sound" to send just the tab shown in the window.</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>Starting tab audio...</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>The TV plays all of this browser's sound. To send just one tab, set up the browser extension once: click "Set up tab sound".</value>
+    <value>Browser sound stays on this PC. Open Browser tab audio from the tray to set it up.</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>The browser did not start sending the tab's sound. Click the WindowRelay extension icon on the tab, or check the shortcut in the setup guide.</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>Only this tab's sound</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>Stop tab sound</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>Set up tab sound...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>Browser tab sound</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>When you cast a Chrome or Edge window, all of that browser's sound goes to the TV. With the WindowRelay browser extension, only the tab you choose is sent. Set it up once per browser; afterwards everything is done from WindowRelay.</value>
+    <value>Set up the extension once per browser to send only the active tab&apos;s sound when you cast a Chrome or Edge window.</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>Browser:</value>
@@ -497,6 +488,6 @@ You must run this application on Windows Vista Home Premium or better.</value>
     <value>Install the extension first</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>All set. While casting this browser, use the "Only this tab's sound" button in WindowRelay.</value>
+    <value>All set. Choose the TV&apos;s sound output and start casting this browser.</value>
   </data>
 </root>

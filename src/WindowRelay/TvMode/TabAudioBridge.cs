@@ -38,6 +38,7 @@ namespace OnTopReplica.TvMode {
             /// <summary>Whether the extension reported its status yet.</summary>
             public bool Known { get; init; }
             public bool Capturing { get; init; }
+            public string CaptureTitle { get; init; }
             /// <summary>ID of the connected extension (store or manually loaded), or null if not reported yet.</summary>
             public string ExtensionId { get; init; }
         }
@@ -49,6 +50,7 @@ namespace OnTopReplica.TvMode {
         readonly CancellationTokenSource _stop = new CancellationTokenSource();
         bool _sessionActive;
         string _deviceName;
+        string _browserPath;
 
         TabAudioBridge(SynchronizationContext ui) {
             _ui = ui;
@@ -96,11 +98,6 @@ namespace OnTopReplica.TvMode {
             }
         }
 
-        /// <summary>Title of the captured tab, if any browser is capturing.</summary>
-        public string CaptureTitle {
-            get { return _clients.FirstOrDefault(c => c.Capturing)?.Title; }
-        }
-
         /// <summary>Status of the extension in the browser with this executable, or null when it is not connected.</summary>
         public BrowserStatus StatusOf(string browserPath) {
             var clients = _clients.Where(c => browserPath != null && SamePath(c.Browser, browserPath)).ToList();
@@ -115,7 +112,8 @@ namespace OnTopReplica.TvMode {
                 Shortcut = best.Shortcut ?? "",
                 DevicesVisible = best.Devices == "granted",
                 Known = best.Devices != null,
-                Capturing = clients.Any(c => c.Capturing),
+                Capturing = best.Capturing,
+                CaptureTitle = best.Title,
                 ExtensionId = best.ExtensionId,
             };
         }
@@ -127,29 +125,29 @@ namespace OnTopReplica.TvMode {
                 _ = SendAsync(client, message);
         }
 
-        /// <summary>Stops every tab capture (the browser needs no user gesture for that).</summary>
-        public void StopCapture() {
+        /// <summary>Stops a previous capture before starting audio on the newly cast window.</summary>
+        public void StopCapture(string browserPath) {
             var message = new JsonObject { ["type"] = "stop" }.ToJsonString();
-            foreach (var client in _clients.Where(c => c.Capturing).ToList())
+            foreach (var client in _clients.Where(c => c.Capturing && SamePath(c.Browser, browserPath)).ToList())
                 _ = SendAsync(client, message);
         }
 
         /// <summary>Tells every extension whether WindowRelay is casting and which audio output the TV uses.</summary>
-        public void PublishSession(bool active, string deviceName) {
-            if (_sessionActive == active && _deviceName == deviceName)
+        public void PublishSession(bool active, string deviceName, string browserPath) {
+            if (_sessionActive == active && _deviceName == deviceName && SamePath(_browserPath, browserPath))
                 return;
             _sessionActive = active;
             _deviceName = active ? deviceName : null;
-            var message = SessionMessage();
+            _browserPath = browserPath;
             foreach (var client in _clients.ToList())
-                _ = SendAsync(client, message);
+                _ = SendAsync(client, SessionMessage(client));
         }
 
-        string SessionMessage() {
+        string SessionMessage(Client client) {
             return new JsonObject {
                 ["type"] = "session",
                 ["active"] = _sessionActive,
-                ["deviceName"] = _deviceName,
+                ["deviceName"] = _browserPath == null || SamePath(client.Browser, _browserPath) ? _deviceName : null,
             }.ToJsonString();
         }
 
@@ -212,7 +210,7 @@ namespace OnTopReplica.TvMode {
                     client.Browser = (string)message["browser"];
                     _clients.Add(client);
                     Log.Write("Browser extension connected ({0})", client.Browser ?? "unknown browser");
-                    _ = SendAsync(client, SessionMessage());
+                    _ = SendAsync(client, SessionMessage(client));
                     break;
 
                 case "capture":

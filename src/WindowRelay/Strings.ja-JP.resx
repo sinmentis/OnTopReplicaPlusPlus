@@ -423,29 +423,20 @@
   <data name="TrayTabAudio" xml:space="preserve">
     <value>ブラウザーのタブ音声...</value>
   </data>
-  <data name="TabAudioReady" xml:space="preserve">
-    <value>テレビではこのブラウザーのすべての音声が再生されています。ウィンドウに表示中のタブだけを送るには、「このタブの音声のみ」をクリックしてください。</value>
+  <data name="TabAudioStarting" xml:space="preserve">
+    <value>タブの音声を開始しています…</value>
   </data>
   <data name="TabAudioNeedsSetup" xml:space="preserve">
-    <value>テレビではこのブラウザーのすべての音声が再生されています。1 つのタブだけを送るには、ブラウザーの拡張機能を一度設定してください: 「タブ音声を設定...」をクリックします。</value>
+    <value>ブラウザーの音声はこの PC に残ります。タスクトレイからタブ音声を設定してください。</value>
   </data>
   <data name="TabAudioNoResponse" xml:space="preserve">
     <value>ブラウザーがタブの音声を送り始めませんでした。タブで WindowRelay 拡張機能のアイコンをクリックするか、セットアップ ガイドでショートカットを確認してください。</value>
-  </data>
-  <data name="TabAudioSendTab" xml:space="preserve">
-    <value>このタブの音声のみ</value>
-  </data>
-  <data name="TabAudioStopTab" xml:space="preserve">
-    <value>タブ音声を停止</value>
-  </data>
-  <data name="TabAudioSetUp" xml:space="preserve">
-    <value>タブ音声を設定...</value>
   </data>
   <data name="TabAudioWizardTitle" xml:space="preserve">
     <value>ブラウザーのタブ音声</value>
   </data>
   <data name="TabAudioWizardIntro" xml:space="preserve">
-    <value>Chrome や Edge のウィンドウをテレビに表示すると、そのブラウザーの音声はすべてテレビに送られます。WindowRelay のブラウザー拡張機能を使うと、選んだタブの音声だけを送れます。設定はブラウザーごとに一度だけで、あとは WindowRelay ですべて操作できます。</value>
+    <value>拡張機能をブラウザーごとに一度設定すると、Chrome や Edge のウィンドウをテレビに表示するときに、アクティブなタブの音声だけが送られます。</value>
   </data>
   <data name="TabAudioWizardBrowser" xml:space="preserve">
     <value>ブラウザー:</value>
@@ -496,6 +487,6 @@
     <value>先に拡張機能をインストール</value>
   </data>
   <data name="TabAudioWizardReady" xml:space="preserve">
-    <value>準備ができました。このブラウザーを表示中は、WindowRelay の「このタブの音声のみ」ボタンを使ってください。</value>
+    <value>設定が完了しました。テレビの音声出力を選び、このブラウザーの表示を開始してください。</value>
   </data>
 </root>
